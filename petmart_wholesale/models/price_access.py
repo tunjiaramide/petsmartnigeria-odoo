@@ -61,8 +61,10 @@ class ProductTemplateAttributeValue(models.Model):
         return not _petmart_field_hidden(self, field) and super()._has_field_access(field, operation)
 
     def _get_extra_price(self, combination_info):
-        # product page size options: no "+ ₦20,000" badge when the price is locked
-        if combination_info.get('petmart_price_locked'):
+        # product page size options (800g / 2kg / 4kg ...): never show a "+ ₦20,000" badge on
+        # the website. The main price already updates to the chosen option's full price.
+        # Display only: the variant's real price comes from the price_extra field, not this.
+        if combination_info.get('petmart_price_locked') or getattr(request, 'is_frontend', False):
             return 0.0
         return super()._get_extra_price(combination_info)
 

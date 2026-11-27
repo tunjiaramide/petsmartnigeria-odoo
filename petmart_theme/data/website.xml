@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Browser-tab icon: the heart and paw from the logo. Applied again on every module update;
+         to change it, replace static/src/img/brand/favicon.png (square PNG, transparent background). -->
+    <record id="website.default_website" model="website">
+        <field name="favicon" type="base64" file="petmart_theme/static/src/img/brand/favicon.png"/>
+    </record>
+
+</odoo>

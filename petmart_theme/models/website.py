@@ -1,7 +1,7 @@
 from odoo import models
 
 # Animals shown in the header mega menu, in this order (xml ids in data/categories.xml).
-NAV_CATEGORIES = ('cat_dog', 'cat_cat', 'cat_bird', 'cat_fish', 'cat_small_pet', 'cat_reptile', 'cat_horse', 'cat_pharmacy')
+NAV_CATEGORIES = ('cat_dog', 'cat_cat', 'cat_bird', 'cat_fish', 'cat_pharmacy')
 
 
 class Website(models.Model):

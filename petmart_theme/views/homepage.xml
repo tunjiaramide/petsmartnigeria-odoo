@@ -49,10 +49,10 @@
                             </div>
                         </div>
                         <div class="pm-info__card">
-                            <span class="pm-info__icon"><t t-call="petmart_theme.icon" name.f="truck"/></span>
+                            <span class="pm-info__icon"><t t-call="petmart_theme.icon" name.f="globe"/></span>
                             <div class="pm-info__text">
-                                <b>Easy nationwide delivery</b>
-                                <small>To every state, right to your door</small>
+                                <b>Global trusted pet brands.</b>
+                                <small>Local availability. Competitive prices.</small>
                             </div>
                         </div>
                     </div>
@@ -62,7 +62,7 @@
                 <section class="container pm-section">
                     <h2 class="pm-h2 text-center">Who are you shopping for today?</h2>
                     <div class="pm-pets">
-                        <a t-foreach="[('cat_dog','dog','Dog'),('cat_cat','cat','Cat'),('cat_bird','bird','Bird'),('cat_fish','fish','Fish'),('cat_small_pet','small-pet','Small Pet'),('cat_reptile','reptile','Reptiles')]"
+                        <a t-foreach="[('cat_dog','dog','Dog'),('cat_cat','cat','Cat'),('cat_bird','bird','Bird'),('cat_fish','fish','Fish')]"
                            t-as="p" class="pm-pet-link" t-att-href="website._petmart_category_url(p[0])">
                             <span class="pm-round-photo"><img t-attf-src="/petmart_theme/static/src/img/pets/#{p[1]}.jpg" t-att-alt="p[2]" loading="lazy"/></span>
                             <span t-out="p[2]"/>

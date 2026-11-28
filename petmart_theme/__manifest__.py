@@ -13,6 +13,7 @@
         'views/layout.xml',
         'views/homepage.xml',
         'views/shop.xml',
+        'views/contact.xml',
     ],
     'assets': {
         'web.assets_frontend': [

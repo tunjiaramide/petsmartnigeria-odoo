@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Contact us page (the header's Help link): Odoo ships a box with
+         demo text ("My Company, 3575 Fake Buena Vista Avenue"). It is replaced by the company's
+         real details, so they are changed in Settings > Companies, not on the page. -->
+    <template id="contact_company_box" name="PETSMART contact details">
+        <h5 t-out="res_company.name"/>
+        <ul class="list-unstyled mb-0 ps-2">
+            <li t-if="res_company.street or res_company.city">
+                <i class="fa fa-map-marker fa-fw me-2"/>
+                <span class="o_force_ltr" t-out="', '.join([part for part in [res_company.street, res_company.street2, res_company.city, res_company.state_id.name] if part])"/>
+            </li>
+            <li t-if="res_company.phone">
+                <i class="fa fa-phone fa-fw me-2"/>
+                <a class="o_force_ltr" t-attf-href="tel:#{res_company.phone.replace(' ', '').replace('-', '')}" t-out="res_company.phone"/>
+            </li>
+            <li t-if="res_company.email">
+                <i class="fa fa-1x fa-fw fa-envelope me-2"/>
+                <a t-attf-href="mailto:#{res_company.email}" t-out="res_company.email"/>
+            </li>
+        </ul>
+    </template>
+
+    <template id="contactus_company" inherit_id="website.contactus" name="PETSMART contact us details" priority="99">
+        <xpath expr="//div[@id='wrap']//div[h5][ul[hasclass('list-unstyled')]]" position="replace">
+            <div class="col-lg-4 offset-lg-1 mt-4 mt-lg-0">
+                <t t-call="petmart_theme.contact_company_box"/>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

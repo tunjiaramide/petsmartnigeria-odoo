@@ -90,7 +90,7 @@ body, .pm-header, .pm-home, .pm-footer, .pm-status {
 }
 .pm-pill { background: $pm-orange; color: #fff !important; border-radius: 999px; padding: .4rem 1rem; font-size: .8rem; font-weight: 600; display: inline-flex; align-items: center; gap: .35rem; flex: none;
     .pm-icon { width: .9rem; height: .9rem; } }
-.pm-header__promo { background: #e5f6ec; color: $pm-green; text-align: center; font-size: .78rem; font-weight: 500; padding: .55rem 1rem; display: flex; gap: .5rem; align-items: center; justify-content: center;
+.pm-header__promo { background: #e5f6ec; color: $pm-green !important; text-decoration: none !important; text-align: center; font-size: .78rem; font-weight: 500; padding: .55rem 1rem; display: flex; gap: .5rem; align-items: center; justify-content: center;
     .pm-icon { width: 1rem; height: 1rem; } }
 
 /* ---------- Buttons / type ---------- */
@@ -140,7 +140,7 @@ body, .pm-header, .pm-home, .pm-footer, .pm-status {
     &--blue { background: #e4ecfb; } &--peach { background: #fdeee6; color: $pm-orange; } &--mint { background: #e5f5ea; } &--sand { background: #fdf2e0; }
     &--sm { width: 3.6rem; height: 3.6rem; padding: 0; color: $pm-blue; .pm-icon { width: 1.5rem; height: 1.5rem; } } }
 .pm-pets { display: grid; gap: 1rem; justify-items: center; }
-.pm-pets { grid-template-columns: repeat(6, 1fr); }
+.pm-pets { grid-template-columns: repeat(4, 1fr); max-width: 52rem; margin: 0 auto; }
 .pm-pets { gap: 1.5rem 1rem; align-items: start; }
 .pm-round-photo { display: block; width: 100%; max-width: 9.5rem; aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: $pm-tint; transition: transform .18s, box-shadow .18s;
     img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; } }
@@ -248,7 +248,7 @@ $pm-sky: #8fd0ff;
     .pm-features { grid-template-columns: 1fr 1fr; }
     .pm-info { flex-wrap: wrap; }
     .pm-info__hello { flex: 1 1 100%; max-width: none; justify-content: space-between; padding: 0 .2rem; }
-    .pm-pets { grid-template-columns: repeat(3, 1fr); }
+    .pm-pets { grid-template-columns: repeat(4, 1fr); }
     .pm-catgrid { grid-template-columns: repeat(2, 1fr); grid-template-rows: none; grid-auto-rows: 11rem; }
     .pm-catcard, .pm-catcard--2, .pm-catcard--3 { grid-column: span 1; }
     .pm-catcard--1 { grid-column: span 2; grid-row: span 1; }

@@ -1,5 +1,7 @@
 from odoo import SUPERUSER_ID, api
 
+from odoo.addons.petmart_wholesale.hooks import _set_company_details
+
 # Client corrections (November 2026). Brands are "noupdate" data: staff own them after install,
 # so renames and removals on an existing database are done here.
 
@@ -15,14 +17,6 @@ REMOVE_NAMES = ['Fibre Cycle-Breeder Celect', 'Fibre Cycle-Breder Celect', 'Wond
 
 # duplicate spelling: its products move to the brand that stays
 MERGE = {'Purelux': 'brand_pureluxe'}
-
-COMPANY = {
-    'name': 'Pets-Mart Ltd',
-    'street': '3 Abiola Segun Ajayi St',
-    'city': 'Victoria Island',
-    'phone': '+234 803-305-9367',
-    'email': 'info@PetsMartNigeria.com',
-}
 
 
 def _brands_named(env, names):
@@ -66,23 +60,8 @@ def _remove_brands(env):
             _merge_into(keep, _brands_named(env, [name]))
 
 
-def _company_details(env):
-    """Shown on the Contact us page (the header's Help link) and on documents."""
-    company = env.ref('base.main_company', raise_if_not_found=False)
-    if not company:
-        return
-    values = dict(COMPANY)
-    nigeria = env.ref('base.ng', raise_if_not_found=False)
-    if nigeria:
-        values['country_id'] = nigeria.id
-        lagos = env['res.country.state'].search([('country_id', '=', nigeria.id), ('name', '=ilike', 'lagos')], limit=1)
-        if lagos:
-            values['state_id'] = lagos.id
-    company.write(values)
-
-
 def migrate(cr, version):
     env = api.Environment(cr, SUPERUSER_ID, {})
     _rename_brands(env)
     _remove_brands(env)
-    _company_details(env)
+    _set_company_details(env)

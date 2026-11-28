@@ -9,6 +9,31 @@ def _rename_delivery_method(env):
         carrier.name = 'Delivery (cost sent to you after ordering)'
 
 
+COMPANY_DETAILS = {
+    'name': 'Pets-Mart Ltd',
+    'street': '3 Abiola Segun Ajayi St',
+    'city': 'Victoria Island',
+    'phone': '+234 803-305-9367',
+    'email': 'info@PetsMartNigeria.com',
+}
+
+
+def _set_company_details(env):
+    """Name, address, phone and email of the company: shown on the Contact us page (the
+    header's Help link) and on invoices and other documents."""
+    company = env.ref('base.main_company', raise_if_not_found=False)
+    if not company:
+        return
+    values = dict(COMPANY_DETAILS)
+    nigeria = env.ref('base.ng', raise_if_not_found=False)
+    if nigeria:
+        values['country_id'] = nigeria.id
+        lagos = env['res.country.state'].search([('country_id', '=', nigeria.id), ('name', '=ilike', 'lagos')], limit=1)
+        if lagos:
+            values['state_id'] = lagos.id
+    company.write(values)
+
+
 def post_init_hook(env):
     """One-time shop configuration for a wholesale (B2B) site."""
     # Anyone can browse the catalogue; prices and ordering are unlocked per customer on approval
@@ -28,3 +53,4 @@ def post_init_hook(env):
     env['product.template'].with_context(active_test=False).search([]).write({'allow_out_of_stock_order': False})
 
     _rename_delivery_method(env)
+    _set_company_details(env)

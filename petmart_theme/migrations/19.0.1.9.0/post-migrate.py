@@ -30,10 +30,8 @@ REMOVE = {
     'cat_fish_supplies': 'cat_fish_food_treats',
     # Pharmacy
     'cat_pharmacy_health_conditions_behaviour_anxiety': 'cat_pharmacy_health_conditions',
-    'cat_pharmacy_medications_vaccines_antibiotics': 'cat_pharmacy_medications_vaccines',
-    'cat_pharmacy_medications_vaccines_antifungal': 'cat_pharmacy_medications_vaccines',
-    'cat_pharmacy_medications_vaccines_devices_supplies': 'cat_pharmacy_medications_vaccines',
-    'cat_pharmacy_medications_vaccines_pain_relief': 'cat_pharmacy_medications_vaccines',
+    # Medications & Vaccines: all its sub-categories go, so the group goes too
+    'cat_pharmacy_medications_vaccines': 'cat_pharmacy',
     # whole animals taken off the site (their products are unpublished first, see migrate)
     'cat_small_pet': None,
     'cat_reptile': None,

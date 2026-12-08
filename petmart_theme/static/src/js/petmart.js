@@ -147,11 +147,17 @@ document.addEventListener('click', (ev) => {
     }
 });
 // Link from another page straight to a section: /terms-of-service#tos-4
-window.addEventListener('load', () => {
+// (Odoo may load this file after the page's load event, so also run straight away.)
+const pmOpenFromHash = () => {
     if (location.hash.length > 1 && document.querySelector('.pm-kit')) {
         pmOpenSection(decodeURIComponent(location.hash.slice(1)));
     }
-});
+};
+if (document.readyState === 'complete') {
+    setTimeout(pmOpenFromHash, 300);
+} else {
+    window.addEventListener('load', pmOpenFromHash);
+}
 
 /* FAQ page: the search box shows only the questions whose question or answer contains
    every word typed; topics with no match are hidden. */

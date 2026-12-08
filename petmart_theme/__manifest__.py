@@ -23,6 +23,9 @@
         'data/pages/faq.xml',
         'data/pages/wholesale_program.xml',
         'data/pages/resource_center.xml',
+        'data/pages/refund_returns_policy.xml',
+        'data/pages/terms_of_service.xml',
+        'data/pages/terms_and_conditions_of_sale.xml',
     ],
     'assets': {
         'web.assets_frontend': [

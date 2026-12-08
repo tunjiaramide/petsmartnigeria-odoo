@@ -34,6 +34,9 @@ class OrderAcknowledgements extends Interaction {
 
     setup() {
         this.hint = this.el.querySelector('[data-pm-ack-hint]');
+    }
+
+    start() {
         // a cart with nothing to pay is confirmed by a plain form: send the answers with it
         const freeForm = document.querySelector('form[name="o_wsale_confirm_order"]');
         if (freeForm) {

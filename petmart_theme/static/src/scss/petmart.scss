@@ -857,6 +857,54 @@ $pm-font: 'Lexend', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 .pm-ack__option:last-child, .pm-ack__check:last-child { margin-bottom: 0; }
 .pm-ack__hint { margin: 0; font-size: .85rem; color: #a14a12; }
 
+/* Cookie consent banner and Cookie Preferences panel (petmart_wholesale, client's mockups) */
+.pm-cc { font-family: 'Lexend', system-ui, sans-serif; color: $pm-ink;
+    h2 { font-size: 1.35rem; font-weight: 700; color: #12233f; margin: .9rem 0 .5rem; }
+    p { font-size: .9rem; line-height: 1.55; color: #3b4a63; margin-bottom: .55rem; } }
+.pm-cc__banner { position: fixed; z-index: 1060; left: 1.25rem; bottom: 1.25rem; width: 34rem; max-width: calc(100vw - 2.5rem);
+    max-height: calc(100vh - 2.5rem); overflow-y: auto; background: #fff; border: 1px solid #d6dbe4; border-radius: 16px;
+    padding: 1.2rem 1.4rem 1.3rem; box-shadow: 0 18px 50px rgba(12, 33, 96, .22); }
+.pm-cc__banner[hidden], .pm-cc__overlay[hidden] { display: none; }
+.pm-cc__head { display: flex; justify-content: space-between; align-items: center; padding-bottom: .7rem; border-bottom: 1px solid #e3e7ee; }
+.pm-cc__brand { font-weight: 800; font-size: 1.35rem; letter-spacing: .01em; color: #12233f; i { font-style: normal; color: $pm-orange; } }
+.pm-cc__icon { width: 1.9rem; height: 1.9rem; color: #12233f; }
+.pm-cc__links { font-size: .85rem;
+    a { color: $pm-blue; text-decoration: underline; }
+    span { color: #9aa4b5; margin: 0 .35rem; }
+    &--center { text-align: center; margin: 1rem 0 0; } }
+.pm-cc__actions { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; margin-top: 1rem; }
+.pm-cc__btn { border-radius: 7px; padding: .62rem .8rem; font-weight: 600; font-size: .92rem; cursor: pointer; border: 1.5px solid #12233f;
+    &--dark { background: #12233f; color: #fff; &:hover { background: #1d3460; } }
+    &--line { background: #fff; color: #12233f; &:hover { background: #f2f4f8; } }
+    &--wide { grid-column: 1 / -1; }
+    &:focus-visible { outline: 3px solid rgba($pm-orange, .6); outline-offset: 2px; } }
+.pm-cc__overlay { position: fixed; inset: 0; z-index: 1070; background: rgba(8, 18, 40, .55); display: flex;
+    align-items: center; justify-content: center; padding: 1rem; }
+.pm-cc__panel { width: 36rem; max-width: 100%; max-height: calc(100vh - 2rem); overflow-y: auto; background: #fff; border-radius: 16px;
+    padding: 1.3rem 1.5rem 1.2rem; box-shadow: 0 24px 60px rgba(0, 0, 0, .3); outline: none; }
+.pm-cc__close { border: 0; background: none; font-size: 1.7rem; line-height: 1; color: #5d6b8a; padding: 0 .2rem; cursor: pointer; }
+.pm-cc__sub { color: #5d6b8a !important; padding-bottom: .8rem; border-bottom: 1px solid #e3e7ee; }
+.pm-cc__cats { list-style: none; margin: 0; padding: 0;
+    li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid #e3e7ee; }
+    label, li > div { cursor: pointer; flex: 1; }
+    b { display: block; font-size: .97rem; color: #12233f; }
+    span { display: block; font-size: .84rem; color: #5d6b8a; margin-top: .15rem; } }
+.pm-cc__always { font-style: normal; font-weight: 600; font-size: .85rem; color: $pm-green; white-space: nowrap; }
+.pm-cc__switch { appearance: none; flex: none; width: 2.9rem; height: 1.6rem; border-radius: 1rem; background: #cfd8e3; position: relative;
+    cursor: pointer; transition: background .2s;
+    &::after { content: ''; position: absolute; top: .2rem; left: .2rem; width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #fff;
+               box-shadow: 0 1px 3px rgba(0, 0, 0, .25); transition: transform .2s; }
+    &:checked { background: #12233f; &::after { transform: translateX(1.3rem); } }
+    &:focus-visible { outline: 3px solid rgba($pm-orange, .6); outline-offset: 2px; } }
+body.pm-cc-open { overflow: hidden; }
+.pm-cookie-table { font-size: .88rem; th { background: #f4f6fa; color: $pm-navy; } td:first-child { font-family: monospace; font-size: .82rem; } }
+@media (max-width: 575px) {
+    .pm-cc__banner { left: .6rem; right: .6rem; bottom: .6rem; width: auto; padding: 1rem 1.05rem 1.1rem; }
+    .pm-cc__actions { grid-template-columns: 1fr; }
+    .pm-cc h2 { font-size: 1.2rem; }
+}
+@media print { .pm-cc { display: none !important; } }
+
 /* Legal pages: plain header, no decorative ring (client: minimal, no decorative banners) */
 .pm-legal-page .pm-kit-banner::after { display: none; }
 

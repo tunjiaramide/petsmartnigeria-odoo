@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Cookie consent mode on: Odoo keeps its optional cookies, visitor statistics and embedded
+         third-party content off until the visitor allows them (PETSMART banner: views/cookie_templates.xml).
+         The default website record is protected from module updates, hence a plain write. -->
+    <function model="website" name="write">
+        <value eval="[ref('website.default_website')]"/>
+        <value eval="{'cookies_bar': True}"/>
+    </function>
+</odoo>

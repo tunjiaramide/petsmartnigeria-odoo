@@ -216,6 +216,7 @@
                         ('Privacy Policy', '/privacy-policy'),
                         ('Cookie Policy', '/cookie-policy'),
                         ('Website &amp; Newsletter Disclaimer', '/website-newsletter-disclaimer'),
+                        ('Cookie Settings', '#cookie-settings'),
                     ]),
                     ('company', 'Company', [
                         ('About Us', '/about-us'),
@@ -261,6 +262,7 @@
                     <div class="pm-footer__legal">
                         <span>© 2026 PETS-MART LTD. All rights reserved.</span>
                         <span class="pm-footer__legal-right">
+                            <a href="#cookie-settings" class="pm-footer__cookies">Cookie Settings</a>
                             <span>Nationwide Delivery</span>
                             <a href="#wrapwrap" class="pm-backtop" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ Back to Top</a>
                         </span>

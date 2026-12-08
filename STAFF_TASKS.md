@@ -44,6 +44,18 @@ What customers accept (client's "Mandatory Customer Acknowledgements"):
 - Every acceptance is stored with the date, IP address and policy versions: **Legal & Policies → Acceptance Records**
   (read-only), and on each sales order in the *Customer Acknowledgements* tab.
 
+### Cookie consent (banner, Cookie Settings, records)
+- First-time visitors see the "Your Privacy Matters" banner (Reject Non-Essential / Accept All / Customize Preferences).
+  Nothing non-essential runs until they choose. "Cookie Settings" in the footer reopens the preferences at any time.
+- Every choice is recorded (date, choice, Cookie Policy version, IP address, browser):
+  **Website → Configuration → Legal & Policies → Cookie Consents** (read-only).
+- When a new **Cookie Policy** version takes effect (see *Changing a legal policy*), every visitor is asked again.
+- Leave **Website → Settings → Cookies Bar** switched on: it is what keeps Odoo's optional cookies off until consent.
+  (The PETSMART banner replaces Odoo's own bar; the website keeps the client's Cookie Policy page.)
+- **Keep the cookie list up to date**: the table in Cookie Policy section 12 lists every cookie the website uses.
+  Before adding Google Analytics, a Facebook/Meta pixel, a chat widget or any other tracking or embedded tool,
+  ask the developer to connect it to the right consent category, then add its cookies to that table (website editor).
+
 ### Shipment insurance quotations
 - When a customer chooses **Request an Insurance Quotation** at checkout, the sales order shows
   *Shipment insurance: Requested an insurance quotation* (also a column in the orders list, and a filter in

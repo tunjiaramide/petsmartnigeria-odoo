@@ -185,3 +185,59 @@ document.addEventListener('keydown', (ev) => {
         document.querySelector('.pm-faq').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 });
+
+/* Reorder review (/reorder/<order>): quantity buttons, line totals, total units and subtotal. */
+const pmReviewUpdate = (form) => {
+    const symbol = form.dataset.symbol || '';
+    const money = (v) => {
+        const n = v.toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return form.dataset.position === 'after' ? `${n} ${symbol}` : `${symbol} ${n}`;
+    };
+    let units = 0;
+    let subtotal = 0;
+    form.querySelectorAll('.pm-review__row').forEach((row) => {
+        const pick = row.querySelector('.pm-review__pick');
+        const qty = row.querySelector('.pm-qty input');
+        const total = row.querySelector('.pm-review__total');
+        if (!qty) {
+            total.textContent = '';
+            return;
+        }
+        const n = Math.max(parseInt(qty.value, 10) || 0, 0);
+        const line = n * parseFloat(row.dataset.price || 0);
+        const on = pick.checked && n > 0;
+        row.classList.toggle('is-unpicked', !on);
+        total.textContent = money(line);
+        if (on) {
+            units += n;
+            subtotal += line;
+        }
+    });
+    form.querySelector('.pm-review__units').textContent = units;
+    form.querySelector('.pm-review__subtotal').textContent = money(subtotal);
+};
+document.addEventListener('click', (ev) => {
+    const btn = ev.target.closest('.pm-review .pm-qty__btn');
+    if (!btn) {
+        return;
+    }
+    const input = btn.parentElement.querySelector('input');
+    const max = input.max === '' ? Infinity : parseInt(input.max, 10);
+    input.value = Math.min(Math.max((parseInt(input.value, 10) || 0) + parseInt(btn.dataset.step, 10), 0), max);
+    const pick = btn.closest('.pm-review__row').querySelector('.pm-review__pick');
+    pick.checked = parseInt(input.value, 10) > 0;
+    pmReviewUpdate(btn.closest('.pm-review'));
+});
+document.addEventListener('input', (ev) => {
+    const form = ev.target.closest('.pm-review');
+    if (form) {
+        pmReviewUpdate(form);
+    }
+});
+document.addEventListener('change', (ev) => {
+    const form = ev.target.closest('.pm-review');
+    if (form) {
+        pmReviewUpdate(form);
+    }
+});
+document.querySelectorAll('.pm-review').forEach(pmReviewUpdate);

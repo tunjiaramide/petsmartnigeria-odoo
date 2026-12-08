@@ -1,7 +1,7 @@
 {
     'name': 'PETSMART Wholesale (B2B)',
     'summary': 'Wholesale shop: open catalogue, prices and ordering for approved customers, minimum order, stock status badges',
-    'version': '19.0.1.19.0',
+    'version': '19.0.1.20.0',
     'category': 'Website/Website',
     'author': 'PETSMART Nigeria',
     'license': 'LGPL-3',
@@ -13,6 +13,8 @@
         'product_expiry',
         'auth_signup',
         'payment_flutterwave',
+        'website_blog',
+        'mass_mailing',
     ],
     'data': [
         'security/petmart_security.xml',
@@ -37,6 +39,7 @@
         'views/policy_templates.xml',
         'views/policy_views.xml',
         'views/cookie_templates.xml',
+        'views/blog_templates.xml',
     ],
     'assets': {
         'web.assets_frontend': [

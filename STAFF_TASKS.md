@@ -11,6 +11,7 @@ Updated as each part of the website is built. Paths are Odoo menus; signed in as
 | 2 | Upload the first resources (catalogues, product guides, brand, training and marketing materials) | Website → Resource Center → New | Until then the page shows "Our resource library is being prepared". Only publish verified material PETS-MART is authorised to share. See *Resource Center* below. |
 | 3 | Confirm the effective date and version of each legal page | **Website → Configuration → Legal & Policies → Policy Versions**: open each policy's version 1.0 | Every policy starts as *Version 1.0, effective 8 December 2026* (placeholder). Correct the dates (legal review recommended). The pages and the customers' acceptance records use these. |
 | 4 | Add the registered office address | Privacy Policy page → **Edit** → last section *Privacy and Data Protection Enquiries* | The client's text had the placeholder "[Insert Registered Business Address]"; it was left out. Add a line *Registered Office: …* once the address is confirmed (and in Legal Notices → Corporate Information if wanted). |
+| 5 | Publish the first blog posts | Open **/blog** while signed in → **+ New → Blog Post** (or **Website → Site → Blog Posts**) | The blog is empty. Each post needs a title, a cover photo (click the cover, *Background*) and the article. The blog's own title, subtitle and cover photo can be edited on /blog in the editor. |
 
 ## Ongoing: how to manage things
 
@@ -43,6 +44,16 @@ What customers accept (client's "Mandatory Customer Acknowledgements"):
   button stays disabled until all are done.
 - Every acceptance is stored with the date, IP address and policy versions: **Legal & Policies → Acceptance Records**
   (read-only), and on each sales order in the *Customer Acknowledgements* tab.
+
+### Blog (/blog) and disclaimers
+- The footer **BLOG** button opens the blog. Write posts on the website (**+ New → Blog Post**) and click **Publish**.
+- Every post shows the client's short educational disclaimer at the bottom, with a link to the full Website &
+  Newsletter Disclaimer. For a post that is not informational (e.g. company news), switch it off in the backend:
+  **Website → Site → Blog Posts** → open the post → untick **Show the educational disclaimer**.
+- **Newsletters**: every mailing sent from **Email Marketing** automatically ends with the client's newsletter
+  disclaimer and a link to the full disclaimer. It is added when the mailing is sent, so it does not show in
+  the mailing editor (send yourself a *Test* if you want to see it). Nothing to add by hand.
+- Resource Center items have their own switch ("Show the educational disclaimer") on each resource.
 
 ### Cookie consent (banner, Cookie Settings, records)
 - First-time visitors see the "Your Privacy Matters" banner (Reject Non-Essential / Accept All / Customize Preferences).

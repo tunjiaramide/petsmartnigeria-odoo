@@ -905,6 +905,16 @@ body.pm-cc-open { overflow: hidden; }
 }
 @media print { .pm-cc { display: none !important; } }
 
+/* Blog (Odoo Blog app): brand font and colours, client's short disclaimer under posts */
+#wrap.website_blog, .website_blog { font-family: 'Lexend', system-ui, sans-serif; }
+.o_wblog_post_content_field { color: $pm-ink; h2, h3 { color: $pm-navy; } }
+/* titles written on a cover photo keep Odoo's white text (the global main h1 rule makes them ink) */
+#wrapwrap main .o_record_has_cover .text-white h1, #wrapwrap main .o_record_has_cover .text-white h2 { color: #fff; }
+.pm-blog-disclaimer { display: block; margin: 2rem 0 1.5rem; padding: .9rem 1.1rem; border-left: 4px solid $pm-orange;
+    background: #f6f8fd; border-radius: 0 10px 10px 0; font-size: .86rem; line-height: 1.55; color: #3b4a63;
+    b { color: $pm-navy; }
+    a { color: $pm-blue; text-decoration: underline; } }
+
 /* Legal pages: plain header, no decorative ring (client: minimal, no decorative banners) */
 .pm-legal-page .pm-kit-banner::after { display: none; }
 

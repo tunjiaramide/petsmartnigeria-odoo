@@ -10,6 +10,7 @@ Updated as each part of the website is built. Paths are Odoo menus; signed in as
 | 1 | Add the official social media links (Facebook, Instagram, LinkedIn, YouTube) | Website → Configuration → Settings → *Social Media* | Each icon in the footer appears only once its link is filled in. Paste the full address, e.g. `https://www.facebook.com/...` |
 | 2 | Upload the first resources (catalogues, product guides, brand, training and marketing materials) | Website → Resource Center → New | Until then the page shows "Our resource library is being prepared". Only publish verified material PETS-MART is authorised to share. See *Resource Center* below. |
 | 3 | Confirm the effective date and version of each legal page | Open the page, **Edit**, click the dates under the title | Pages are published with *Effective date / Last updated: 8 December 2026, Version 1.0* as placeholders. Set the real dates before launch (legal review recommended). |
+| 4 | Add the registered office address | Privacy Policy page → **Edit** → last section *Privacy and Data Protection Enquiries* | The client's text had the placeholder "[Insert Registered Business Address]"; it was left out. Add a line *Registered Office: …* once the address is confirmed (and in Legal Notices → Corporate Information if wanted). |
 
 ## Ongoing: how to manage things
 

@@ -26,6 +26,10 @@
         'data/pages/refund_returns_policy.xml',
         'data/pages/terms_of_service.xml',
         'data/pages/terms_and_conditions_of_sale.xml',
+        'data/pages/legal_notices.xml',
+        'data/pages/privacy_policy.xml',
+        'data/pages/cookie_policy.xml',
+        'data/pages/website_newsletter_disclaimer.xml',
     ],
     'assets': {
         'web.assets_frontend': [

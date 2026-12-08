@@ -336,11 +336,12 @@ def doc_buttons(labels):
 
 # ---------------------------------------------------------------- Legal kit
 
-def legal_body(sections, uid, summary=None, related=None):
+def legal_body(sections, uid, summary=None, related=None, toc=True):
     """Numbered sections as Odoo's own Accordion block (staff can add, remove and move
     sections in the editor), all closed, with a clickable contents list.
-    sections: [(title, xhtml), ...]; summary: [(title, text), ...] compact blocks."""
-    toc = ''.join(f'<li><a href="#{uid}-{i}">{escape(t)}</a></li>' for i, (t, _) in enumerate(sections, 1))
+    sections: [(title, xhtml), ...]; summary: [(title, text), ...] compact blocks;
+    toc=False: single column without the contents list."""
+    toc_html = ''.join(f'<li><a href="#{uid}-{i}">{escape(t)}</a></li>' for i, (t, _) in enumerate(sections, 1))
     items = []
     for i, (title, body) in enumerate(sections, 1):
         items.append(f'''<div class="accordion-item position-relative z-1" data-name="Accordion Item">
@@ -359,11 +360,8 @@ def legal_body(sections, uid, summary=None, related=None):
             f'<a href={quoteattr(h)}>{escape(l)}</a>' for l, h in related)
     return f'''<section class="container pm-kit-section pm-legal">
             {summary_html}
-            <div class="pm-legal-layout">
-                <aside class="pm-legal-toc">
-                    <b>Contents</b>
-                    <ol>{toc}</ol>
-                </aside>
+            <div class="pm-legal-layout{'' if toc else ' pm-legal-layout--single'}">
+                {f'<aside class="pm-legal-toc"><b>Contents</b><ol>{toc_html}</ol></aside>' if toc else ''}
                 <div class="pm-legal-main">
                     <div class="pm-legal-tools">
                         <button type="button" class="pm-legal-expand" data-pm-legal="open">Expand all</button>

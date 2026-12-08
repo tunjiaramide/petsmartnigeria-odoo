@@ -1,0 +1,61 @@
+"""Legal & Policies > Website & Newsletter Disclaimer (/website-newsletter-disclaimer). Source: client's Corrections.docx (Dec 2026).
+Client's design: single-column accordion, all sections closed, navy / white / subtle grey, no decorative
+graphics, print, administrator-editable. Short disclaimers on the Resource Center (step 11), blog and newsletters (step 16) link here."""
+from kit import banner, legal_body, legal_dates
+
+SECTIONS = [
+    ('Introduction',
+     '<p>This Disclaimer governs the use of information published on www.petsmartnigeria.com and distributed through PETS-MART newsletters, educational resources, promotional materials and other digital communications.</p><p>By accessing or using such information, users acknowledge the limitations outlined in this Disclaimer.</p>'),
+    ('General Information and Educational Purposes',
+     '<p>Information provided by PETS-MART is intended for general informational, educational and commercial purposes.</p><p>Such information is not intended to constitute definitive professional advice, authoritative guidance or a substitute for independent professional assessment.</p>'),
+    ('Accuracy and Completeness of Information',
+     '<p>Although reasonable efforts are made to provide accurate, relevant and up-to-date information, PETS-MART makes no warranties or representations regarding the accuracy, completeness, reliability or continued relevance of such information.</p><p>Information may contain errors, omissions or outdated references.</p><p>PETS-MART reserves the right to correct, amend, update or remove information at any time without prior notice.</p>'),
+    ('Veterinary and Medical Disclaimer',
+     '<p>Veterinary, medical, nutritional and animal health information provided by PETS-MART is intended for general educational purposes only.</p><p>Such information shall not be considered a substitute for:</p><ul><li>Professional veterinary consultation.</li><li>Clinical examination and diagnosis.</li><li>Individualized treatment recommendations.</li><li>Prescription or medication guidance.</li><li>Emergency veterinary intervention.</li></ul><p>Users should consult a qualified and licensed veterinarian regarding specific animal health concerns.</p>'),
+    ('Product Information Disclaimer',
+     '<p>Product descriptions, specifications, ingredients, nutritional information, feeding recommendations, dosage instructions and product claims may be obtained from manufacturers, suppliers, brand owners and other third-party sources.</p><p>Such information may change without prior notice.</p><p>Users should refer to current product packaging, official manufacturer instructions and relevant professional guidance before recommending, administering or using any product.</p>'),
+    ('Product Performance and Results',
+     '<p>References to product benefits, effectiveness, performance or expected outcomes do not constitute a guarantee of specific results.</p><p>Individual outcomes may vary depending on factors including:</p><ul><li>Species, breed and age.</li><li>Individual health status.</li><li>Environmental conditions.</li><li>Nutritional requirements.</li><li>Product storage and handling.</li><li>Method of administration and use.</li><li>Individual response to the product.</li></ul><p>PETS-MART does not independently guarantee the outcomes described in manufacturer claims, testimonials or promotional materials.</p>'),
+    ('Nutritional and Feeding Information',
+     '<p>Nutritional information, feeding guidelines, dietary recommendations and supplement-related content are provided for general guidance.</p><p>Individual nutritional requirements may vary considerably.</p><p>Users are encouraged to seek appropriate professional guidance when selecting diets or nutritional supplements for animals with specific health conditions or dietary requirements.</p>'),
+    ('Pharmaceutical and Regulated Products',
+     '<p>Information relating to veterinary pharmaceuticals, medications, therapeutic products and other regulated goods is not intended to authorize inappropriate or unauthorized use.</p><p>Such products must be handled, recommended, prescribed, dispensed and administered in accordance with manufacturer instructions, professional requirements and relevant regulatory provisions.</p>'),
+    ('Manufacturer and Third-Party Information',
+     '<p>PETS-MART may publish or distribute information, images, documents, research materials, product catalogues and promotional content obtained from manufacturers, suppliers, brand owners and other third-party sources.</p><p>The publication or distribution of such materials does not constitute independent verification or endorsement of every statement, claim or opinion contained therein.</p><p>All third-party intellectual property remains the property of its respective rights holders.</p>'),
+    ('Resource Center and Educational Materials',
+     '<p>Information available through the PETS-MART Resource Center, including articles, training materials, product guides, technical documents, videos and business resources, is provided for general informational and educational purposes.</p><p>Such materials are not intended to replace professional qualifications, independent research, regulatory requirements or professional judgment.</p>'),
+    ('Business and Commercial Information',
+     '<p>Business guidance, retail strategies, merchandising recommendations, market information and other commercial resources provided by PETS-MART are intended for general business information.</p><p>PETS-MART does not guarantee business profitability, sales performance, financial returns or commercial success resulting from the use of such information.</p><p>Users remain responsible for their independent business decisions.</p>'),
+    ('Newsletter Disclaimer',
+     '<p>PETS-MART newsletters may contain:</p><ul><li>Product announcements.</li><li>Brand and supplier updates.</li><li>Wholesale promotions.</li><li>Educational articles.</li><li>Veterinary and nutritional information.</li><li>Industry developments.</li><li>Business and retail resources.</li><li>Product availability updates.</li></ul><p>Newsletter content is provided for general informational, educational and promotional purposes.</p><p>Information contained in newsletters reflects the information available at the time of publication and may subsequently become outdated, amended or superseded.</p>'),
+    ('Promotional Information, Pricing and Availability',
+     '<p>Product prices, discounts, promotional offers, stock availability and other commercial information published on the website or communicated through newsletters may change without prior notice.</p><p>Promotional information is subject to the stated promotional conditions, product availability and relevant PETS-MART commercial policies.</p><p>Wholesale transactions shall be governed by the PETS-MART <a href="/terms-and-conditions-of-sale">Terms and Conditions of Sale</a>.</p>'),
+    ('Testimonials, Reviews and Opinions',
+     '<p>Testimonials, customer reviews, case studies and opinions published or distributed by PETS-MART may reflect individual experiences or third-party perspectives.</p><p>Such content does not constitute a guarantee of similar results or outcomes.</p><p>The publication of third-party opinions does not necessarily represent endorsement by PETS-MART.</p>'),
+    ('External Links and Third-Party Resources',
+     '<p>The PETS-MART website and newsletters may contain links to external websites, manufacturers, suppliers, research publications and other third-party resources.</p><p>PETS-MART does not control the content, accuracy, availability, security or policies of independently operated external websites.</p><p>Users access such resources at their own discretion.</p>'),
+    ('Independent Verification and User Responsibility',
+     '<p>Users are responsible for independently assessing the suitability, accuracy and relevance of information obtained through PETS-MART before relying upon it.</p><p>Wholesale customers, veterinary professionals, retailers, breeders and other business operators remain responsible for their professional recommendations, commercial decisions and use of products.</p>'),
+    ('Limitation of Liability',
+     '<p>PETS-MART shall not be liable for losses, damages, injuries, expenses or claims arising from:</p><ul><li>Reliance on general informational or educational content.</li><li>Misinterpretation or inappropriate application of information.</li><li>Unauthorized or improper use of products.</li><li>Failure to obtain appropriate professional advice.</li><li>Reliance on third-party statements or materials.</li><li>Independent professional or commercial decisions.</li></ul><p>Liability relating to wholesale transactions shall be governed by the PETS-MART <a href="/terms-and-conditions-of-sale">Terms and Conditions of Sale</a>.</p>'),
+    ('Newsletter Subscriptions and Unsubscribing',
+     '<p>Recipients may unsubscribe from promotional newsletters and marketing communications through the unsubscribe mechanism provided or by contacting PETS-MART.</p><p>Unsubscribing from promotional communications does not prevent PETS-MART from sending essential account, order, payment, security or other necessary business communications.</p><p>Personal information associated with newsletter subscriptions shall be handled in accordance with the PETS-MART <a href="/privacy-policy">Privacy Policy</a>.</p>'),
+    ('Amendments to this Disclaimer',
+     '<p>PETS-MART reserves the right to review, amend or update this Disclaimer at any time.</p><p>The current version shall be published on the website.</p>'),
+    ('Related Legal Policies',
+     '<p>This Disclaimer should be read in conjunction with:</p><ul><li><a href="/terms-of-service">Terms of Service</a></li><li><a href="/terms-and-conditions-of-sale">Terms and Conditions of Sale</a></li><li><a href="/legal-notices">Legal Notices</a></li><li><a href="/privacy-policy">Privacy Policy</a></li><li><a href="/cookie-policy">Cookie Policy</a></li></ul>'),
+    ('Contact Information',
+     '<p>For enquiries concerning this Disclaimer or information published or distributed by PETS-MART, please contact:</p><h3>PETS-MART</h3><p>Email: <a href="mailto:info@petsmartnigeria.com">info@petsmartnigeria.com</a></p><p>Telephone: <a href="tel:+2348033059367">+234 803-305-9367</a></p><p>Website: www.petsmartnigeria.com</p><p>© 2026 PETS-MART LTD. All rights reserved.</p>'),
+]
+
+PAGE = dict(
+    url='/website-newsletter-disclaimer',
+    name='Website & Newsletter Disclaimer',
+    seo_title='Website & Newsletter Disclaimer – PETS-MART Nigeria',
+    description='Disclaimer for information, educational resources, newsletters and promotional communications published by PETS-MART.',
+    page_class='pm-legal-page',
+    body=banner('Legal & Policies', 'Website & Newsletter Disclaimer', 'PETS-MART | Information, Education & Business Communications', '', None,
+                [('Legal & Policies', None), ('Website & Newsletter Disclaimer', None)],
+                extra=legal_dates('8 December 2026', '8 December 2026', '1.0'))
+    + legal_body(SECTIONS, 'wd', toc=False),
+)

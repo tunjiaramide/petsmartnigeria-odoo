@@ -56,3 +56,52 @@ document.addEventListener('click', (ev) => {
     const open = more.closest('[data-pm-brandfilter]').classList.toggle('is-open');
     more.textContent = open ? more.dataset.less : more.dataset.more;
 });
+
+/* Footer menus: a heading click opens its menu (upward when there is room above), a second
+   click closes it. Only one menu is open at a time; outside click or Escape closes it. */
+const pmFooterClose = (except) => {
+    document.querySelectorAll('.pm-fnav__btn[aria-expanded="true"]').forEach((btn) => {
+        if (btn !== except) {
+            btn.setAttribute('aria-expanded', 'false');
+            document.getElementById(btn.getAttribute('aria-controls')).hidden = true;
+        }
+    });
+};
+document.addEventListener('click', (ev) => {
+    const btn = ev.target.closest('.pm-fnav__btn');
+    if (!btn) {
+        if (!ev.target.closest('.pm-fnav__menu')) {
+            pmFooterClose(null);
+        }
+        return;
+    }
+    pmFooterClose(btn);
+    const menu = document.getElementById(btn.getAttribute('aria-controls'));
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    if (open && getComputedStyle(menu).position === 'absolute') {
+        // Upward menu hidden under the sticky header: scroll up just enough to show all of it,
+        // or open it downward when the page cannot scroll that far.
+        menu.classList.remove('is-down');
+        const header = document.querySelector('header#top');
+        const limit = (header ? Math.max(header.getBoundingClientRect().bottom, 0) : 0) + 8;
+        const hidden = limit - menu.getBoundingClientRect().top;
+        if (hidden > 0) {
+            if (window.scrollY >= hidden) {
+                window.scrollBy({ top: -hidden, behavior: 'smooth' });
+            } else {
+                menu.classList.add('is-down');
+            }
+        }
+    }
+});
+document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape') {
+        const open = document.querySelector('.pm-fnav__btn[aria-expanded="true"]');
+        pmFooterClose(null);
+        if (open) {
+            open.focus();
+        }
+    }
+});

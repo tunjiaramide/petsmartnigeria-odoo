@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Resource Center library, called from the /resource-center page (petmart_theme).
+         Locked in the website editor; resources are managed under Website > Resource Center. -->
+    <template id="resource_library" name="PETSMART resource library">
+        <t t-set="lib" t-value="request.env['petmart.resource']._website_library(request.params)"/>
+        <t t-set="can_open" t-value="request.website._petmart_can_order()"/>
+        <div id="pm-library" class="pm-library o_not_editable" contenteditable="false">
+            <div class="pm-kit-heading"><h2>Resource Library</h2><p>Search by brand, product or resource title.</p></div>
+            <form action="/resource-center#pm-library" method="get" class="pm-library__filters" role="search">
+                <div class="pm-reorder-search pm-library__search">
+                    <t t-call="petmart_theme.icon"><t t-set="name" t-value="'search'"/></t>
+                    <input type="search" name="q" t-att-value="lib['q']" placeholder="Search resources…" aria-label="Search resources"/>
+                </div>
+                <select name="category" aria-label="Resource category">
+                    <option value="">All categories</option>
+                    <option t-foreach="lib['categories']" t-as="c" t-att-value="c[0]" t-att-selected="'selected' if lib['selected'].get('category') == c[0] else None" t-out="c[1]"/>
+                </select>
+                <select t-if="lib['brands']" name="brand" aria-label="Brand">
+                    <option value="">All brands</option>
+                    <option t-foreach="lib['brands']" t-as="b" t-att-value="b.id" t-att-selected="'selected' if lib['selected'].get('brand') == b.id else None" t-out="b.name"/>
+                </select>
+                <select t-if="lib['pcats']" name="pcat" aria-label="Product category">
+                    <option value="">All product categories</option>
+                    <option t-foreach="lib['pcats']" t-as="pc" t-att-value="pc.id" t-att-selected="'selected' if lib['selected'].get('pcat') == pc.id else None" t-out="pc.name"/>
+                </select>
+                <select t-if="lib['types']" name="type" aria-label="Resource type">
+                    <option value="">All types</option>
+                    <option t-foreach="lib['types']" t-as="ty" t-att-value="ty[0]" t-att-selected="'selected' if lib['selected'].get('type') == ty[0] else None" t-out="ty[1]"/>
+                </select>
+                <button type="submit" class="pm-btn pm-btn--blue">Search</button>
+            </form>
+            <p t-if="lib['filtering']" class="pm-reorder-found">
+                <t t-out="lib['total']"/> resource<t t-if="lib['total'] != 1">s</t> found. <a href="/resource-center#pm-library">Show all resources</a>
+            </p>
+
+            <div t-if="not lib['resources']" class="pm-reorder-empty">
+                <t t-if="lib['filtering']">No resources match your search. Try another word or remove a filter.</t>
+                <t t-else="">Our resource library is being prepared. New catalogues, guides and brand materials will be published here as they become available. Need something now? <a href="/contact-us#pm-enquiry-form">Request a resource</a>.</t>
+            </div>
+            <div t-else="" class="pm-library__grid">
+                <article t-foreach="lib['resources']" t-as="r" class="pm-resource">
+                    <div class="pm-resource__top">
+                        <span class="pm-resource__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="r._type_icon()"/></t></span>
+                        <span class="pm-resource__type" t-field="r.resource_type"/>
+                        <span t-if="r.restricted" class="pm-resource__lock">
+                            <t t-call="petmart_theme.icon"><t t-set="name" t-value="'lock'"/></t>Approved customers
+                        </span>
+                    </div>
+                    <h3 t-out="r.name"/>
+                    <p class="pm-resource__meta">
+                        <span t-field="r.category"/>
+                        <t t-if="r.brand_id"> · <t t-out="r.brand_id.name"/></t>
+                        <t t-if="r.product_category_id"> · <t t-out="r.product_category_id.name"/></t>
+                    </p>
+                    <p t-if="r.description" class="pm-resource__desc" t-out="r.description"/>
+                    <t t-if="r.restricted and not can_open">
+                        <a class="pm-btn pm-btn--line" t-att-href="request.website._petmart_unlock_url()">Sign in to access</a>
+                    </t>
+                    <t t-else="">
+                        <div t-if="r.embed_url and not r.file" class="pm-resource__video">
+                            <iframe t-att-src="r.embed_url" t-att-title="r.name" loading="lazy" allowfullscreen="allowfullscreen"
+                                    allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"/>
+                        </div>
+                        <div class="pm-resource__actions">
+                            <t t-if="r.file">
+                                <a class="pm-btn pm-btn--orange" t-attf-href="/resource-center/file/#{r.id}" target="_blank" rel="noopener">View</a>
+                                <a class="pm-btn pm-btn--line" t-attf-href="/resource-center/file/#{r.id}?download=1">Download</a>
+                            </t>
+                            <a t-elif="r.url and not r.embed_url" class="pm-btn pm-btn--orange" t-att-href="r.url" target="_blank" rel="noopener">Open Link</a>
+                        </div>
+                    </t>
+                    <p t-if="r.educational" class="pm-resource__disclaimer">General information only, not professional veterinary, medical or nutritional advice. <a href="/website-newsletter-disclaimer">Full disclaimer</a></p>
+                </article>
+            </div>
+            <p t-if="lib['more']" class="pm-reorder-more">
+                <a class="pm-btn pm-btn--line" t-attf-href="/resource-center?#{keep_query('q', 'category', 'brand', 'pcat', 'type', page=lib['page'] + 1)}#pm-library">Show more resources</a>
+            </p>
+            <p t-if="any(lib['resources'].mapped('educational'))" class="pm-library__disclaimer"><b>Disclaimer:</b> This content is provided for general informational and educational purposes only. It does not constitute professional veterinary, medical or nutritional advice. Users are encouraged to independently verify information and seek appropriate professional guidance before acting upon it. <a href="/website-newsletter-disclaimer">Read our full Website &amp; Newsletter Disclaimer.</a></p>
+        </div>
+    </template>
+
+</odoo>

@@ -67,7 +67,8 @@ def banner(eyebrow, title, tagline='', intro='', icon_name=None, trail=None, ext
         </section>'''
 
 
-def support_strip(title='Need Assistance?', text='Our business support team is here to help.', phone=True):
+def support_strip(title='Need Assistance?', text='Our business support team is here to help.', phone=True, actions=None):
+    """actions: [(label, href, style)] instead of the default Contact Us + Chat With Us."""
     phone_html = f'<a href="{PHONE_TEL}">{icon("phone")}{PHONE}</a>' if phone else ''
     return f'''<section class="container pm-kit-section">
             <div class="pm-kit-support">
@@ -81,8 +82,8 @@ def support_strip(title='Need Assistance?', text='Our business support team is h
                     {phone_html}
                 </div>
                 <div class="pm-kit-support__actions">
-                    <a class="pm-btn pm-btn--orange" href="/contact-us">Contact Us</a>
-                    <a class="pm-btn pm-btn--ghost" href="{WHATSAPP}" target="_blank" rel="noopener">{icon('chat')}Chat With Us</a>
+                    {''.join(button(*a) for a in actions) if actions else f'''<a class="pm-btn pm-btn--orange" href="/contact-us">Contact Us</a>
+                    <a class="pm-btn pm-btn--ghost" href="{WHATSAPP}" target="_blank" rel="noopener">{icon('chat')}Chat With Us</a>'''}
                 </div>
             </div>
             <p class="pm-kit-signoff"><b>PETS-MART — Where Pet Businesses Shop.</b><span>www.petsmartnigeria.com</span></p>

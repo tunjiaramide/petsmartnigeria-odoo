@@ -22,6 +22,7 @@
         'data/pages/contact_us.xml',
         'data/pages/faq.xml',
         'data/pages/wholesale_program.xml',
+        'data/pages/resource_center.xml',
     ],
     'assets': {
         'web.assets_frontend': [

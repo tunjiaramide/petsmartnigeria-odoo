@@ -8,6 +8,7 @@ Updated as each part of the website is built. Paths are Odoo menus; signed in as
 | # | Task | Where in Odoo | Notes |
 |---|------|---------------|-------|
 | 1 | Add the official social media links (Facebook, Instagram, LinkedIn, YouTube) | Website → Configuration → Settings → *Social Media* | Each icon in the footer appears only once its link is filled in. Paste the full address, e.g. `https://www.facebook.com/...` |
+| 2 | Upload the first resources (catalogues, product guides, brand, training and marketing materials) | Website → Resource Center → New | Until then the page shows "Our resource library is being prepared". Only publish verified material PETS-MART is authorised to share. See *Resource Center* below. |
 
 ## Ongoing: how to manage things
 
@@ -31,6 +32,16 @@ Good to know:
 - **Confirm before publishing** (client's own review list): approval timeframe, minimum order value and quantities,
   accepted payment methods, deadline for reporting damaged, missing or incorrect goods, business support hours,
   and whether cart items reserve stock. Adjust the answers if anything differs.
+
+### Resource Center (/resource-center)
+- Add a resource: **Website → Resource Center → New**. Give a title, the category (one of the six blocks), the type,
+  optionally a brand and product category, then either upload a file (PDF, image, Word, Excel, PowerPoint) or paste a link.
+  YouTube and Vimeo links play on the page.
+- **Approved customers only**: the resource is listed for everyone but only approved wholesale customers can open it.
+- **Published** off hides it from the website without deleting it. Drag rows in the list to change the order.
+- **Show the educational disclaimer** adds the short "general information only" note under guides and training material.
+- Visitors who are not signed in may see a new resource up to an hour later (page cache); signed-in users see it at once.
+- The text of the six blocks is edited in the website editor like the other Help Center pages; the library itself is locked.
 
 ### Contact Us and Technical Support messages
 - Messages sent through the website forms arrive by email at **info@petsmartnigeria.com** (with any attached files)

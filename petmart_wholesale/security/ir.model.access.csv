@@ -20,3 +20,5 @@ access_petmart_reorder_list_editor,petmart.reorder.list editor,model_petmart_reo
 access_petmart_reorder_list_system,petmart.reorder.list admin,model_petmart_reorder_list,base.group_system,1,1,1,1
 access_petmart_reorder_list_line_editor,petmart.reorder.list.line editor,model_petmart_reorder_list_line,group_petmart_editor,1,0,0,0
 access_petmart_reorder_list_line_system,petmart.reorder.list.line admin,model_petmart_reorder_list_line,base.group_system,1,1,1,1
+access_petmart_resource_editor,petmart.resource editor,model_petmart_resource,group_petmart_editor,1,1,1,1
+access_petmart_resource_system,petmart.resource admin,model_petmart_resource,base.group_system,1,1,1,1

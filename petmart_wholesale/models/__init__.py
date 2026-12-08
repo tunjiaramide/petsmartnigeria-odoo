@@ -9,3 +9,4 @@ from . import sale_order
 from . import price_access
 from . import enquiry
 from . import reorder_list
+from . import resource

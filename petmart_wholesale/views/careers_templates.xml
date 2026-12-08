@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Careers (client's brief, Dec 2026). The /careers page itself is a kit page
+         (petmart_theme/data/pages/careers.xml) that calls careers_vacancies for the live list.
+         Vacancies: Website > Careers > Vacancies; applications: Website > Careers > Applications. -->
+
+    <!-- Open vacancies (published, deadline not passed), or a note when there are none -->
+    <template id="careers_vacancies" name="Careers: current vacancies">
+        <t t-set="pm_vacancies" t-value="request.env['petmart.vacancy']._open_vacancies()"/>
+        <div class="pm-jobs o_not_editable" contenteditable="false">
+            <a t-foreach="pm_vacancies" t-as="pm_v" class="pm-job" t-att-href="pm_v.website_url">
+                <div class="pm-job__main">
+                    <h3 t-out="pm_v.name"/>
+                    <p class="pm-job__meta">
+                        <span t-out="pm_v.location"/>
+                        <span t-out="pm_v.employment_type_label()"/>
+                        <span t-if="pm_v.deadline">Apply by <t t-out="pm_v.deadline" t-options="{'widget': 'date', 'format': 'd MMMM yyyy'}"/></span>
+                    </p>
+                    <p t-if="pm_v.summary" class="pm-job__summary" t-out="pm_v.summary"/>
+                </div>
+                <span class="pm-job__go">View &amp; Apply <span aria-hidden="true">›</span></span>
+            </a>
+            <div t-if="not pm_vacancies" class="pm-jobs__none">
+                <p><b>There are no open vacancies at the moment.</b></p>
+                <p>New opportunities are published here as they become available. You are welcome to <a href="/careers/apply">submit your CV</a> for future consideration.</p>
+            </div>
+        </div>
+    </template>
+
+    <!-- One vacancy, in the client's standard format -->
+    <template id="vacancy_page" name="Careers: vacancy">
+        <t t-call="website.layout">
+            <t t-set="additional_title" t-value="vacancy.name + ' – Careers'"/>
+            <div id="wrap" class="pm-kit pm-careers">
+                <section class="pm-kit-banner">
+                    <div class="container">
+                        <nav class="pm-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i aria-hidden="true">/</i><a href="/careers">Careers</a><i aria-hidden="true">/</i><span t-out="vacancy.name"/></nav>
+                        <div class="pm-kit-banner__row">
+                            <div class="pm-kit-banner__copy">
+                                <p class="pm-kit-banner__eyebrow">Current Vacancy</p>
+                                <h1 t-out="vacancy.name"/>
+                                <p class="pm-job__meta pm-job__meta--light">
+                                    <span t-out="vacancy.location"/>
+                                    <span t-out="vacancy.employment_type_label()"/>
+                                    <span t-if="vacancy.deadline">Application deadline: <t t-out="vacancy.deadline" t-options="{'widget': 'date', 'format': 'd MMMM yyyy'}"/></span>
+                                </p>
+                                <div class="pm-kit-actions"><a class="pm-btn pm-btn--orange" t-attf-href="/careers/apply/#{vacancy.id}">Apply Now</a></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <div class="container"><div class="pm-job-detail">
+                    <article class="pm-job-detail__body">
+                        <section t-if="vacancy.description"><h2>Job Description</h2><div t-field="vacancy.description"/></section>
+                        <section t-if="vacancy.responsibilities"><h2>Responsibilities</h2><div t-field="vacancy.responsibilities"/></section>
+                        <section t-if="vacancy.qualifications"><h2>Qualifications</h2><div t-field="vacancy.qualifications"/></section>
+                        <section t-if="vacancy.experience"><h2>Experience Requirements</h2><p t-out="vacancy.experience"/></section>
+                    </article>
+                    <aside class="pm-job-detail__side">
+                        <dl>
+                            <dt>Location</dt><dd t-out="vacancy.location"/>
+                            <dt>Employment type</dt><dd t-out="vacancy.employment_type_label()"/>
+                            <t t-if="vacancy.deadline"><dt>Application deadline</dt><dd t-out="vacancy.deadline" t-options="{'widget': 'date', 'format': 'd MMMM yyyy'}"/></t>
+                        </dl>
+                        <a class="pm-btn pm-btn--orange" t-attf-href="/careers/apply/#{vacancy.id}">Apply Now</a>
+                        <p class="pm-job-detail__fraud">PETS-MART does not request payment from applicants at any stage of its recruitment process.</p>
+                    </aside>
+                </div></div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Employment application form: "Apply Now" (with a vacancy) and "Submit Your CV" (general) -->
+    <template id="application_page" name="Careers: application form">
+        <t t-call="website.layout">
+            <t t-set="additional_title" t-value="'Apply – ' + vacancy.name if vacancy else 'Submit Your CV – Careers'"/>
+            <div id="wrap" class="pm-kit pm-careers">
+                <section class="pm-kit-banner">
+                    <div class="container">
+                        <nav class="pm-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i aria-hidden="true">/</i><a href="/careers">Careers</a><i aria-hidden="true">/</i><span>Application</span></nav>
+                        <div class="pm-kit-banner__row">
+                            <div class="pm-kit-banner__copy">
+                                <p class="pm-kit-banner__eyebrow">Employment Application</p>
+                                <h1 t-if="vacancy" t-out="vacancy.name"/>
+                                <h1 t-else="">Submit Your CV</h1>
+                                <p class="pm-kit-banner__intro" t-if="vacancy">Complete the form below to apply for this position.</p>
+                                <p class="pm-kit-banner__intro" t-else="">We welcome applications from qualified individuals interested in future employment opportunities with PETS-MART.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="container pm-kit-section">
+                    <div id="pm-apply-form" class="pm-form o_not_editable" contenteditable="false">
+                        <div t-if="error" class="alert alert-danger" role="alert">
+                            <t t-if="error == 'missing'">Please fill in every field marked * with valid details.</t>
+                            <t t-elif="error == 'privacy'">Please accept the PETS-MART Privacy Policy to submit your application.</t>
+                            <t t-elif="error == 'cv'">Please attach your CV.</t>
+                            <t t-elif="error == 'size'">Your CV must be 5 MB or smaller.</t>
+                            <t t-elif="error == 'type'">Your CV must be a PDF or Word (.docx) document.</t>
+                            <t t-elif="error == 'busy'">We have received several applications from your connection. Please try again later.</t>
+                            <t t-else="">Something went wrong. Please try again.</t>
+                            Please attach your CV again before resubmitting.
+                        </div>
+                        <form action="/careers/apply/submit" method="post" enctype="multipart/form-data" class="pm-form__grid">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <input type="hidden" name="started" t-att-value="started"/>
+                            <input t-if="vacancy" type="hidden" name="vacancy_id" t-att-value="vacancy.id"/>
+                            <!-- left empty by people; robots fill it in -->
+                            <div class="pm-form__trap" aria-hidden="true">
+                                <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"/></label>
+                            </div>
+                            <label t-if="vacancy" class="pm-form__field pm-form__field--wide">
+                                <span>Position</span>
+                                <input type="text" t-att-value="vacancy.name" readonly="readonly"/>
+                            </label>
+                            <label t-else="" class="pm-form__field pm-form__field--wide">
+                                <span>Area of Interest <b>*</b></span>
+                                <select name="area" required="required">
+                                    <option value="">Select the area you are interested in</option>
+                                    <option t-foreach="areas" t-as="a" t-att-value="a[0]" t-out="a[1]"/>
+                                </select>
+                            </label>
+                            <label class="pm-form__field"><span>Full Name <b>*</b></span>
+                                <input type="text" name="applicant_name" placeholder="Enter your full name" required="required" maxlength="200" autocomplete="name"/></label>
+                            <label class="pm-form__field"><span>Email Address <b>*</b></span>
+                                <input type="email" name="email" placeholder="Enter your email address" required="required" maxlength="200" autocomplete="email"/></label>
+                            <label class="pm-form__field"><span>Telephone / WhatsApp <b>*</b></span>
+                                <input type="tel" name="phone" placeholder="Enter your phone number" required="required" maxlength="50" autocomplete="tel"/></label>
+                            <label class="pm-form__field"><span>Current Location <small>(optional)</small></span>
+                                <input type="text" name="location" placeholder="City, State" maxlength="200"/></label>
+                            <label class="pm-form__field"><span>Highest Qualification <small>(optional)</small></span>
+                                <input type="text" name="qualification" placeholder="e.g. DVM, B.Sc. Marketing" maxlength="200"/></label>
+                            <label class="pm-form__field"><span>Years of Relevant Experience <small>(optional)</small></span>
+                                <input type="text" name="experience_years" placeholder="e.g. 3" maxlength="50"/></label>
+                            <label class="pm-form__field pm-form__field--wide"><span>LinkedIn Profile <small>(optional)</small></span>
+                                <input type="url" name="linkedin" placeholder="https://www.linkedin.com/in/…" maxlength="200"/></label>
+                            <label class="pm-form__field pm-form__field--wide"><span>Cover Letter / Message <small>(optional)</small></span>
+                                <textarea name="cover_letter" rows="5" maxlength="2000" placeholder="Tell us briefly about yourself and the role you are interested in."/></label>
+                            <label class="pm-form__field pm-form__field--wide"><span>Upload Your CV <b>*</b> <small>(PDF or DOCX, maximum 5 MB)</small></span>
+                                <input type="file" name="cv" required="required" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"/></label>
+                            <label class="pm-form__check pm-form__field--wide">
+                                <input type="checkbox" name="privacy_ack" value="1" required="required"/>
+                                <span>I have read the PETS-MART <a href="/privacy-policy" target="_blank">Privacy Policy</a> and consent to the processing of my personal data for recruitment purposes. <b>*</b></span>
+                            </label>
+                            <label class="pm-form__check pm-form__field--wide">
+                                <input type="checkbox" name="keep_for_future" value="1"/>
+                                <span>I agree that PETS-MART may keep my application on file and contact me about future vacancies. <small>(optional)</small></span>
+                            </label>
+                            <p class="pm-form__note pm-form__field--wide">PETS-MART does not request payment from applicants at any stage of its recruitment process.</p>
+                            <div class="pm-form__submit pm-form__field--wide">
+                                <button type="submit" class="pm-btn pm-btn--orange">Submit Application</button>
+                                <small>Fields marked * are required.</small>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="application_thanks_page" name="Careers: application received">
+        <t t-call="website.layout">
+            <t t-set="additional_title">Application Received – Careers</t>
+            <div id="wrap" class="pm-status container py-5">
+                <div class="pm-status__card mx-auto text-center">
+                    <h1>Application Received</h1>
+                    <p>Thank you for your interest in pursuing a career with PETS-MART. We have successfully received your application, and a confirmation has been sent to your email address.</p>
+                    <p>Our recruitment team will review your qualifications and experience in relation to available employment opportunities. Please note that only shortlisted candidates will be contacted.</p>
+                    <div class="pm-kit-actions justify-content-center"><a class="pm-btn pm-btn--orange" href="/careers">Back to Careers</a></div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

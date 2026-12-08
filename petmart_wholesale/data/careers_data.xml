@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Careers (client's brief, Dec 2026). noupdate: staff can reword the emails in
+         Settings > Technical > Email Templates. -->
+    <data noupdate="1">
+
+        <!-- to the recruitment address (system parameter petmart.careers_email), CV attached -->
+        <record id="mail_application_notify" model="mail.template">
+            <field name="name">PETSMART: new job application (to the company)</field>
+            <field name="model_id" ref="petmart_wholesale.model_petmart_job_application"/>
+            <field name="email_from">{{ (user.company_id.email_formatted or object.notify_email) }}</field>
+            <field name="use_default_to" eval="False"/>
+            <field name="email_to">{{ object.notify_email }}</field>
+            <field name="reply_to">{{ object.email }}</field>
+            <field name="subject">[Job Application] {{ object.position_label }} – {{ object.applicant_name }}</field>
+            <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #0b1b3f;">
+    <p>A new job application was sent from the Careers page of www.petsmartnigeria.com.</p>
+    <table cellpadding="6" style="border-collapse: collapse;">
+        <tr><td><b>Position</b></td><td t-out="object.position_label"/></tr>
+        <tr><td><b>Name</b></td><td t-out="object.applicant_name"/></tr>
+        <tr><td><b>Email</b></td><td t-out="object.email"/></tr>
+        <tr><td><b>Telephone / WhatsApp</b></td><td t-out="object.phone"/></tr>
+        <tr t-if="object.location"><td><b>Location</b></td><td t-out="object.location"/></tr>
+        <tr t-if="object.qualification"><td><b>Highest qualification</b></td><td t-out="object.qualification"/></tr>
+        <tr t-if="object.experience_years"><td><b>Years of experience</b></td><td t-out="object.experience_years"/></tr>
+        <tr t-if="object.linkedin"><td><b>LinkedIn</b></td><td t-out="object.linkedin"/></tr>
+        <tr><td><b>May be kept for future vacancies</b></td><td t-out="'Yes' if object.keep_for_future else 'No'"/></tr>
+    </table>
+    <p t-if="object.cover_letter" style="white-space: pre-wrap; border-left: 3px solid #ff7a45; padding-left: 10px;" t-out="object.cover_letter"/>
+    <p>The CV is attached to this email.</p>
+    <p style="color: #5d6b8a; font-size: 12px;">All applications are also kept in Odoo under Website &gt; Careers &gt; Applications.</p>
+</div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+        <!-- client's automatic acknowledgement, word for word -->
+        <record id="mail_application_thanks" model="mail.template">
+            <field name="name">PETSMART: application received (to the applicant)</field>
+            <field name="model_id" ref="petmart_wholesale.model_petmart_job_application"/>
+            <field name="email_from">{{ (user.company_id.email_formatted or object.notify_email) }}</field>
+            <field name="use_default_to" eval="False"/>
+            <field name="email_to">{{ object.email }}</field>
+            <field name="reply_to">{{ object.notify_email }}</field>
+            <field name="subject">Application Received – PETS-MART</field>
+            <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #0b1b3f;">
+    <p>Dear Applicant,</p>
+    <p>Thank you for your interest in pursuing a career with PETS-MART.</p>
+    <p>We have successfully received your application. Our recruitment team will review your qualifications and experience in relation to available employment opportunities.</p>
+    <p>Please note that only shortlisted candidates will be contacted.</p>
+    <p>Thank you for considering PETS-MART as a prospective employer.</p>
+    <p>Kind regards,<br/>Recruitment Team<br/>PETS-MART<br/>www.petsmartnigeria.com</p>
+</div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+    </data>
+
+    <record id="cron_unpublish_expired_vacancies" model="ir.cron">
+        <field name="name">PETSMART: unpublish expired vacancies</field>
+        <field name="model_id" ref="petmart_wholesale.model_petmart_vacancy"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_unpublish_expired()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+    </record>
+</odoo>

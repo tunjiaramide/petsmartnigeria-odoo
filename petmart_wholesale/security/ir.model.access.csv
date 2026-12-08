@@ -30,3 +30,7 @@ access_petmart_policy_acceptance_salesman,petmart.policy.acceptance sales,model_
 access_petmart_policy_acceptance_system,petmart.policy.acceptance admin,model_petmart_policy_acceptance,base.group_system,1,0,0,0
 access_petmart_cookie_consent_editor,petmart.cookie.consent editor,model_petmart_cookie_consent,group_petmart_editor,1,0,0,0
 access_petmart_cookie_consent_system,petmart.cookie.consent admin,model_petmart_cookie_consent,base.group_system,1,0,0,1
+access_petmart_vacancy_careers,petmart.vacancy careers,model_petmart_vacancy,group_petmart_careers,1,1,1,1
+access_petmart_vacancy_system,petmart.vacancy admin,model_petmart_vacancy,base.group_system,1,1,1,1
+access_petmart_job_application_careers,petmart.job.application careers,model_petmart_job_application,group_petmart_careers,1,1,1,1
+access_petmart_job_application_system,petmart.job.application admin,model_petmart_job_application,base.group_system,1,1,1,1

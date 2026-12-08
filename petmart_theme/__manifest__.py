@@ -31,6 +31,7 @@
         'data/pages/cookie_policy.xml',
         'data/pages/website_newsletter_disclaimer.xml',
         'data/pages/about_us.xml',
+        'data/pages/careers.xml',
     ],
     'assets': {
         'web.assets_frontend': [

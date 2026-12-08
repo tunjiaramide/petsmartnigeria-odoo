@@ -1027,6 +1027,44 @@ body.pm-cc-open { overflow: hidden; }
     .pm-ob-logos a { min-height: 5.4rem; }
 }
 
+/* Careers (/careers, job pages, application form) */
+.pm-careers-lead { max-width: 52rem; margin: 0 auto; text-align: center; p { font-size: 1.12rem; color: $pm-ink; } }
+.pm-careers .pm-mv p + p { margin-top: .6rem; }
+.pm-careers-cv { display: flex; align-items: center; gap: 2rem; padding: 2.2rem 2.4rem; border-radius: 18px; background: #f3f7fd; border: 1.5px solid $pm-line;
+    .pm-careers-cv__copy { flex: 1; p { margin-bottom: .4rem; } }
+    .pm-kit-actions { flex: none; margin: 0; } }
+#wrapwrap main .pm-careers-cv h2 { margin-bottom: .6rem; }
+.pm-jobs { display: grid; gap: .8rem; max-width: 60rem; margin: 0 auto; }
+.pm-job { display: flex; align-items: center; gap: 1.5rem; padding: 1.3rem 1.5rem; border-radius: 14px; background: #fff; border: 1.5px solid $pm-line;
+    text-decoration: none !important; color: $pm-ink !important; transition: border-color .15s, box-shadow .15s;
+    &:hover { border-color: $pm-blue; box-shadow: 0 8px 22px rgba(12, 33, 96, .1); }
+    h3 { font-size: 1.15rem; color: $pm-navy; margin: 0 0 .3rem; } }
+.pm-job__main { flex: 1; min-width: 0; }
+.pm-job__meta { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin: 0; font-size: .88rem; color: $pm-muted; font-weight: 600;
+    span + span::before { content: '•'; margin-right: 1rem; color: $pm-orange; }
+    &--light { color: #dce6ff; margin: .3rem 0 .6rem; } }
+.pm-job__summary { margin: .5rem 0 0; font-size: .95rem; }
+.pm-job__go { flex: none; font-weight: 700; color: $pm-blue; span { margin-left: .2rem; } }
+.pm-jobs__none { text-align: center; padding: 1.8rem 1.5rem; border-radius: 14px; background: #f3f7fd; border: 1.5px dashed $pm-line;
+    p { margin: .2rem 0; } }
+.pm-job-detail { display: grid; grid-template-columns: 1fr 19rem; gap: 2.5rem; align-items: start; margin-top: 2.2rem; margin-bottom: 1rem; }
+.pm-job-detail__body section + section { margin-top: 1.8rem; }
+#wrapwrap main .pm-job-detail__body h2 { font-size: 1.35rem; color: $pm-navy; margin-bottom: .6rem; }
+.pm-job-detail__side { position: sticky; top: 9rem; padding: 1.5rem; border-radius: 16px; background: #f3f7fd; border: 1.5px solid $pm-line;
+    dl { margin: 0 0 1.2rem; } dt { font-size: .8rem; color: $pm-muted; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+    dd { margin: 0 0 .8rem; font-weight: 600; color: $pm-navy; }
+    .pm-btn { display: block; text-align: center; } }
+.pm-job-detail__fraud { margin: 1rem 0 0; font-size: .82rem; color: $pm-muted; }
+.pm-careers #pm-apply-form { max-width: 56rem; margin: 0 auto; }
+@media (max-width: 991px) {
+    .pm-job-detail { grid-template-columns: 1fr; }
+    .pm-job-detail__side { position: static; }
+}
+@media (max-width: 767px) {
+    .pm-careers-cv { flex-direction: column; align-items: flex-start; padding: 1.6rem 1.3rem; }
+    .pm-job { flex-direction: column; align-items: flex-start; gap: .7rem; }
+}
+
 /* Legal pages: plain header, no decorative ring (client: minimal, no decorative banners) */
 .pm-legal-page .pm-kit-banner::after { display: none; }
 

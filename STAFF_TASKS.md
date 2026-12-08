@@ -14,6 +14,9 @@ Updated as each part of the website is built. Paths are Odoo menus; signed in as
 | 5 | Publish the first blog posts | Open **/blog** while signed in → **+ New → Blog Post** (or **Website → Site → Blog Posts**) | The blog is empty. Each post needs a title, a cover photo (click the cover, *Background*) and the article. The blog's own title, subtitle and cover photo can be edited on /blog in the editor. |
 | 6 | Replace the About Us photos with actual PETS-MART photographs | Open **/about-us** → **Edit** → click a photo → **Replace** | The client asked for real photos (warehouse, team, premises, deliveries). The page uses product photos from the shop until then, in 4 places: *Who We Are*, *Our Product Portfolio*, *Our Global Partnerships* and *Quality and Regulatory Compliance*. Landscape photos of at least 1200 px wide look best. |
 | 7 | Upload the 5 missing brand logos: Royal Canin, Boréal, Gemon, Bugalugs, Animology | **Website → eCommerce → Brands** → click **View** at the end of the brand's row → click the logo box → upload → **Save** | The client's zip had only 6 of the 11 logos. Until a logo is uploaded, the Our Brands page shows the brand's name in its tile. Use the original PNG/SVG-quality logo, on white or transparent. |
+| 8 | Confirm where job applications should go | **Settings → Technical → System Parameters** → key `petmart.careers_email` (create it if missing) | The client's brief says info@petsmartnigeria.com "pending confirmation". Applications go there until this key is set; put a different address (e.g. careers@…) in the value to change it. |
+| 9 | Give the Recruitment role to whoever handles applications | **Settings → Users** → open the user → *PETSMART* section → **Careers: Recruitment** | Applications contain personal data and CVs: only this role and Odoo administrators can see them. |
+| 10 | Replace the Careers photo with a PETS-MART team photograph | Open **/careers** → **Edit** → click the photo in *Why Work with Us?* → **Replace** | Uses a shop photo until then. |
 
 ## Ongoing: how to manage things
 
@@ -63,6 +66,25 @@ What customers accept (client's "Mandatory Customer Acknowledgements"):
 - Spektrum: the page uses the "Spektrum Cat Litter" brand (its logo is the cat litter one). Gemon and Leo's
   were added to the brand list for this page; assign them to their products when those are added.
 - The page text (titles, subtitles, band) can be edited on the page in the website editor.
+
+### Careers (/careers): vacancies and applications
+- **Publish a vacancy:** **Website → Careers → Vacancies → New**. Fill in the client's standard format: job
+  title, location, employment type, job description, responsibilities, qualifications, experience required and
+  application deadline (plus a one-line summary for the list), then **Publish on the website**. It appears under
+  *Current Vacancies* on /careers with its own page and an **Apply Now** button.
+- **Expiry is automatic:** the day after the deadline the vacancy disappears from the website (a daily job also
+  unpublishes it in the backend; it shows an "Expired" ribbon). To reopen, move the deadline and publish again.
+- **Applications:** **Website → Careers → Applications**. Each one shows the applicant's details, the CV (click
+  to download), the cover letter and their consent. Move it through *Under review → Shortlist → Not selected /
+  close*; notes and emails can be added at the bottom. Each application is also emailed (with the CV) to the
+  recruitment address, and the applicant automatically receives the client's acknowledgement email.
+- **Submit Your CV** (general applications) arrive without a vacancy; filter **General CVs** to see them.
+- **Data retention:** applicants may tick "keep my application on file for future vacancies". For those who did
+  not (filter **Not to be kept**), delete the application once that recruitment is finished.
+- The form accepts PDF and Word (.docx) CVs up to 5 MB, and has spam protection (hidden trap field, timing check
+  and a limit of 5 applications per hour from one connection).
+- The two emails can be reworded in **Settings → Technical → Email Templates** ("PETSMART: application received"
+  and "PETSMART: new job application").
 
 ### Blog (/blog) and disclaimers
 - The footer **BLOG** button opens the blog. Write posts on the website (**+ New → Blog Post**) and click **Publish**.

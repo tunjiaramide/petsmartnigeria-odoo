@@ -166,6 +166,7 @@ LINKS = {
     'Reorder': '/reorder',
     'FAQs': '/faq',
     'Terms & Conditions': '/terms-and-conditions-of-sale',
+    'Report a Technical Issue': '#pm-support-form',  # form section on /technical-support (step 6)
 }
 
 

@@ -16,3 +16,7 @@ access_loyalty_mail_petmart_editor,loyalty.mail editor,loyalty.model_loyalty_mai
 access_loyalty_card_petmart_editor,loyalty.card editor,loyalty.model_loyalty_card,group_petmart_editor,1,1,1,0
 access_petmart_enquiry_editor,petmart.enquiry editor,model_petmart_enquiry,group_petmart_editor,1,1,0,1
 access_petmart_enquiry_system,petmart.enquiry admin,model_petmart_enquiry,base.group_system,1,1,1,1
+access_petmart_reorder_list_editor,petmart.reorder.list editor,model_petmart_reorder_list,group_petmart_editor,1,0,0,0
+access_petmart_reorder_list_system,petmart.reorder.list admin,model_petmart_reorder_list,base.group_system,1,1,1,1
+access_petmart_reorder_list_line_editor,petmart.reorder.list.line editor,model_petmart_reorder_list_line,group_petmart_editor,1,0,0,0
+access_petmart_reorder_list_line_system,petmart.reorder.list.line admin,model_petmart_reorder_list_line,base.group_system,1,1,1,1

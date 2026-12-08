@@ -241,3 +241,14 @@ document.addEventListener('change', (ev) => {
     }
 });
 document.querySelectorAll('.pm-review').forEach(pmReviewUpdate);
+// "Save to List": the new-list name box shows when "+ New list…" is chosen
+document.addEventListener('change', (ev) => {
+    const select = ev.target.closest('.pm-review__list');
+    if (select) {
+        const name = select.parentElement.querySelector('.pm-review__newname');
+        name.classList.toggle('d-none', select.value !== '');
+        if (select.value === '') {
+            name.focus();
+        }
+    }
+});

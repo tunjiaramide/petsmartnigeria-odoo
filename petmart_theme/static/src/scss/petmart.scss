@@ -446,6 +446,11 @@ $pm-font: 'Lexend', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 .pm-logo--footer { display: inline-block; .pm-logo__img { height: 3.4rem; } }
 @media (max-width: 575px) { .pm-logo__img { height: 2.3rem; } }
+/* the website editor turns the logo's width/height attributes into inline sizes (720 x 233 px);
+   !important keeps the logo at its normal size while editing */
+#wrapwrap .pm-logo .pm-logo__img { height: 3rem !important; width: auto !important; max-width: none; }
+#wrapwrap .pm-logo--footer .pm-logo__img { height: 3.4rem !important; }
+@media (max-width: 575px) { #wrapwrap .pm-logo .pm-logo__img { height: 2.3rem !important; } }
 
 /* Odoo's stock phone header ("Your Logo" bar) is replaced by ours */
 #wrapwrap > header .o_header_mobile { display: none !important; }
@@ -517,3 +522,126 @@ $pm-font: 'Lexend', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     .pm-signup__checks { grid-template-columns: repeat(2, 1fr); }
 }
 #wrapwrap .oe_signup_form.pm-signup > .field-password, #wrapwrap .oe_signup_form.pm-signup > .field-confirm_password { align-self: end; }
+
+/* ===================================================================
+   Page kits (Help Center + Legal & Policies pages). Markup comes from
+   tools/pages/kit.py. Navy, orange and white, as the client asked.
+   =================================================================== */
+.pm-btn--ghost { background: transparent; border: 1.5px solid rgba(255, 255, 255, .85); }
+.pm-btn .pm-icon { width: 1.1em; height: 1.1em; margin-right: .45rem; vertical-align: -.15em; }
+.pm-kit { padding-bottom: 2.5rem; }
+.pm-kit-section { margin-top: 2.2rem; }
+.pm-kit-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.2rem; }
+
+/* breadcrumb */
+.pm-crumbs { display: flex; flex-wrap: wrap; gap: .45rem; font-size: .78rem; margin-bottom: 1rem; color: #b9c9ee;
+    i { font-style: normal; opacity: .6; } }
+/* links on navy: Odoo's link colour rule is more specific, hence !important */
+#wrapwrap main .pm-crumbs a { color: #dce6ff !important; &:hover { color: #fff !important; } }
+
+/* navy banner */
+.pm-kit-banner { position: relative; overflow: hidden; background: linear-gradient(115deg, $pm-navy 0%, $pm-blue-dark 60%, #163a8f 100%); color: #fff; padding: 1.4rem 0 2rem;
+    &::after { content: ''; position: absolute; right: -4rem; bottom: -5rem; width: 16rem; height: 16rem; border-radius: 50%; border: 2.2rem solid $pm-orange; }
+    .container { position: relative; z-index: 1; } }
+.pm-kit-banner__row { display: flex; align-items: center; gap: 2rem; }
+.pm-kit-banner__icon { flex: none; display: grid; place-items: center; width: 6rem; height: 6rem; padding-right: 2rem; border-right: 2px solid rgba(255, 255, 255, .35); box-sizing: content-box;
+    .pm-icon { width: 4.2rem; height: 4.2rem; } }
+.pm-kit-banner__eyebrow { margin: 0 0 .2rem; font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #ffd1bd; }
+#wrapwrap main .pm-kit-banner h1 { color: #fff; font-size: clamp(1.7rem, 3.4vw, 2.6rem); margin: 0 0 .35rem; }
+.pm-kit-banner__tagline { margin: 0 0 .3rem; font-size: 1.08rem; font-weight: 700; }
+.pm-kit-banner__intro { margin: 0; max-width: 46rem; color: #dce6ff; font-size: .92rem; }
+.pm-kit-banner__dates { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin: .7rem 0 0; font-size: .82rem; color: #dce6ff; b { color: #fff; } }
+
+/* section heading with orange rules either side */
+.pm-kit-heading { text-align: center; margin-bottom: 1.4rem;
+    h2 { display: flex; align-items: center; justify-content: center; gap: 1.2rem; font-size: clamp(1.4rem, 2.6vw, 2rem); margin: 0;
+        &::before, &::after { content: ''; flex: 0 1 9rem; height: 2px; background: $pm-orange; } }
+    p { margin: .3rem 0 0; color: $pm-muted; } }
+
+/* Help Center: clickable blocks + panel */
+.pm-hc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.pm-hc-card { display: flex; flex-direction: column; align-items: center; text-align: center; gap: .35rem; padding: 1.4rem 1.2rem 1rem; background: #f7f9fe; border: 1.5px solid $pm-blue-dark; border-radius: 14px; color: $pm-ink; font: inherit; cursor: pointer; transition: box-shadow .15s, transform .15s, background .15s;
+    &:hover { box-shadow: 0 10px 24px rgba(15, 42, 107, .14); transform: translateY(-2px); }
+    &:focus-visible { outline: 3px solid rgba($pm-orange, .6); outline-offset: 2px; }
+    &:not(.collapsed) { background: #fff; border-color: $pm-orange; box-shadow: 0 0 0 3px rgba($pm-orange, .25); .pm-hc-card__go { transform: rotate(90deg); } } }
+.pm-hc-card__icon { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: #e3eafa; color: $pm-blue-dark; margin-bottom: .3rem;
+    .pm-icon { width: 2rem; height: 2rem; } }
+.pm-hc-card__title { font-size: 1.12rem; font-weight: 700; line-height: 1.25; }
+.pm-hc-card__summary { font-size: .88rem; color: $pm-muted; flex: 1; }
+.pm-hc-card__go { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; margin-top: .5rem; border-radius: 50%; background: $pm-orange; color: #fff; transition: transform .2s;
+    .pm-icon { width: 1rem; height: 1rem; } }
+.pm-hc-panels { margin-top: 1rem; }
+.pm-hc-panel { scroll-margin-top: 11rem; }
+.pm-hc-panel__inner { border: 1.5px solid $pm-line; border-top: 4px solid $pm-orange; border-radius: 14px; padding: 1.5rem 1.8rem; background: #fff;
+    h2 { font-size: 1.35rem; margin-bottom: .8rem; }
+    h3 { font-size: 1rem; margin: 1.1rem 0 .4rem; color: $pm-blue-dark; }
+    p, li { font-size: .92rem; line-height: 1.6; }
+    ul, ol { padding-left: 1.3rem; } }
+
+/* numbered journey band */
+.pm-kit-journey { background: #f2f5fb; border-radius: 18px; padding: 1.8rem 1.5rem; text-align: center;
+    h2 { font-size: clamp(1.3rem, 2.4vw, 1.8rem); margin-bottom: 1.3rem; }
+    ol { display: flex; justify-content: center; list-style: none; padding: 0; margin: 0 0 1.4rem; }
+    li { position: relative; flex: 1; max-width: 13rem; display: flex; flex-direction: column; align-items: center; gap: .5rem;
+        &:not(:last-child)::after { content: ''; position: absolute; top: 1.2rem; left: calc(50% + 1.6rem); right: calc(-50% + 1.6rem); border-top: 2px dashed #9aa8c7; }
+        span { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: $pm-blue-dark; color: #fff; font-weight: 700; }
+        &:last-child span { background: $pm-orange; }
+        b { font-size: .92rem; } }
+    .pm-btn { padding: .8rem 3rem; font-size: 1rem; }
+    p { margin: .7rem 0 0; } }
+
+/* support strip */
+.pm-kit-support { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.6rem; background: linear-gradient(115deg, $pm-navy, $pm-blue-dark); color: #fff; border-radius: 16px; padding: 1.2rem 1.6rem; }
+.pm-kit-support__icon .pm-icon { width: 3rem; height: 3rem; }
+.pm-kit-support__copy { flex: 1 1 14rem; padding-left: 1.4rem; border-left: 2px solid rgba(255, 255, 255, .35);
+    p { margin: 0; color: #dce6ff; font-size: .9rem; } }
+#wrapwrap main .pm-kit-support h2 { color: #fff; font-size: 1.35rem; margin: 0 0 .1rem; }
+.pm-kit-support__contact { display: flex; flex-direction: column; gap: .35rem; font-size: .9rem;
+    .pm-icon { width: 1.1rem; height: 1.1rem; margin-right: .5rem; vertical-align: -.2em; } }
+#wrapwrap main .pm-kit-support__contact a { color: #fff !important; &:hover { color: #ffd1bd !important; } }
+.pm-kit-support__actions { display: flex; gap: .6rem; flex-wrap: wrap; }
+.pm-kit-signoff { display: flex; flex-direction: column; align-items: center; margin: 1.4rem 0 0; font-size: .92rem; color: $pm-ink; span { color: $pm-muted; } }
+
+/* Legal pages */
+.pm-legal-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.6rem;
+    > div { border: 1px solid $pm-line; border-left: 4px solid $pm-orange; border-radius: 10px; padding: .9rem 1.1rem; }
+    b { display: block; margin-bottom: .2rem; } p { margin: 0; font-size: .86rem; color: $pm-muted; } }
+.pm-legal-layout { display: grid; grid-template-columns: 16rem 1fr; gap: 2rem; align-items: start; }
+.pm-legal-toc { position: sticky; top: 11rem; max-height: calc(100vh - 13rem); overflow: auto; border: 1px solid $pm-line; border-radius: 12px; padding: 1rem 1.1rem; font-size: .84rem;
+    > b { display: block; margin-bottom: .5rem; color: $pm-blue-dark; text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; }
+    ol { margin: 0; padding-left: 1.2rem; } li { margin-bottom: .35rem; } }
+.pm-legal-tools { display: flex; justify-content: flex-end; gap: .5rem; margin-bottom: .6rem;
+    button { background: none; border: 1px solid $pm-line; border-radius: 8px; padding: .35rem .8rem; font-size: .8rem; color: $pm-blue-dark; cursor: pointer; &:hover { border-color: $pm-blue-dark; } }
+    .pm-icon { width: 1rem; height: 1rem; margin-right: .35rem; vertical-align: -.2em; } }
+.pm-legal-accordion { --bs-accordion-border-color: #dfe3ea; --bs-accordion-active-color: #{$pm-blue-dark}; --bs-accordion-btn-focus-box-shadow: 0 0 0 3px #{rgba($pm-orange, .3)};
+    .accordion-item { border-left: 0; border-right: 0; border-radius: 0 !important; scroll-margin-top: 11rem; }
+    .accordion-button { padding: 1rem .2rem; font-size: 1rem; color: $pm-ink; box-shadow: none; }
+    .accordion-button:not(.collapsed) { color: $pm-blue-dark; }
+    .accordion-body { padding: 0 .2rem 1.2rem; font-size: .92rem; line-height: 1.65;
+        h3 { font-size: .98rem; margin: 1rem 0 .35rem; color: $pm-blue-dark; } ul, ol { padding-left: 1.3rem; } } }
+.pm-legal-related { margin-top: 1.4rem; font-size: .88rem; }
+
+@media (max-width: 991px) {
+    .pm-hc-grid { grid-template-columns: repeat(2, 1fr); }
+    .pm-legal-layout { grid-template-columns: 1fr; }
+    .pm-legal-toc { position: static; max-height: none; }
+    .pm-legal-summary { grid-template-columns: 1fr; }
+}
+@media (max-width: 575px) {
+    .pm-hc-grid { grid-template-columns: 1fr; }
+    .pm-kit-banner__icon { display: none; }
+    .pm-kit-journey ol { flex-direction: column; align-items: center; gap: 1rem; }
+    .pm-kit-journey li::after { display: none; }
+    .pm-kit-support__copy { padding-left: 0; border-left: 0; }
+    .pm-hc-panel__inner { padding: 1.2rem; }
+}
+
+/* print: only the policy, every section open */
+@media print {
+    header#top, #footer, .pm-legal-toc, .pm-legal-tools, .pm-kit-support, .pm-crumbs, .o_cookies_bar { display: none !important; }
+    .pm-kit-banner { background: none !important; color: #000; padding: 0; &::after { display: none; } }
+    #wrapwrap main .pm-kit-banner h1, .pm-kit-banner__dates b { color: #000; }
+    .pm-kit-banner__eyebrow, .pm-kit-banner__dates, .pm-kit-banner__intro { color: #333; }
+    .pm-legal-layout { display: block; }
+    .pm-legal-accordion .collapse { display: block !important; height: auto !important; }
+}

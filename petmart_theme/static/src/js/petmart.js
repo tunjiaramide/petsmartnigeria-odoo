@@ -105,3 +105,50 @@ document.addEventListener('keydown', (ev) => {
         }
     }
 });
+
+/* Page kits (Help Center + Legal pages). Sections open through their own Bootstrap
+   toggle buttons, so the same code works in the website editor. */
+const pmOpenSection = (id) => {
+    const target = id && document.getElementById(id);
+    const btn = target && document.querySelector(`[data-bs-toggle="collapse"][data-bs-target="#${id}"]`);
+    if (!btn) {
+        return false;
+    }
+    if (btn.classList.contains('collapsed')) {
+        btn.click();
+    }
+    (target.closest('.accordion-item') || btn).scrollIntoView({ behavior: 'smooth', block: 'start' });
+    return true;
+};
+// Help Center: bring the opened panel into view (it sits under the grid of blocks)
+document.addEventListener('shown.bs.collapse', (ev) => {
+    if (ev.target.classList.contains('pm-hc-panel')) {
+        const box = ev.target.getBoundingClientRect();
+        if (box.top < 0 || box.top > window.innerHeight * 0.6) {
+            ev.target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+});
+// Contents list and in-page links (#tos-3, #pm-hc-reset-password) open their section
+document.addEventListener('click', (ev) => {
+    const link = ev.target.closest('.pm-kit a[href^="#"]');
+    if (link && pmOpenSection(link.getAttribute('href').slice(1))) {
+        ev.preventDefault();
+        history.replaceState(null, '', link.getAttribute('href'));
+    }
+    const all = ev.target.closest('[data-pm-legal]');
+    if (all) {
+        const open = all.dataset.pmLegal === 'open';
+        all.closest('.pm-legal-main').querySelectorAll('.accordion-button').forEach((btn) => {
+            if (btn.classList.contains('collapsed') === open) {
+                btn.click();
+            }
+        });
+    }
+});
+// Link from another page straight to a section: /terms-of-service#tos-4
+window.addEventListener('load', () => {
+    if (location.hash.length > 1 && document.querySelector('.pm-kit')) {
+        pmOpenSection(decodeURIComponent(location.hash.slice(1)));
+    }
+});

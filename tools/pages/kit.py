@@ -1,0 +1,217 @@
+"""Page kits for the client's Help Center and Legal & Policies pages.
+
+Content for each page lives in tools/pages/content/<key>.py as plain Python data;
+`python tools/pages/build.py` turns it into petmart_theme/data/pages/<key>.xml.
+
+Each generated file holds two records:
+  * the page template (ir.ui.view): updated by every module upgrade until staff edit
+    the page in the website editor; Odoo then keeps their own copy, which upgrades
+    never overwrite;
+  * the website.page (URL, SEO title, description), noupdate so staff changes to
+    those survive upgrades.
+
+Body text is written as small XHTML fragments (<p>, <ul>, <ol>, <b>, <a>), which are
+copied into the page as they are.
+"""
+from xml.sax.saxutils import escape, quoteattr
+
+PHONE = '+234 803-305-9367'
+PHONE_TEL = 'tel:+2348033059367'
+WHATSAPP = 'https://wa.me/2348033059367'
+EMAIL = 'info@petsmartnigeria.com'
+
+
+def icon(name, cls=''):
+    """Icon from petmart_theme.icon (inline SVG)."""
+    wrap = ' class=%s' % quoteattr(cls) if cls else ''
+    return '<span%s><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;%s&apos;"/></t></span>' % (wrap, name)
+
+
+def button(label, href, style='orange'):
+    target = ' target="_blank" rel="noopener"' if href.startswith('http') else ''
+    return '<a class="pm-btn pm-btn--%s" href=%s%s>%s</a>' % (style, quoteattr(href), target, escape(label))
+
+
+def buttons(items):
+    """items: [(label, href, style?), ...]"""
+    if not items:
+        return ''
+    return '<div class="pm-kit-actions">%s</div>' % ''.join(button(*i) for i in items)
+
+
+def breadcrumb(trail):
+    """trail: [(label, href or None), ...] after Home."""
+    parts = ['<a href="/">Home</a>']
+    for label, href in trail:
+        parts.append('<a href=%s>%s</a>' % (quoteattr(href), escape(label)) if href else '<span>%s</span>' % escape(label))
+    return '<nav class="pm-crumbs" aria-label="Breadcrumb">%s</nav>' % '<i aria-hidden="true">/</i>'.join(parts)
+
+
+def banner(eyebrow, title, tagline='', intro='', icon_name=None, trail=None, extra=''):
+    """Compact navy page header."""
+    art = icon(icon_name, 'pm-kit-banner__icon') if icon_name else ''
+    return f'''<section class="pm-kit-banner">
+            <div class="container">
+                {breadcrumb(trail or [])}
+                <div class="pm-kit-banner__row">
+                    {art}
+                    <div class="pm-kit-banner__copy">
+                        <p class="pm-kit-banner__eyebrow">{escape(eyebrow)}</p>
+                        <h1>{escape(title)}</h1>
+                        {f'<p class="pm-kit-banner__tagline">{escape(tagline)}</p>' if tagline else ''}
+                        {f'<p class="pm-kit-banner__intro">{escape(intro)}</p>' if intro else ''}
+                        {extra}
+                    </div>
+                </div>
+            </div>
+        </section>'''
+
+
+def support_strip(title='Need Assistance?', text='Our business support team is here to help.', phone=True):
+    phone_html = f'<a href="{PHONE_TEL}">{icon("phone")}{PHONE}</a>' if phone else ''
+    return f'''<section class="container pm-kit-section">
+            <div class="pm-kit-support">
+                {icon('headset', 'pm-kit-support__icon')}
+                <div class="pm-kit-support__copy">
+                    <h2>{escape(title)}</h2>
+                    <p>{escape(text)}</p>
+                </div>
+                <div class="pm-kit-support__contact">
+                    <a href="mailto:{EMAIL}">{icon('mail')}{EMAIL}</a>
+                    {phone_html}
+                </div>
+                <div class="pm-kit-support__actions">
+                    <a class="pm-btn pm-btn--orange" href="/contactus">Contact Us</a>
+                    <a class="pm-btn pm-btn--ghost" href="{WHATSAPP}" target="_blank" rel="noopener">{icon('chat')}Chat With Us</a>
+                </div>
+            </div>
+            <p class="pm-kit-signoff"><b>PETS-MART — Where Pet Businesses Shop.</b><span>www.petsmartnigeria.com</span></p>
+        </section>'''
+
+
+# ---------------------------------------------------------------- Help Center kit
+
+def help_blocks(blocks, heading='How Can We Help You?', sub='Select a category below.'):
+    """Six (or any number of) clickable blocks; a click opens that block's panel under
+    the grid and closes the others. blocks: [dict(id, title, summary, icon, body, buttons)]"""
+    cards, panels = [], []
+    for b in blocks:
+        pid = 'pm-hc-%s' % b['id']
+        cards.append(f'''<button type="button" class="pm-hc-card collapsed" data-bs-toggle="collapse" data-bs-target="#{pid}" aria-controls="{pid}" aria-expanded="false">
+                    {icon(b['icon'], 'pm-hc-card__icon')}
+                    <span class="pm-hc-card__title">{escape(b['title'])}</span>
+                    <span class="pm-hc-card__summary">{escape(b['summary'])}</span>
+                    <span class="pm-hc-card__go" aria-hidden="true">{icon('arrow-right')}</span>
+                </button>''')
+        panels.append(f'''<div id="{pid}" class="pm-hc-panel collapse" data-bs-parent="#pm-hc-panels">
+                    <div class="pm-hc-panel__inner">
+                        <h2>{escape(b['title'])}</h2>
+                        {b['body']}
+                        {buttons(b.get('buttons'))}
+                    </div>
+                </div>''')
+    return f'''<section class="container pm-kit-section">
+            <div class="pm-kit-heading"><h2>{escape(heading)}</h2><p>{escape(sub)}</p></div>
+            <div class="pm-hc-grid">
+                {''.join(cards)}
+            </div>
+            <div id="pm-hc-panels" class="pm-hc-panels">
+                {''.join(panels)}
+            </div>
+        </section>'''
+
+
+def journey(title, steps, cta=None, note=None):
+    """Numbered steps band; the last step is orange. cta: (label, href), note: XHTML."""
+    items = ''.join(f'<li><span>{i}</span><b>{escape(s)}</b></li>' for i, s in enumerate(steps, 1))
+    return f'''<section class="container pm-kit-section">
+            <div class="pm-kit-journey">
+                <h2>{escape(title)}</h2>
+                <ol>{items}</ol>
+                {button(*cta) if cta else ''}
+                {f'<p>{note}</p>' if note else ''}
+            </div>
+        </section>'''
+
+
+# ---------------------------------------------------------------- Legal kit
+
+def legal_body(sections, uid, summary=None, related=None):
+    """Numbered sections as Odoo's own Accordion block (staff can add, remove and move
+    sections in the editor), all closed, with a clickable contents list.
+    sections: [(title, xhtml), ...]; summary: [(title, text), ...] compact blocks."""
+    toc = ''.join(f'<li><a href="#{uid}-{i}">{escape(t)}</a></li>' for i, (t, _) in enumerate(sections, 1))
+    items = []
+    for i, (title, body) in enumerate(sections, 1):
+        items.append(f'''<div class="accordion-item position-relative z-1" data-name="Accordion Item">
+                        <button type="button" id="{uid}-{i}-btn" class="accordion-header accordion-button collapsed justify-content-between gap-2 bg-transparent fw-bold text-decoration-none text-reset transition-none" data-bs-target="#{uid}-{i}" aria-controls="{uid}-{i}" data-bs-toggle="collapse" aria-expanded="false"><span class="flex-grow-1">{i}. {escape(title)}</span></button>
+                        <div id="{uid}-{i}" class="accordion-collapse collapse" role="region" aria-labelledby="{uid}-{i}-btn">
+                            <div class="accordion-body">{body}</div>
+                        </div>
+                    </div>''')
+    summary_html = ''
+    if summary:
+        summary_html = '<div class="pm-legal-summary">%s</div>' % ''.join(
+            f'<div><b>{escape(t)}</b><p>{escape(x)}</p></div>' for t, x in summary)
+    related_html = ''
+    if related:
+        related_html = '<p class="pm-legal-related"><b>Related policies:</b> %s</p>' % ' · '.join(
+            f'<a href={quoteattr(h)}>{escape(l)}</a>' for l, h in related)
+    return f'''<section class="container pm-kit-section pm-legal">
+            {summary_html}
+            <div class="pm-legal-layout">
+                <aside class="pm-legal-toc">
+                    <b>Contents</b>
+                    <ol>{toc}</ol>
+                </aside>
+                <div class="pm-legal-main">
+                    <div class="pm-legal-tools">
+                        <button type="button" class="pm-legal-expand" data-pm-legal="open">Expand all</button>
+                        <button type="button" class="pm-legal-expand" data-pm-legal="close">Collapse all</button>
+                        <button type="button" class="pm-legal-print" onclick="window.print()">{icon('printer')}Print</button>
+                    </div>
+                    <div class="s_accordion" data-name="Accordion">
+                        <div class="accordion pm-legal-accordion">
+                    {''.join(items)}
+                        </div>
+                    </div>
+                    {related_html}
+                </div>
+            </div>
+        </section>'''
+
+
+def legal_dates(effective, updated, version=None):
+    v = f'<span>Version: <b>{escape(version)}</b></span>' if version else ''
+    return f'<p class="pm-kit-banner__dates"><span>Effective date: <b>{escape(effective)}</b></span><span>Last updated: <b>{escape(updated)}</b></span>{v}</p>'
+
+
+# ---------------------------------------------------------------- page wrapper
+
+def page_xml(key, url, name, seo_title, description, body, page_class):
+    """Full data file for one page."""
+    view_id = 'page_%s' % key
+    return f'''<?xml version="1.0" encoding="utf-8"?>
+<!-- GENERATED by tools/pages/build.py from tools/pages/content/{key}.py: edit that file, then rebuild. -->
+<odoo>
+    <template id="{view_id}" name={quoteattr('PETSMART page: ' + name)}>
+        <t t-call="website.layout">
+            <div id="wrap" class="pm-kit {page_class}">
+        {body}
+            </div>
+        </t>
+    </template>
+
+    <!-- noupdate: staff changes to the URL, SEO title or description survive upgrades -->
+    <data noupdate="1">
+        <record id="{view_id}_page" model="website.page">
+            <field name="url">{escape(url)}</field>
+            <field name="view_id" ref="{view_id}"/>
+            <field name="is_published">True</field>
+            <field name="website_indexed">True</field>
+            <field name="website_meta_title">{escape(seo_title)}</field>
+            <field name="website_meta_description">{escape(description)}</field>
+        </record>
+    </data>
+</odoo>
+'''

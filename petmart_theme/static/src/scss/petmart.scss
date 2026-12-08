@@ -630,6 +630,7 @@ $pm-font: 'Lexend', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 @media (max-width: 575px) {
     .pm-hc-grid { grid-template-columns: 1fr; }
     .pm-kit-banner__icon { display: none; }
+    .pm-kit-banner::after { width: 8rem; height: 8rem; right: -3rem; bottom: -3.5rem; border-width: 1.2rem; opacity: .55; }
     .pm-kit-journey ol { flex-direction: column; align-items: center; gap: 1rem; }
     .pm-kit-journey li::after { display: none; }
     .pm-kit-support__copy { padding-left: 0; border-left: 0; }
@@ -645,3 +646,12 @@ $pm-font: 'Lexend', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     .pm-legal-layout { display: block; }
     .pm-legal-accordion .collapse { display: block !important; height: auto !important; }
 }
+
+/* kit additions: step descriptions, notice band */
+.pm-kit-journey li small { display: block; max-width: 11rem; font-size: .8rem; color: $pm-muted; line-height: 1.35; }
+.pm-kit-notices { display: flex; align-items: center; gap: 1rem 1.6rem; flex-wrap: wrap; background: #fff4ec; border-radius: 16px; padding: 1.2rem 1.6rem;
+    > div { flex: 1 1 12rem; padding-left: 1.4rem; border-left: 2px solid rgba($pm-orange, .45); }
+    b { display: block; color: $pm-ink; font-size: 1.02rem; } p { margin: .15rem 0 0; font-size: .86rem; color: $pm-muted; } }
+.pm-kit-notices__icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; background: $pm-orange; color: #fff; flex: none;
+    .pm-icon { width: 1.7rem; height: 1.7rem; } }
+@media (max-width: 575px) { .pm-kit-notices > div { padding-left: 0; border-left: 0; } }

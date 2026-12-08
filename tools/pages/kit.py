@@ -122,8 +122,12 @@ def help_blocks(blocks, heading='How Can We Help You?', sub='Select a category b
 
 
 def journey(title, steps, cta=None, note=None):
-    """Numbered steps band; the last step is orange. cta: (label, href), note: XHTML."""
-    items = ''.join(f'<li><span>{i}</span><b>{escape(s)}</b></li>' for i, s in enumerate(steps, 1))
+    """Numbered steps band; the last step is orange. steps: titles or (title, description);
+    cta: (label, href), note: XHTML."""
+    def step(i, s):
+        title, desc = (s, '') if isinstance(s, str) else s
+        return f'<li><span>{i}</span><b>{escape(title)}</b>' + (f'<small>{escape(desc)}</small>' if desc else '') + '</li>'
+    items = ''.join(step(i, s) for i, s in enumerate(steps, 1))
     return f'''<section class="container pm-kit-section">
             <div class="pm-kit-journey">
                 <h2>{escape(title)}</h2>
@@ -132,6 +136,42 @@ def journey(title, steps, cta=None, note=None):
                 {f'<p>{note}</p>' if note else ''}
             </div>
         </section>'''
+
+
+def notices(items):
+    """Soft orange band of key rules. items: [(title, text), ...]"""
+    cells = ''.join(f'<div><b>{escape(t)}</b><p>{escape(x)}</p></div>' for t, x in items)
+    return f'''<section class="container pm-kit-section">
+            <div class="pm-kit-notices">
+                {icon('info', 'pm-kit-notices__icon')}
+                {cells}
+            </div>
+        </section>'''
+
+
+# Where the "Button:" lines of the client's documents lead
+LINKS = {
+    'Open a Wholesale Account': '/web/signup',
+    'Open Wholesale Account': '/web/signup',
+    'Sign In': '/web/login',
+    'My Account': '/my',
+    'Reset Password': '/web/reset_password',
+    'Contact Business Support': '/contactus',
+    'Contact Payment Support': '/contactus',
+    'Contact Us': '/contactus',
+    'Chat With Us': WHATSAPP,
+    'Start Shopping': '/shop',
+    'Shop Wholesale': '/shop',
+    'My Orders': '/my/orders',
+    'Reorder': '/reorder',
+    'FAQs': '/faq',
+    'Terms & Conditions': '/terms-and-conditions-of-sale',
+}
+
+
+def doc_buttons(labels):
+    """Buttons named in the client's document: first orange, the rest blue."""
+    return [(label, LINKS[label], 'orange' if i == 0 else 'blue') for i, label in enumerate(labels)]
 
 
 # ---------------------------------------------------------------- Legal kit

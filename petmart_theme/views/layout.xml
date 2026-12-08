@@ -122,7 +122,7 @@
                                     <span><b>Sign out</b></span>
                                 </a>
                             </t>
-                            <a href="/contactus" class="pm-action pm-action--quiet d-none d-md-flex">
+                            <a href="/contact-us" class="pm-action pm-action--quiet d-none d-md-flex">
                                 <t t-call="petmart_theme.icon" name.f="help"/><span><b>Help</b></span>
                             </a>
                             <a href="/shop/cart" class="pm-action pm-cart">
@@ -205,7 +205,7 @@
                         ('Shipping &amp; Delivery', '/shipping-delivery'),
                         ('Technical Support', '/technical-support'),
                         ('Resource Center', '/resource-center'),
-                        ('Contact Us', '/contactus'),
+                        ('Contact Us', '/contact-us'),
                     ]),
                     ('legal', 'Legal &amp; Policies', [
                         ('Terms of Service', '/terms-of-service'),

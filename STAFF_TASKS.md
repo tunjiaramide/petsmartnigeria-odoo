@@ -23,6 +23,19 @@ Good to know:
 - The page title shown in Google (SEO title) and description: in the editor, **Site → Properties → SEO** (or the *Optimize SEO* button).
 - Legal pages show "Effective date", "Last updated" and "Version" at the top. Update them whenever a policy changes.
 
+### Contact Us and Technical Support messages
+- Messages sent through the website forms arrive by email at **info@petsmartnigeria.com** (with any attached files)
+  and are also listed in Odoo under **Website → Enquiries**. Reply to the email to answer the sender, then mark the
+  enquiry *In progress* / *Done* there so the team can see what is still open.
+- To change the receiving address: **Settings → Technical → System Parameters**, key `petmart.enquiry_email`
+  (developer mode needed).
+- The automatic acknowledgement email the sender receives, and the notification to the company, can be reworded
+  under **Settings → Technical → Email Templates** ("PETSMART: enquiry received" / "PETSMART: new website enquiry").
+- The company's outgoing email must be working for these emails to leave Odoo (Odoo.sh sends mail by default;
+  if a custom mail server is set up, check it under **Settings → Technical → Outgoing Mail Servers**).
+- The Saturday business hours (10:00 AM – 2:00 PM) and other text on the Contact Us page are edited in the website editor.
+  The form itself is locked in the editor so it cannot be broken by accident.
+
 ### Discounts
 - The 2% online-order discount (until 31 March 2027) is set up under **eCommerce → Discounts**, not by the developer.
 

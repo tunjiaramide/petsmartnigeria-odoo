@@ -1,7 +1,7 @@
 """Help Center > Technical Support. Source: client's Corrections.docx (Dec 2026).
 Client's design note: compact header, six blocks and a customer support footer only; no response or
-resolution times advertised. The support request form (#pm-support-form) is added in step 6."""
-from kit import banner, help_blocks, support_strip, doc_buttons
+resolution times advertised. The support request form (#pm-support-form) sits below the blocks."""
+from kit import banner, help_blocks, support_strip, doc_buttons, enquiry_form
 
 BLOCKS = [
     dict(id='account-access-login-issues', icon='login', title='Account Access & Login Issues',
@@ -40,6 +40,7 @@ PAGE = dict(
                 'Find assistance with account access, website navigation, online ordering, payment issues and other technical difficulties on the PETS-MART wholesale platform.',
                 'gear', [('Help Center', None), ('Technical Support', None)])
     + help_blocks(BLOCKS)
+    + enquiry_form('technical')
     + support_strip('Need Technical Assistance?',
                     'Experiencing difficulties using our wholesale platform? Contact our business support team for assistance.'),
 )

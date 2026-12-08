@@ -14,3 +14,5 @@ access_loyalty_rule_petmart_editor,loyalty.rule editor,loyalty.model_loyalty_rul
 access_loyalty_reward_petmart_editor,loyalty.reward editor,loyalty.model_loyalty_reward,group_petmart_editor,1,1,1,1
 access_loyalty_mail_petmart_editor,loyalty.mail editor,loyalty.model_loyalty_mail,group_petmart_editor,1,1,1,1
 access_loyalty_card_petmart_editor,loyalty.card editor,loyalty.model_loyalty_card,group_petmart_editor,1,1,1,0
+access_petmart_enquiry_editor,petmart.enquiry editor,model_petmart_enquiry,group_petmart_editor,1,1,0,1
+access_petmart_enquiry_system,petmart.enquiry admin,model_petmart_enquiry,base.group_system,1,1,1,1

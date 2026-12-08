@@ -76,7 +76,7 @@
                     <div class="pm-hc-panel__inner">
                         <h2>Payment &amp; Order Confirmation Issues</h2>
                         <p>If you have made a payment but have not received confirmation, please allow time for payment verification.</p><p>Proof of payment alone does not constitute confirmation of receipt of funds.</p><p>If your payment remains unconfirmed, contact our business support team with the following information:</p><ul><li>Registered business name</li><li>Order or invoice reference number</li><li>Payment date</li><li>Amount paid</li><li>Proof of payment or transaction reference</li></ul><p>If you experience a payment error or an interrupted transaction, confirm the transaction status with your financial institution before attempting another payment.</p><p>Do not make duplicate payments for the same order without first verifying the status of your initial payment.</p><p>PETS-MART will never request your banking PIN, account password or one-time password (OTP).</p>
-                        <div class="pm-kit-actions"><a class="pm-btn pm-btn--orange" href="/contactus">Contact Payment Support</a></div>
+                        <div class="pm-kit-actions"><a class="pm-btn pm-btn--orange" href="/contact-us#pm-enquiry-form">Contact Payment Support</a></div>
                     </div>
                 </div><div id="pm-hc-account-information-security" class="pm-hc-panel collapse" data-bs-parent="#pm-hc-panels">
                     <div class="pm-hc-panel__inner">
@@ -93,6 +93,8 @@
                 </div>
             </div>
         </section><section class="container pm-kit-section">
+            <t t-call="petmart_wholesale.enquiry_form"><t t-set="kind" t-value="&apos;technical&apos;"/></t>
+        </section><section class="container pm-kit-section">
             <div class="pm-kit-support">
                 <span class="pm-kit-support__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;headset&apos;"/></t></span>
                 <div class="pm-kit-support__copy">
@@ -104,7 +106,7 @@
                     <a href="tel:+2348033059367"><span><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;phone&apos;"/></t></span>+234 803-305-9367</a>
                 </div>
                 <div class="pm-kit-support__actions">
-                    <a class="pm-btn pm-btn--orange" href="/contactus">Contact Us</a>
+                    <a class="pm-btn pm-btn--orange" href="/contact-us">Contact Us</a>
                     <a class="pm-btn pm-btn--ghost" href="https://wa.me/2348033059367" target="_blank" rel="noopener"><span><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;chat&apos;"/></t></span>Chat With Us</a>
                 </div>
             </div>

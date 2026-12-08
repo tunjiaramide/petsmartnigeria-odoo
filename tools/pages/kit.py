@@ -81,7 +81,7 @@ def support_strip(title='Need Assistance?', text='Our business support team is h
                     {phone_html}
                 </div>
                 <div class="pm-kit-support__actions">
-                    <a class="pm-btn pm-btn--orange" href="/contactus">Contact Us</a>
+                    <a class="pm-btn pm-btn--orange" href="/contact-us">Contact Us</a>
                     <a class="pm-btn pm-btn--ghost" href="{WHATSAPP}" target="_blank" rel="noopener">{icon('chat')}Chat With Us</a>
                 </div>
             </div>
@@ -149,6 +149,47 @@ def notices(items):
         </section>'''
 
 
+def enquiry_form(kind):
+    """The Contact Us (kind='contact') or Technical Support ('technical') form, from
+    petmart_wholesale.enquiry_form; locked in the website editor."""
+    return f'''<section class="container pm-kit-section">
+            <t t-call="petmart_wholesale.enquiry_form"><t t-set="kind" t-value="&apos;{kind}&apos;"/></t>
+        </section>'''
+
+
+def reach_cards(cards, heading='How to Reach Us'):
+    """Big contact cards. cards: [(icon, title, text, button label, href)]"""
+    items = ''.join(f'''<div class="pm-reach">
+                    {icon(ic, 'pm-reach__icon')}
+                    <h3>{escape(t)}</h3>
+                    <p>{escape(x)}</p>
+                    {button(label, href)}
+                </div>''' for ic, t, x, label, href in cards)
+    return f'''<section class="container pm-kit-section">
+            <div class="pm-kit-heading"><h2>{escape(heading)}</h2></div>
+            <div class="pm-reach-grid">{items}</div>
+        </section>'''
+
+
+def info_band(icon_name, title, lines):
+    """Navy band with an icon, a title and a few lines (e.g. business hours). lines: XHTML strings."""
+    body = ''.join(f'<p>{l}</p>' for l in lines)
+    return f'''<section class="container pm-kit-section">
+            <div class="pm-kit-band">
+                {icon(icon_name, 'pm-kit-band__icon')}
+                <div><h2>{escape(title)}</h2>{body}</div>
+            </div>
+        </section>'''
+
+
+def text_section(title, body, subtitle=''):
+    """Plain editable text block. body: XHTML."""
+    sub = f'<p class="pm-kit-text__sub">{escape(subtitle)}</p>' if subtitle else ''
+    return f'''<section class="container pm-kit-section">
+            <div class="pm-kit-text"><h2>{escape(title)}</h2>{sub}{body}</div>
+        </section>'''
+
+
 # Where the "Button:" lines of the client's documents lead
 LINKS = {
     'Open a Wholesale Account': '/web/signup',
@@ -156,9 +197,15 @@ LINKS = {
     'Sign In': '/web/login',
     'My Account': '/my',
     'Reset Password': '/web/reset_password',
-    'Contact Business Support': '/contactus',
-    'Contact Payment Support': '/contactus',
-    'Contact Us': '/contactus',
+    'Contact Business Support': '/contact-us#pm-enquiry-form',
+    'Contact Payment Support': '/contact-us#pm-enquiry-form',
+    'Business Enquiries': '/contact-us#pm-enquiry-form',
+    'Contact Us': '/contact-us',
+    'Account & Registration': '/account-registration',
+    'Ordering & Payments': '/ordering-payments',
+    'Shipping & Delivery': '/shipping-delivery',
+    'Browse Products': '/shop',
+    'Resource Center': '/resource-center',
     'Chat With Us': WHATSAPP,
     'Start Shopping': '/shop',
     'Shop Wholesale': '/shop',

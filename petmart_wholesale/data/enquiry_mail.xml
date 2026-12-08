@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- noupdate: staff can reword these in Settings > Technical > Email Templates -->
+    <data noupdate="1">
+
+        <!-- receiving address for both website forms -->
+        <record id="param_enquiry_email" model="ir.config_parameter">
+            <field name="key">petmart.enquiry_email</field>
+            <field name="value">info@petsmartnigeria.com</field>
+        </record>
+
+        <!-- to PETS-MART: a new enquiry, with the sender's attachments -->
+        <record id="mail_enquiry_notify" model="mail.template">
+            <field name="name">PETSMART: new website enquiry (to the company)</field>
+            <field name="model_id" ref="petmart_wholesale.model_petmart_enquiry"/>
+            <field name="email_from">{{ (user.company_id.email_formatted or object.notify_email) }}</field>
+            <field name="use_default_to" eval="False"/>
+            <field name="email_to">{{ object.notify_email }}</field>
+            <field name="reply_to">{{ object.email }}</field>
+            <field name="subject">{{ object.kind == 'technical' and '[Technical Support]' or '[Website Enquiry]' }} {{ object.subject }} – {{ object.business_name }}</field>
+            <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #0b1b3f;">
+    <p>A new <t t-out="dict(object._fields['kind'].selection)[object.kind]"/> message was sent from www.petsmartnigeria.com.</p>
+    <table cellpadding="6" style="border-collapse: collapse;">
+        <tr><td><b>Category</b></td><td t-out="object._category_label(object.category)"/></tr>
+        <tr><td><b>Business</b></td><td t-out="object.business_name"/></tr>
+        <tr><td><b>Name</b></td><td t-out="object.contact_name"/></tr>
+        <tr><td><b>Email</b></td><td t-out="object.email"/></tr>
+        <tr><td><b>Telephone / WhatsApp</b></td><td t-out="object.phone"/></tr>
+        <tr t-if="object.reference"><td><b>Order / invoice</b></td><td t-out="object.reference"/></tr>
+        <tr t-if="object.device"><td><b>Device and browser</b></td><td t-out="object.device"/></tr>
+        <tr><td><b>Subject</b></td><td t-out="object.subject"/></tr>
+    </table>
+    <p style="white-space: pre-wrap; border-left: 3px solid #ff7a45; padding-left: 10px;" t-out="object.message"/>
+    <p t-if="object.attachment_ids">Attachments: <t t-out="len(object.attachment_ids)"/> file(s), attached to this email.</p>
+    <p style="color: #5d6b8a; font-size: 12px;">Reply to this email to answer the sender. All enquiries are also listed in Odoo under Website &gt; Enquiries.</p>
+</div>
+            </field>
+            <field name="auto_delete" eval="False"/>
+        </record>
+
+        <!-- to the sender: automatic acknowledgement (client's wording) -->
+        <record id="mail_enquiry_thanks" model="mail.template">
+            <field name="name">PETSMART: enquiry received (to the sender)</field>
+            <field name="model_id" ref="petmart_wholesale.model_petmart_enquiry"/>
+            <field name="email_from">{{ (user.company_id.email_formatted or object.notify_email) }}</field>
+            <field name="use_default_to" eval="False"/>
+            <field name="email_to">{{ object.email }}</field>
+            <field name="reply_to">{{ object.notify_email }}</field>
+            <field name="subject">{{ object.kind == 'technical' and 'Support Request Received' or 'Thank You for Contacting PETS-MART' }}</field>
+            <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #0b1b3f;">
+    <p>Dear <t t-out="object.contact_name"/>,</p>
+    <t t-if="object.kind == 'technical'">
+        <p>Thank you for contacting PETS-MART. Your technical support request has been received. Our team will review the information provided and contact you for further assistance.</p>
+    </t>
+    <t t-else="">
+        <p>Your enquiry has been successfully submitted. Our team will review your message and contact you using the information provided.</p>
+    </t>
+    <p><b>Your message:</b> <t t-out="object.subject"/></p>
+    <p>Please do not send passwords, banking PINs or one-time passwords by email. PETS-MART will never ask for them.</p>
+    <p>Kind regards,<br/>Business Support Team<br/>PETS-MART — Where Pet Businesses Shop.<br/>www.petsmartnigeria.com · +234 803-305-9367</p>
+</div>
+            </field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+
+    </data>
+</odoo>

@@ -12,6 +12,7 @@ Updated as each part of the website is built. Paths are Odoo menus; signed in as
 | 3 | Confirm the effective date and version of each legal page | **Website → Configuration → Legal & Policies → Policy Versions**: open each policy's version 1.0 | Every policy starts as *Version 1.0, effective 8 December 2026* (placeholder). Correct the dates (legal review recommended). The pages and the customers' acceptance records use these. |
 | 4 | Add the registered office address | Privacy Policy page → **Edit** → last section *Privacy and Data Protection Enquiries* | The client's text had the placeholder "[Insert Registered Business Address]"; it was left out. Add a line *Registered Office: …* once the address is confirmed (and in Legal Notices → Corporate Information if wanted). |
 | 5 | Publish the first blog posts | Open **/blog** while signed in → **+ New → Blog Post** (or **Website → Site → Blog Posts**) | The blog is empty. Each post needs a title, a cover photo (click the cover, *Background*) and the article. The blog's own title, subtitle and cover photo can be edited on /blog in the editor. |
+| 6 | Replace the About Us photos with actual PETS-MART photographs | Open **/about-us** → **Edit** → click a photo → **Replace** | The client asked for real photos (warehouse, team, premises, deliveries). The page uses product photos from the shop until then, in 4 places: *Who We Are*, *Our Product Portfolio*, *Our Global Partnerships* and *Quality and Regulatory Compliance*. Landscape photos of at least 1200 px wide look best. |
 
 ## Ongoing: how to manage things
 
@@ -44,6 +45,13 @@ What customers accept (client's "Mandatory Customer Acknowledgements"):
   button stays disabled until all are done.
 - Every acceptance is stored with the date, IP address and policy versions: **Legal & Policies → Acceptance Records**
   (read-only), and on each sales order in the *Customer Acknowledgements* tab.
+
+### About Us page (/about-us)
+- All the text can be changed on the page itself: **Edit**, click the text, type, **Save**. This includes the
+  "600+ Business Partners" figure, which appears twice (top of the page and the *Nationwide Distribution
+  Network* band). Update both when the number grows.
+- After the page has been edited in the website editor, later website updates from the developer no longer
+  change its text (staff's version is kept).
 
 ### Blog (/blog) and disclaimers
 - The footer **BLOG** button opens the blog. Write posts on the website (**+ New → Blog Post**) and click **Publish**.

@@ -245,6 +245,86 @@ def cta_band(title, text, cta, image, alt):
         </section>'''
 
 
+# ---------------------------------------------------------------- Company pages kit (About Us, ...)
+
+def img_tag(image, alt, cls=''):
+    """Photo from petmart_theme/static/src/img (staff replace it in the website editor)."""
+    c = f' class="{cls}"' if cls else ''
+    return f'<img{c} src="/petmart_theme/static/src/img/{image}" alt={quoteattr(alt)} loading="lazy"/>'
+
+
+def check_list(items, cols=1):
+    """Bulleted list with check icons. items: [text]"""
+    lis = ''.join(f'<li>{icon("check", "pm-check__icon")}<span>{escape(t)}</span></li>' for t in items)
+    return f'<ul class="pm-check pm-check--cols{cols}">{lis}</ul>'
+
+
+def intro_stat(paras, stat, stat_label, stat_note=''):
+    """Lead paragraphs beside a navy statistic card. paras: XHTML strings."""
+    body = ''.join(f'<p>{x}</p>' for x in paras)
+    note = f'<p>{escape(stat_note)}</p>' if stat_note else ''
+    return f'''<section class="container pm-kit-section">
+            <div class="pm-intro-stat">
+                <div class="pm-intro-stat__copy">{body}</div>
+                <div class="pm-stat-card"><b>{escape(stat)}</b><span>{escape(stat_label)}</span>{note}</div>
+            </div>
+        </section>'''
+
+
+def split_section(title, body, image, alt, reverse=False, eyebrow='', extra=''):
+    """Text beside a photo. body: XHTML."""
+    eb = f'<span class="pm-kit-eyebrow">{escape(eyebrow)}</span>' if eyebrow else ''
+    return f'''<section class="container pm-kit-section">
+            <div class="pm-split{' pm-split--reverse' if reverse else ''}">
+                <div class="pm-split__copy">{eb}<h2>{escape(title)}</h2>{body}{extra}</div>
+                <div class="pm-split__media">{img_tag(image, alt)}</div>
+            </div>
+        </section>'''
+
+
+def mv_cards(cards):
+    """Side-by-side statement cards (mission / vision). cards: [(icon, title, text)]"""
+    items = ''.join(f'''<div class="pm-mv{' pm-mv--navy' if i == 0 else ''}">{icon(ic, 'pm-mv__icon')}<h2>{escape(t)}</h2><p>{escape(x)}</p></div>'''
+                    for i, (ic, t, x) in enumerate(cards))
+    return f'<section class="container pm-kit-section"><div class="pm-mvs">{items}</div></section>'
+
+
+def stat_band(title, stat, stat_label, paras, icon_name='truck'):
+    """Navy band: big statistic on one side, title and paragraphs on the other."""
+    body = ''.join(f'<p>{x}</p>' for x in paras)
+    return f'''<section class="container pm-kit-section">
+            <div class="pm-stat-band">
+                <div class="pm-stat-band__stat">{icon(icon_name, 'pm-stat-band__icon')}<b>{escape(stat)}</b><span>{escape(stat_label)}</span></div>
+                <div class="pm-stat-band__copy"><h2>{escape(title)}</h2>{body}</div>
+            </div>
+        </section>'''
+
+
+def check_grid(title, items, sub=''):
+    """Cards with a check icon, four per row. items: [text]"""
+    cards = ''.join(f'<li>{icon("check", "pm-check-grid__icon")}<span>{escape(t)}</span></li>' for t in items)
+    sub_html = f'<p>{escape(sub)}</p>' if sub else ''
+    return f'''<section class="container pm-kit-section">
+            <div class="pm-kit-heading"><h2>{escape(title)}</h2>{sub_html}</div>
+            <ul class="pm-check-grid">{cards}</ul>
+        </section>'''
+
+
+def closing_band(title, paras, taglines, actions, signoff):
+    """Navy closing section: text, bold taglines, buttons and the contact sign-off.
+    actions: [(label, href, style)]; signoff: XHTML."""
+    body = ''.join(f'<p>{x}</p>' for x in paras)
+    tags = ''.join(f'<b>{escape(t)}</b>' for t in taglines)
+    return f'''<section class="container pm-kit-section">
+            <div class="pm-closing">
+                <h2>{escape(title)}</h2>{body}
+                <p class="pm-closing__tags">{tags}</p>
+                {buttons(actions)}
+                <div class="pm-closing__signoff">{signoff}</div>
+            </div>
+        </section>'''
+
+
 # ---------------------------------------------------------------- FAQ kit
 
 def faq_search(placeholder='Search frequently asked questions…'):

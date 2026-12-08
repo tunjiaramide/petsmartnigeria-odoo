@@ -30,6 +30,7 @@
         'data/pages/privacy_policy.xml',
         'data/pages/cookie_policy.xml',
         'data/pages/website_newsletter_disclaimer.xml',
+        'data/pages/about_us.xml',
     ],
     'assets': {
         'web.assets_frontend': [

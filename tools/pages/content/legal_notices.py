@@ -1,7 +1,7 @@
 """Legal & Policies > Legal Notices (/legal-notices). Source: client's Corrections.docx (Dec 2026).
 Client's design: single-column accordion, all sections closed, navy / white / subtle grey, no decorative
 graphics, print, administrator-editable. No acknowledgement checkbox needed for this page."""
-from kit import banner, legal_body, legal_dates
+from kit import banner, legal_body, policy_dates
 
 SECTIONS = [
     ('Website Ownership and Operation',
@@ -48,6 +48,6 @@ PAGE = dict(
     page_class='pm-legal-page',
     body=banner('Legal & Policies', 'Legal Notices', 'PETS-MART | Official Legal Information', '', None,
                 [('Legal & Policies', None), ('Legal Notices', None)],
-                extra=legal_dates('8 December 2026', '8 December 2026', '1.0'))
+                extra=policy_dates('notices'))
     + legal_body(SECTIONS, 'ln', toc=False),
 )

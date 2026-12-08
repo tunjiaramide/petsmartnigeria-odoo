@@ -14,7 +14,7 @@
                         <h1>Cookie Policy</h1>
                         <p class="pm-kit-banner__tagline">PETS-MART | Website Cookies &amp; Privacy Preferences</p>
                         
-                        <p class="pm-kit-banner__dates"><span>Effective date: <b>8 December 2026</b></span><span>Last updated: <b>8 December 2026</b></span><span>Version: <b>1.0</b></span></p>
+                        <t t-call="petmart_wholesale.policy_dates"><t t-set="policy" t-value="'cookie'"/></t>
                     </div>
                 </div>
             </div>

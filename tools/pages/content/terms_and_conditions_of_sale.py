@@ -1,7 +1,7 @@
 """Legal & Policies > Terms and Conditions of Sale (/terms-and-conditions-of-sale). Source: client's Corrections.docx (Dec 2026).
-Minimal page, as for the Terms of Service. Numbered sections, all closed, with a contents list; staff edit the text, the dates and
-the version in the website editor. Checkout / registration acceptance comes in step 14."""
-from kit import banner, legal_body, legal_dates
+Minimal page, as for the Terms of Service. Numbered sections, all closed, with a contents list; staff edit the text in the website editor; dates
+and version come from Website > Legal & Policies > Policy Versions. Checkout / registration acceptance comes in step 14."""
+from kit import banner, legal_body, policy_dates
 
 SECTIONS = [
     ('Introduction & Scope',
@@ -108,6 +108,6 @@ PAGE = dict(
     page_class='pm-legal-page',
     body=banner('Legal & Policies', 'Terms and Conditions of Sale', '', 'The terms that govern all wholesale purchases and sales of goods through www.petsmartnigeria.com.', None,
                 [('Legal & Policies', None), ('Terms & Conditions of Sale', None)],
-                extra=legal_dates('8 December 2026', '8 December 2026', '1.0'))
+                extra=policy_dates('tcs'))
     + legal_body(SECTIONS, 'tcs'),
 )

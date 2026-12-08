@@ -1,7 +1,7 @@
 """Legal & Policies > Terms of Service (/terms-of-service). Source: client's Corrections.docx (Dec 2026).
-Client asked for a minimal page: navy header and footer, white content, thin dividers, no decorative graphics. Numbered sections, all closed, with a contents list; staff edit the text, the dates and
-the version in the website editor. Checkout / registration acceptance comes in step 14."""
-from kit import banner, legal_body, legal_dates
+Client asked for a minimal page: navy header and footer, white content, thin dividers, no decorative graphics. Numbered sections, all closed, with a contents list; staff edit the text in the website editor; dates
+and version come from Website > Legal & Policies > Policy Versions. Checkout / registration acceptance comes in step 14."""
+from kit import banner, legal_body, policy_dates
 
 SECTIONS = [
     ('Introduction',
@@ -66,6 +66,6 @@ PAGE = dict(
     page_class='pm-legal-page',
     body=banner('Legal & Policies', 'Terms of Service', '', 'The terms that govern access to and use of www.petsmartnigeria.com and its wholesale platform.', None,
                 [('Legal & Policies', None), ('Terms of Service', None)],
-                extra=legal_dates('8 December 2026', '8 December 2026', '1.0'))
+                extra=policy_dates('tos'))
     + legal_body(SECTIONS, 'tos'),
 )

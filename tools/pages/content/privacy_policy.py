@@ -1,7 +1,7 @@
 """Legal & Policies > Privacy Policy (/privacy-policy). Source: client's Corrections.docx (Dec 2026).
 Client's design: single-column accordion, all sections closed, navy / white / subtle grey, no decorative
 graphics, print, administrator-editable. The "Registered Office: [Insert Registered Business Address]" placeholder was left out until the address is supplied. Registration acknowledgement: step 14."""
-from kit import banner, legal_body, legal_dates
+from kit import banner, legal_body, policy_dates
 
 SECTIONS = [
     ('Introduction',
@@ -70,6 +70,6 @@ PAGE = dict(
     page_class='pm-legal-page',
     body=banner('Legal & Policies', 'Privacy Policy', 'PETS-MART | Privacy & Data Protection', '', None,
                 [('Legal & Policies', None), ('Privacy Policy', None)],
-                extra=legal_dates('8 December 2026', '8 December 2026', '1.0'))
+                extra=policy_dates('privacy'))
     + legal_body(SECTIONS, 'pp', toc=False),
 )

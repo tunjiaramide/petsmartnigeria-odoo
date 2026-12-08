@@ -1,7 +1,7 @@
 """Legal & Policies > Website & Newsletter Disclaimer (/website-newsletter-disclaimer). Source: client's Corrections.docx (Dec 2026).
 Client's design: single-column accordion, all sections closed, navy / white / subtle grey, no decorative
 graphics, print, administrator-editable. Short disclaimers on the Resource Center (step 11), blog and newsletters (step 16) link here."""
-from kit import banner, legal_body, legal_dates
+from kit import banner, legal_body, policy_dates
 
 SECTIONS = [
     ('Introduction',
@@ -56,6 +56,6 @@ PAGE = dict(
     page_class='pm-legal-page',
     body=banner('Legal & Policies', 'Website & Newsletter Disclaimer', 'PETS-MART | Information, Education & Business Communications', '', None,
                 [('Legal & Policies', None), ('Website & Newsletter Disclaimer', None)],
-                extra=legal_dates('8 December 2026', '8 December 2026', '1.0'))
+                extra=policy_dates('disclaimer'))
     + legal_body(SECTIONS, 'wd', toc=False),
 )

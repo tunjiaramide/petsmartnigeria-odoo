@@ -1,7 +1,7 @@
 """Legal & Policies > Cookie Policy (/cookie-policy). Source: client's Corrections.docx (Dec 2026).
 Client's design: single-column accordion, all sections closed, navy / white / subtle grey, no decorative
 graphics, print, administrator-editable. Cookie banner, preference centre and footer Cookie Settings link: step 15."""
-from kit import banner, legal_body, legal_dates
+from kit import banner, legal_body, policy_dates
 
 SECTIONS = [
     ('Introduction',
@@ -46,6 +46,6 @@ PAGE = dict(
     page_class='pm-legal-page',
     body=banner('Legal & Policies', 'Cookie Policy', 'PETS-MART | Website Cookies & Privacy Preferences', '', None,
                 [('Legal & Policies', None), ('Cookie Policy', None)],
-                extra=legal_dates('8 December 2026', '8 December 2026', '1.0'))
+                extra=policy_dates('cookie'))
     + legal_body(SECTIONS, 'cp', toc=False),
 )

@@ -22,3 +22,9 @@ access_petmart_reorder_list_line_editor,petmart.reorder.list.line editor,model_p
 access_petmart_reorder_list_line_system,petmart.reorder.list.line admin,model_petmart_reorder_list_line,base.group_system,1,1,1,1
 access_petmart_resource_editor,petmart.resource editor,model_petmart_resource,group_petmart_editor,1,1,1,1
 access_petmart_resource_system,petmart.resource admin,model_petmart_resource,base.group_system,1,1,1,1
+access_petmart_policy_version_editor,petmart.policy.version editor,model_petmart_policy_version,group_petmart_editor,1,1,1,0
+access_petmart_policy_version_system,petmart.policy.version admin,model_petmart_policy_version,base.group_system,1,1,1,1
+access_petmart_policy_version_user,petmart.policy.version user,model_petmart_policy_version,base.group_user,1,0,0,0
+access_petmart_policy_acceptance_editor,petmart.policy.acceptance editor,model_petmart_policy_acceptance,group_petmart_editor,1,0,0,0
+access_petmart_policy_acceptance_salesman,petmart.policy.acceptance sales,model_petmart_policy_acceptance,sales_team.group_sale_salesman,1,0,0,0
+access_petmart_policy_acceptance_system,petmart.policy.acceptance admin,model_petmart_policy_acceptance,base.group_system,1,0,0,0

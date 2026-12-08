@@ -1,7 +1,7 @@
 """Legal & Policies > Cancellation, Refund & Returns Policy (/refund-returns-policy). Source: client's Corrections.docx (Dec 2026).
-Client renamed the link from "Refund & Returns Policy". Three compact summary blocks as requested. Numbered sections, all closed, with a contents list; staff edit the text, the dates and
-the version in the website editor. Checkout / registration acceptance comes in step 14."""
-from kit import banner, legal_body, legal_dates
+Client renamed the link from "Refund & Returns Policy". Three compact summary blocks as requested. Numbered sections, all closed, with a contents list; staff edit the text in the website editor; dates
+and version come from Website > Legal & Policies > Policy Versions. Checkout / registration acceptance comes in step 14."""
+from kit import banner, legal_body, policy_dates
 
 SECTIONS = [
     ('General Policy',
@@ -42,7 +42,7 @@ PAGE = dict(
     page_class='pm-legal-page',
     body=banner('Legal & Policies', 'Cancellation, Refund & Returns Policy', '', 'How order cancellations, returns, refunds and order discrepancies are handled for wholesale purchases.', None,
                 [('Legal & Policies', None), ('Cancellation, Refund & Returns', None)],
-                extra=legal_dates('8 December 2026', '8 December 2026', '1.0'))
+                extra=policy_dates('refund'))
     + legal_body(SECTIONS, 'refund',
                  summary=[('All Sales Are Final', 'Correctly supplied products dispatched in good condition cannot be returned, exchanged or refunded.'),
                           ('Cancel Before Dispatch', 'Cancellation requests must reach us before your order is processed and dispatched.'),

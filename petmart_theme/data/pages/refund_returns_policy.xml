@@ -14,17 +14,14 @@
                         <h1>Cancellation, Refund &amp; Returns Policy</h1>
                         
                         <p class="pm-kit-banner__intro">How order cancellations, returns, refunds and order discrepancies are handled for wholesale purchases.</p>
-                        <p class="pm-kit-banner__dates"><span>Effective date: <b>8 December 2026</b></span><span>Last updated: <b>8 December 2026</b></span><span>Version: <b>1.0</b></span></p>
+                        <t t-call="petmart_wholesale.policy_dates"><t t-set="policy" t-value="'refund'"/></t>
                     </div>
                 </div>
             </div>
         </section><section class="container pm-kit-section pm-legal">
             <div class="pm-legal-summary"><div><b>All Sales Are Final</b><p>Correctly supplied products dispatched in good condition cannot be returned, exchanged or refunded.</p></div><div><b>Cancel Before Dispatch</b><p>Cancellation requests must reach us before your order is processed and dispatched.</p></div><div><b>Report Discrepancies Promptly</b><p>Tell us about incorrect or missing products as soon as you receive your order.</p></div></div>
             <div class="pm-legal-layout">
-                <aside class="pm-legal-toc">
-                    <b>Contents</b>
-                    <ol><li><a href="#refund-1">General Policy</a></li><li><a href="#refund-2">Order Cancellation Policy</a></li><li><a href="#refund-3">No-Return Policy</a></li><li><a href="#refund-4">No-Refund Policy</a></li><li><a href="#refund-5">Opened, Used or Altered Products</a></li><li><a href="#refund-6">Unsold Stock &amp; Expiry Management</a></li><li><a href="#refund-7">Product Condition Before Dispatch</a></li><li><a href="#refund-8">Goods Lost or Damaged During Transportation</a></li><li><a href="#refund-9">Shipment Insurance</a></li><li><a href="#refund-10">Delayed Deliveries</a></li><li><a href="#refund-11">Incorrect or Missing Products</a></li><li><a href="#refund-12">Customer Responsibilities</a></li><li><a href="#refund-13">Policy Amendments</a></li><li><a href="#refund-14">Contact Information</a></li></ol>
-                </aside>
+                <aside class="pm-legal-toc"><b>Contents</b><ol><li><a href="#refund-1">General Policy</a></li><li><a href="#refund-2">Order Cancellation Policy</a></li><li><a href="#refund-3">No-Return Policy</a></li><li><a href="#refund-4">No-Refund Policy</a></li><li><a href="#refund-5">Opened, Used or Altered Products</a></li><li><a href="#refund-6">Unsold Stock &amp; Expiry Management</a></li><li><a href="#refund-7">Product Condition Before Dispatch</a></li><li><a href="#refund-8">Goods Lost or Damaged During Transportation</a></li><li><a href="#refund-9">Shipment Insurance</a></li><li><a href="#refund-10">Delayed Deliveries</a></li><li><a href="#refund-11">Incorrect or Missing Products</a></li><li><a href="#refund-12">Customer Responsibilities</a></li><li><a href="#refund-13">Policy Amendments</a></li><li><a href="#refund-14">Contact Information</a></li></ol></aside>
                 <div class="pm-legal-main">
                     <div class="pm-legal-tools">
                         <button type="button" class="pm-legal-expand" data-pm-legal="open">Expand all</button>

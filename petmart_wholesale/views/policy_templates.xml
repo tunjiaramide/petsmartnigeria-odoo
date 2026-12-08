@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Payment page: the client's "Order Confirmation" and "Shipment Insurance" blocks
+         (Mandatory Customer Acknowledgements, Dec 2026). Nothing is ticked or selected in advance.
+         The payment button stays disabled until both boxes are ticked and an insurance option
+         is chosen (petmart_theme script); the server checks again (controllers/checkout.py). -->
+    <template id="checkout_acknowledgements" inherit_id="website_sale.payment" name="PETSMART order acknowledgements">
+        <xpath expr="//div[@id='address_on_payment']" position="before">
+            <div t-if="not errors" id="pm-order-ack" class="pm-ack o_not_editable" contenteditable="false">
+                <fieldset class="pm-ack__box">
+                    <legend>Shipment Insurance</legend>
+                    <p class="pm-ack__intro">Shipment insurance is optional and subject to a separate quotation and confirmation of coverage before dispatch.</p>
+                    <label class="pm-ack__option">
+                        <input type="radio" name="petmart_insurance" value="quote" required="required"/>
+                        <span><b>Request an Insurance Quotation</b>
+                            I would like PETS-MART to provide an insurance quotation before dispatch.</span>
+                    </label>
+                    <label class="pm-ack__option">
+                        <input type="radio" name="petmart_insurance" value="none" required="required"/>
+                        <span><b>Proceed Without Insurance</b>
+                            I elect to proceed without shipment insurance arranged through PETS-MART and acknowledge the applicable transportation risks under the <a href="/terms-and-conditions-of-sale" target="_blank">Terms and Conditions of Sale</a>.</span>
+                    </label>
+                </fieldset>
+                <fieldset class="pm-ack__box">
+                    <legend>Order Confirmation</legend>
+                    <label class="pm-ack__check">
+                        <input type="checkbox" name="petmart_review" value="1" required="required"/>
+                        <span>I confirm that I have reviewed my order, product selections, quantities, prices and delivery information.</span>
+                    </label>
+                    <label class="pm-ack__check">
+                        <input type="checkbox" name="petmart_terms" value="1" required="required"/>
+                        <span>I have read and agree to the PETS-MART <a href="/terms-of-service" target="_blank">Terms of Service</a>, <a href="/terms-and-conditions-of-sale" target="_blank">Terms and Conditions of Sale</a>, <a href="/refund-returns-policy" target="_blank">Cancellation, Returns &amp; Refunds Policy</a> and <a href="/shipping-delivery" target="_blank">Shipping &amp; Delivery Policy</a>.</span>
+                    </label>
+                </fieldset>
+                <p class="pm-ack__hint" data-pm-ack-hint="">Tick both boxes and choose an insurance option to confirm your order.</p>
+            </div>
+        </xpath>
+    </template>
+
+    <!-- Effective date, last updated date and version under the title of a Legal & Policies page.
+         Called from the theme's pages with `policy` (tos, tcs, refund, ...). Staff change them
+         by adding a version under Website > Legal & Policies > Policy Versions. -->
+    <template id="policy_dates" name="PETSMART policy dates">
+        <t t-set="pm_dates" t-value="request.env['petmart.policy.version']._website_dates(policy)"/>
+        <p t-if="pm_dates" class="pm-kit-banner__dates o_not_editable" contenteditable="false">
+            <span>Effective date: <b t-out="pm_dates['effective']"/></span>
+            <span>Last updated: <b t-out="pm_dates['updated']"/></span>
+            <span>Version: <b t-out="pm_dates['version']"/></span>
+        </p>
+    </template>
+
+</odoo>

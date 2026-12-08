@@ -379,9 +379,10 @@ def legal_body(sections, uid, summary=None, related=None, toc=True):
         </section>'''
 
 
-def legal_dates(effective, updated, version=None):
-    v = f'<span>Version: <b>{escape(version)}</b></span>' if version else ''
-    return f'<p class="pm-kit-banner__dates"><span>Effective date: <b>{escape(effective)}</b></span><span>Last updated: <b>{escape(updated)}</b></span>{v}</p>'
+def policy_dates(policy):
+    """Effective date, last updated and version of a legal page, from its current
+    petmart.policy.version (Website > Legal & Policies > Policy Versions)."""
+    return f'<t t-call="petmart_wholesale.policy_dates"><t t-set="policy" t-value="{policy!r}"/></t>'
 
 
 # ---------------------------------------------------------------- page wrapper

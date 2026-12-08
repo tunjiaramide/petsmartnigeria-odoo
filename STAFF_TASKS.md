@@ -9,7 +9,7 @@ Updated as each part of the website is built. Paths are Odoo menus; signed in as
 |---|------|---------------|-------|
 | 1 | Add the official social media links (Facebook, Instagram, LinkedIn, YouTube) | Website → Configuration → Settings → *Social Media* | Each icon in the footer appears only once its link is filled in. Paste the full address, e.g. `https://www.facebook.com/...` |
 | 2 | Upload the first resources (catalogues, product guides, brand, training and marketing materials) | Website → Resource Center → New | Until then the page shows "Our resource library is being prepared". Only publish verified material PETS-MART is authorised to share. See *Resource Center* below. |
-| 3 | Confirm the effective date and version of each legal page | Open the page, **Edit**, click the dates under the title | Pages are published with *Effective date / Last updated: 8 December 2026, Version 1.0* as placeholders. Set the real dates before launch (legal review recommended). |
+| 3 | Confirm the effective date and version of each legal page | **Website → Configuration → Legal & Policies → Policy Versions**: open each policy's version 1.0 | Every policy starts as *Version 1.0, effective 8 December 2026* (placeholder). Correct the dates (legal review recommended). The pages and the customers' acceptance records use these. |
 | 4 | Add the registered office address | Privacy Policy page → **Edit** → last section *Privacy and Data Protection Enquiries* | The client's text had the placeholder "[Insert Registered Business Address]"; it was left out. Add a line *Registered Office: …* once the address is confirmed (and in Legal Notices → Corporate Information if wanted). |
 
 ## Ongoing: how to manage things
@@ -24,7 +24,31 @@ Good to know:
 - Once a page has been edited and saved, it becomes the company's own copy: later developer updates to that
   page no longer reach it. While the developer is still building a page, tell them before editing it.
 - The page title shown in Google (SEO title) and description: in the editor, **Site → Properties → SEO** (or the *Optimize SEO* button).
-- Legal pages show "Effective date", "Last updated" and "Version" at the top. Update them whenever a policy changes.
+- Legal pages show "Effective date", "Last updated" and "Version" at the top. They are not edited on the page:
+  see *Changing a legal policy* below.
+
+### Changing a legal policy (version history and customer acceptance)
+1. Edit the policy text on its page in the website editor (as above) and save.
+2. Go to **Website → Configuration → Legal & Policies → Policy Versions**, click **New**: choose the policy,
+   enter the new version number (e.g. 1.1), the effective date and the last-updated date, and note what changed.
+   Never delete or overwrite old versions: they are the version history.
+3. From the effective date, the page shows the new version (within about an hour for signed-out visitors), and
+   new registrations and orders record it.
+
+What customers accept (client's "Mandatory Customer Acknowledgements"):
+- **Registration**: two required boxes (legitimate business; Terms of Service + Terms and Conditions of Sale,
+  acknowledging the Privacy Policy) and the optional marketing consent.
+- **Payment page**: two required boxes (order reviewed; Terms of Service, Terms and Conditions of Sale, Cancellation,
+  Returns & Refunds Policy, Shipping & Delivery Policy) and a required shipment insurance choice. The payment
+  button stays disabled until all are done.
+- Every acceptance is stored with the date, IP address and policy versions: **Legal & Policies → Acceptance Records**
+  (read-only), and on each sales order in the *Customer Acknowledgements* tab.
+
+### Shipment insurance quotations
+- When a customer chooses **Request an Insurance Quotation** at checkout, the sales order shows
+  *Shipment insurance: Requested an insurance quotation* (also a column in the orders list, and a filter in
+  Acceptance Records). Send the customer an insurance quotation and confirm cover **before dispatch**.
+- *Proceed without insurance*: the customer accepted the transport risk under the Terms and Conditions of Sale.
 
 ### FAQs page (/faq)
 - Questions are grouped in nine topics; each topic is an *Accordion* block in the website editor. Click a question

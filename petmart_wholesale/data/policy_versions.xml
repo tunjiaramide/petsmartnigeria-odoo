@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- First published version of each Legal & Policies page (placeholder dates: staff
+         set the real ones under Website > Legal & Policies > Policy Versions) -->
+    <record id="policy_tos_1" model="petmart.policy.version"><field name="policy">tos</field><field name="version">1.0</field><field name="effective_date">2026-12-08</field><field name="updated_date">2026-12-08</field></record>
+    <record id="policy_tcs_1" model="petmart.policy.version"><field name="policy">tcs</field><field name="version">1.0</field><field name="effective_date">2026-12-08</field><field name="updated_date">2026-12-08</field></record>
+    <record id="policy_refund_1" model="petmart.policy.version"><field name="policy">refund</field><field name="version">1.0</field><field name="effective_date">2026-12-08</field><field name="updated_date">2026-12-08</field></record>
+    <record id="policy_shipping_1" model="petmart.policy.version"><field name="policy">shipping</field><field name="version">1.0</field><field name="effective_date">2026-12-08</field><field name="updated_date">2026-12-08</field></record>
+    <record id="policy_privacy_1" model="petmart.policy.version"><field name="policy">privacy</field><field name="version">1.0</field><field name="effective_date">2026-12-08</field><field name="updated_date">2026-12-08</field></record>
+    <record id="policy_cookie_1" model="petmart.policy.version"><field name="policy">cookie</field><field name="version">1.0</field><field name="effective_date">2026-12-08</field><field name="updated_date">2026-12-08</field></record>
+    <record id="policy_notices_1" model="petmart.policy.version"><field name="policy">notices</field><field name="version">1.0</field><field name="effective_date">2026-12-08</field><field name="updated_date">2026-12-08</field></record>
+    <record id="policy_disclaimer_1" model="petmart.policy.version"><field name="policy">disclaimer</field><field name="version">1.0</field><field name="effective_date">2026-12-08</field><field name="updated_date">2026-12-08</field></record>
+</odoo>

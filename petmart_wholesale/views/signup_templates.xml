@@ -194,53 +194,23 @@
             <t t-if="not token">
                 <div class="pm-field pm-field--wide pm-signup__agree">
                     <label class="form-check">
-                        <input type="checkbox" class="form-check-input" name="accept_terms" value="1" required="required"
-                               t-att-checked="'checked' if pm_form.get('accept_terms') else None"/>
-                        <span class="form-check-label">I accept the <a href="/wholesale/terms#terms" target="_blank">B2B terms and conditions</a><span class="pm-req"> *</span></span>
+                        <input type="checkbox" class="form-check-input" name="accept_business" value="1" required="required"
+                               t-att-checked="'checked' if pm_form.get('accept_business') else None"/>
+                        <span class="form-check-label">I confirm that I am registering on behalf of a legitimate business and am authorized to represent that business.<span class="pm-req"> *</span></span>
                     </label>
                     <label class="form-check">
-                        <input type="checkbox" class="form-check-input" name="accept_privacy" value="1" required="required"
-                               t-att-checked="'checked' if pm_form.get('accept_privacy') else None"/>
-                        <span class="form-check-label">I have read the <a href="/wholesale/terms#privacy" target="_blank">privacy notice</a><span class="pm-req"> *</span></span>
+                        <input type="checkbox" class="form-check-input" name="accept_terms" value="1" required="required"
+                               t-att-checked="'checked' if pm_form.get('accept_terms') else None"/>
+                        <span class="form-check-label">I have read and agree to the PETS-MART <a href="/terms-of-service" target="_blank">Terms of Service</a> and <a href="/terms-and-conditions-of-sale" target="_blank">Terms and Conditions of Sale</a>, and acknowledge the <a href="/privacy-policy" target="_blank">Privacy Policy</a>.<span class="pm-req"> *</span></span>
                     </label>
                     <label class="form-check">
                         <input type="checkbox" class="form-check-input" name="wholesale_marketing_consent" value="1"
                                t-att-checked="'checked' if pm_form.get('wholesale_marketing_consent') else None"/>
-                        <span class="form-check-label">Send me Pets-Mart offers and product news by WhatsApp and email (optional)</span>
+                        <span class="form-check-label">Send me PETS-MART offers and product news by WhatsApp and email (optional)</span>
                     </label>
                 </div>
             </t>
         </xpath>
-    </template>
-
-    <!-- B2B terms and privacy notice linked from the registration form -->
-    <template id="terms_page" name="B2B terms and privacy notice">
-        <t t-call="website.layout">
-            <t t-set="additional_title">B2B terms and privacy notice</t>
-            <div id="wrap" class="pm-terms container py-5">
-                <h1>B2B terms and privacy notice</h1>
-                <section id="terms">
-                    <h2>B2B terms and conditions</h2>
-                    <ul>
-                        <li>This website is a wholesale platform for registered businesses. Registering does not by itself give access: every account is reviewed and approved by Pets-Mart Nigeria.</li>
-                        <li>Approval does not automatically grant distributor pricing or credit. Pricing tiers and any credit terms are assigned by Pets-Mart based on the customer's classification. Accounts are prepaid unless credit has been approved in writing.</li>
-                        <li>Prices, stock information and other commercial details shown to approved customers are confidential and must not be shared with third parties.</li>
-                        <li>You are responsible for keeping your login details secure and for all orders placed from your account.</li>
-                        <li>Pets-Mart may suspend or close an account that gives false information or misuses the platform.</li>
-                    </ul>
-                </section>
-                <section id="privacy">
-                    <h2>Privacy notice</h2>
-                    <ul>
-                        <li>We collect the business, contact and purchasing details on the registration form to verify that you are a legitimate trade customer, to set up your account and to process and deliver your orders.</li>
-                        <li>Verification documents you upload are stored securely and are seen only by the Pets-Mart staff who review accounts.</li>
-                        <li>We do not sell your information. We share it only where needed to serve you, for example with delivery and payment providers.</li>
-                        <li>Promotional WhatsApp and email messages are sent only if you tick the separate consent box, and you can ask us to stop at any time.</li>
-                        <li>To see, correct or delete your information, <a href="/contact-us">contact us</a>.</li>
-                    </ul>
-                </section>
-            </div>
-        </t>
     </template>
 
     <!-- Deliveries are within Nigeria only: no country choice on the checkout / My Account address form.

@@ -512,10 +512,6 @@ $pm-font: 'Lexend', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     summary { cursor: pointer; color: $pm-blue; font-weight: 600; font-size: .88rem; } }
 .pm-signup__checks { display: grid; grid-template-columns: repeat(4, 1fr); gap: .35rem 1rem; }
 .pm-signup__agree { margin-top: .4rem; .form-check { display: block; margin-bottom: .45rem; } }
-.pm-terms { max-width: 52rem; color: $pm-ink;
-    h1 { margin-bottom: 1.5rem; }
-    h2 { font-size: 1.25rem; margin: 2rem 0 .8rem; scroll-margin-top: 9rem; }
-    li { margin-bottom: .5rem; } }
 @media (max-width: 767px) {
     #wrapwrap .oe_signup_form.pm-signup { grid-template-columns: 1fr; padding: 1.3rem 1.1rem; margin-top: 1.2rem; }
     .pm-signup__grid { grid-template-columns: 1fr; }
@@ -846,6 +842,20 @@ $pm-font: 'Lexend', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     .pm-library__grid { grid-template-columns: 1fr; }
     .pm-library__filters select, .pm-library__filters .pm-btn { width: 100%; }
 }
+
+/* Payment page: mandatory order acknowledgements and shipment insurance (petmart_wholesale) */
+.pm-ack { display: grid; gap: 1rem; margin: 0 0 1.5rem; color: $pm-ink; }
+.pm-ack__box { border: 1px solid $pm-line; border-radius: 12px; padding: 0 1.1rem 1rem; background: #fff; overflow: hidden;
+    legend { float: none; width: calc(100% + 2.2rem); margin: 0 -1.1rem .8rem; padding: .7rem 1.1rem; background: #f4f6fa;
+             border-bottom: 1px solid $pm-line; font-size: 1.05rem; font-weight: 700; color: $pm-navy; } }
+.pm-ack__intro { font-size: .88rem; color: $pm-muted; margin-bottom: .7rem; }
+.pm-ack__option, .pm-ack__check { display: flex; gap: .7rem; align-items: flex-start; margin-bottom: .7rem; cursor: pointer;
+    font-size: .92rem; line-height: 1.45;
+    input { flex: none; width: 1.15rem; height: 1.15rem; margin-top: .15rem; accent-color: $pm-navy; cursor: pointer; }
+    b { display: block; color: $pm-navy; }
+    a { color: $pm-blue; text-decoration: underline; } }
+.pm-ack__option:last-child, .pm-ack__check:last-child { margin-bottom: 0; }
+.pm-ack__hint { margin: 0; font-size: .85rem; color: #a14a12; }
 
 /* Legal pages: plain header, no decorative ring (client: minimal, no decorative banners) */
 .pm-legal-page .pm-kit-banner::after { display: none; }

@@ -190,6 +190,60 @@ def text_section(title, body, subtitle=''):
         </section>'''
 
 
+# ---------------------------------------------------------------- Business pages kit
+
+def benefit_cards(title, cards, sub=''):
+    """Three-column cards. cards: [(icon, title, text)]"""
+    items = ''.join(f'''<div class="pm-benefit">{icon(ic, 'pm-benefit__icon')}<h3>{escape(t)}</h3><p>{escape(x)}</p></div>'''
+                    for ic, t, x in cards)
+    sub_html = f'<p>{escape(sub)}</p>' if sub else ''
+    return f'''<section class="container pm-kit-section">
+            <div class="pm-kit-heading"><h2>{escape(title)}</h2>{sub_html}</div>
+            <div class="pm-benefits">{items}</div>
+        </section>'''
+
+
+def icon_tiles(title, tiles, sub=''):
+    """Small icon + label tiles. tiles: [(icon, label)]"""
+    items = ''.join(f'''<li>{icon(ic, 'pm-tiles__icon')}<span>{escape(t)}</span></li>''' for ic, t in tiles)
+    sub_html = f'<p>{escape(sub)}</p>' if sub else ''
+    return f'''<section class="container pm-kit-section">
+            <div class="pm-kit-heading"><h2>{escape(title)}</h2>{sub_html}</div>
+            <ul class="pm-tiles">{items}</ul>
+        </section>'''
+
+
+def qa_accordion(title, uid, items):
+    """Short questions and answers as an Odoo Accordion block (editable), closed.
+    items: [(question, answer XHTML)]"""
+    rows = ''.join(f'''<div class="accordion-item position-relative z-1" data-name="Accordion Item">
+                        <button type="button" id="{uid}-{i}-btn" class="accordion-header accordion-button collapsed justify-content-between gap-2 bg-transparent fw-bold text-decoration-none text-reset transition-none" data-bs-target="#{uid}-{i}" aria-controls="{uid}-{i}" data-bs-toggle="collapse" aria-expanded="false"><span class="flex-grow-1">{escape(q)}</span></button>
+                        <div id="{uid}-{i}" class="accordion-collapse collapse" role="region" aria-labelledby="{uid}-{i}-btn">
+                            <div class="accordion-body">{a}</div>
+                        </div>
+                    </div>''' for i, (q, a) in enumerate(items, 1))
+    return f'''<section class="container pm-kit-section pm-qa">
+            <div class="pm-kit-heading"><h2>{escape(title)}</h2></div>
+            <div class="s_accordion" data-name="Accordion">
+                <div class="accordion pm-legal-accordion">{rows}</div>
+            </div>
+        </section>'''
+
+
+def cta_band(title, text, cta, image, alt):
+    """Navy closing band with a button and a photo. cta: (label, href); image: path under static/src/img."""
+    return f'''<section class="container pm-kit-section">
+            <div class="pm-cta-band">
+                <div class="pm-cta-band__copy">
+                    <h2>{escape(title)}</h2>
+                    <p>{escape(text)}</p>
+                    {button(*cta)}
+                </div>
+                <img class="pm-cta-band__img" src="/petmart_theme/static/src/img/{image}" alt={quoteattr(alt)} loading="lazy"/>
+            </div>
+        </section>'''
+
+
 # ---------------------------------------------------------------- FAQ kit
 
 def faq_search(placeholder='Search frequently asked questions…'):

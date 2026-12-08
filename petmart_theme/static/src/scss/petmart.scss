@@ -150,7 +150,7 @@ body, .pm-header, .pm-home, .pm-footer, .pm-status {
 /* Popular categories: 9-column grid, first card is tall (2 rows), then 2 wide + 3 small */
 .pm-catgrid { display: grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(2, 15rem); gap: .6rem; }
 .pm-catcard { display: flex; flex-direction: column; grid-column: span 2; border: 1px solid #d9dee8; border-radius: 12px; overflow: hidden; background: #fff; text-decoration: none !important; transition: box-shadow .18s, border-color .18s;
-    &--1 { grid-column: span 3; grid-row: span 2; }
+    &--1 { grid-column: span 3; grid-row: span 2; img { object-position: 22% center; } }
     &--2, &--3 { grid-column: span 3; }
     &__img { flex: 1; min-height: 0; overflow: hidden; background: #eceef1;
         img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s; } }
@@ -173,7 +173,8 @@ body, .pm-header, .pm-home, .pm-footer, .pm-status {
 /* ---------- Features ---------- */
 .pm-features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
 .pm-feature { background: $pm-tint; border-radius: 14px; padding: 1.2rem; b { display: block; font-size: .9rem; margin: .8rem 0 .3rem; } p { margin: 0; font-size: .76rem; color: $pm-muted; }
-    &__icon { width: 2.2rem; height: 2.2rem; background: #fff; border-radius: 10px; display: grid; place-items: center; color: $pm-blue; } }
+    &__icon { width: 2.2rem; height: 2.2rem; background: #fff; border-radius: 10px; display: grid; place-items: center; color: $pm-blue;
+        img { width: 1.6rem; height: 1.35rem; object-fit: contain; } } }
 
 /* ---------- Products ---------- */
 .pm-products { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1rem; }

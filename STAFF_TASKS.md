@@ -13,6 +13,7 @@ Updated as each part of the website is built. Paths are Odoo menus; signed in as
 | 4 | Add the registered office address | Privacy Policy page → **Edit** → last section *Privacy and Data Protection Enquiries* | The client's text had the placeholder "[Insert Registered Business Address]"; it was left out. Add a line *Registered Office: …* once the address is confirmed (and in Legal Notices → Corporate Information if wanted). |
 | 5 | Publish the first blog posts | Open **/blog** while signed in → **+ New → Blog Post** (or **Website → Site → Blog Posts**) | The blog is empty. Each post needs a title, a cover photo (click the cover, *Background*) and the article. The blog's own title, subtitle and cover photo can be edited on /blog in the editor. |
 | 6 | Replace the About Us photos with actual PETS-MART photographs | Open **/about-us** → **Edit** → click a photo → **Replace** | The client asked for real photos (warehouse, team, premises, deliveries). The page uses product photos from the shop until then, in 4 places: *Who We Are*, *Our Product Portfolio*, *Our Global Partnerships* and *Quality and Regulatory Compliance*. Landscape photos of at least 1200 px wide look best. |
+| 7 | Upload the 5 missing brand logos: Royal Canin, Boréal, Gemon, Bugalugs, Animology | **Website → eCommerce → Brands** → click **View** at the end of the brand's row → click the logo box → upload → **Save** | The client's zip had only 6 of the 11 logos. Until a logo is uploaded, the Our Brands page shows the brand's name in its tile. Use the original PNG/SVG-quality logo, on white or transparent. |
 
 ## Ongoing: how to manage things
 
@@ -52,6 +53,16 @@ What customers accept (client's "Mandatory Customer Acknowledgements"):
   Network* band). Update both when the number grows.
 - After the page has been edited in the website editor, later website updates from the developer no longer
   change its text (staff's version is kept).
+
+### Our Brands page (/our-brands)
+- The logos come from the brand list: **Website → eCommerce → Brands**, open a brand (**View** at the end of
+  its row). There you can upload or replace the **logo**, choose the row (**Our Brands page**: International
+  brands / Proprietary brands, or empty to hide it) and its **Order on Our Brands** (lowest first).
+- Filter **On the Our Brands page** shows the brands currently on the page.
+- Each logo opens that brand's products in the shop; **Explore All Brands** opens the A–Z brand directory (/brands).
+- Spektrum: the page uses the "Spektrum Cat Litter" brand (its logo is the cat litter one). Gemon and Leo's
+  were added to the brand list for this page; assign them to their products when those are added.
+- The page text (titles, subtitles, band) can be edited on the page in the website editor.
 
 ### Blog (/blog) and disclaimers
 - The footer **BLOG** button opens the blog. Write posts on the website (**+ New → Blog Post**) and click **Publish**.

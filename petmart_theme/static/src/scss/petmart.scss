@@ -980,6 +980,53 @@ body.pm-cc-open { overflow: hidden; }
     .pm-check-grid li { flex-direction: row; align-items: center; }
 }
 
+/* Our Brands (/our-brands): client's approved design: white, navy, little orange, logos on white tiles */
+.pm-ourbrands { padding-bottom: 0; }
+.pm-ob-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; padding-top: 1.4rem; }
+#wrapwrap main .pm-ob-hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); font-weight: 800; color: $pm-navy; margin: .6rem 0 .2rem; line-height: 1.05; }
+#wrapwrap main .pm-ob-hero h2 { font-size: clamp(1.3rem, 2.6vw, 2rem); color: $pm-navy; margin: 0 0 .7rem; }
+.pm-ob-hero__copy p { font-size: 1.1rem; color: $pm-ink; max-width: 32rem; margin-bottom: 1.4rem; }
+.pm-ob-hero__img { width: 100%; max-width: 620px; height: auto; justify-self: end; }
+#wrapwrap main .pm-ourbrands .pm-crumbs { color: $pm-muted; a { color: $pm-muted !important; &:hover { color: $pm-blue !important; } } }
+.pm-ob-btn { padding: .8rem 1.6rem; font-size: .95rem; span { margin-left: .35rem; font-size: 1.1em; } }
+.pm-ob-stats { list-style: none; margin: 1.4rem 0 0; padding: 1.1rem 0; display: grid; grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid $pm-line;
+    li { display: flex; align-items: center; justify-content: center; gap: .8rem; font-weight: 600; color: $pm-navy; font-size: 1.05rem; }
+    li + li { border-left: 1px solid $pm-line; }
+    b { font-size: 1.6rem; font-weight: 800; margin-right: .2rem; } }
+.pm-ob-stats__icon .pm-icon { width: 2.2rem; height: 2.2rem; stroke-width: 1.6; color: $pm-navy; }
+.pm-ob-group { margin-top: 1.8rem; padding-bottom: 1.6rem; border-bottom: 1px solid $pm-line;
+    p { color: $pm-ink; margin-bottom: 1rem; } }
+#wrapwrap main .pm-ob-group h2 { color: $pm-navy; font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin: 0 0 .2rem; }
+.pm-ob-group + .pm-ob-group { border-bottom: 0; }
+.pm-ob-logos { list-style: none; margin: 0; padding: 0; display: grid; gap: .7rem;
+    &--intl { grid-template-columns: repeat(7, 1fr); }
+    &--own { grid-template-columns: repeat(4, 1fr); }
+    a { display: flex; align-items: center; justify-content: center; height: 100%; min-height: 6.2rem; padding: .8rem 1rem; background: #fff;
+        border: 1.5px solid $pm-line; border-radius: 10px; text-decoration: none; transition: border-color .15s, box-shadow .15s;
+        &:hover { border-color: $pm-blue; box-shadow: 0 6px 18px rgba(12, 33, 96, .1); } }
+    &--own a { min-height: 7.6rem; }
+    img { max-width: 100%; max-height: 4.4rem; object-fit: contain; }
+    &--own img { max-height: 5.4rem; } }
+.pm-ob-logos__name { font-weight: 800; font-size: 1.05rem; color: $pm-navy; text-align: center; text-transform: uppercase; letter-spacing: .02em; }
+.pm-ob-band { margin-top: 2rem; background: $pm-navy; color: #fff; }
+.pm-ob-band__inner { display: flex; align-items: center; gap: 1.6rem; padding-top: 1.3rem; padding-bottom: 1.3rem;
+    p { margin: 0; flex: 1 1 16rem; padding-left: 1.6rem; border-left: 1px solid rgba(255, 255, 255, .5); color: #e3ebf9; } }
+#wrapwrap main .pm-ob-band h2 { color: #fff; font-size: clamp(1.3rem, 2.2vw, 1.7rem); margin: 0; flex: 0 1 auto; }
+.pm-ob-band .pm-btn { flex: none; }
+@media (max-width: 1199px) { .pm-ob-logos--intl { grid-template-columns: repeat(4, 1fr); } }
+@media (max-width: 991px) {
+    .pm-ob-hero { grid-template-columns: 1fr; }
+    .pm-ob-hero__img { justify-self: center; max-width: 480px; }
+    .pm-ob-band__inner { flex-direction: column; text-align: center; gap: 1rem; p { flex: none; border: 0; padding: 0; } }
+}
+@media (max-width: 767px) {
+    .pm-ob-stats { grid-template-columns: 1fr; padding: .4rem 0;
+        li { justify-content: flex-start; padding: .55rem 0; } li + li { border-left: 0; border-top: 1px solid $pm-line; } }
+    .pm-ob-logos--intl, .pm-ob-logos--own { grid-template-columns: repeat(2, 1fr); }
+    .pm-ob-logos a { min-height: 5.4rem; }
+}
+
 /* Legal pages: plain header, no decorative ring (client: minimal, no decorative banners) */
 .pm-legal-page .pm-kit-banner::after { display: none; }
 

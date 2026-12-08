@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Company > Our Brands (/our-brands), client's approved design (Dec 2026): minimalist navy and
+         white, orange used sparingly; all-animal photo; 7 international and 4 proprietary logos, one row
+         each on desktop, on white tiles, each linking to the brand's products. "Explore All Brands" opens
+         the A-Z brand directory (/brands). Logos and rows are managed in Website > eCommerce > Brands
+         (logo, "Our Brands page", order); the text can be edited in the website editor. -->
+    <template id="our_brands_page" name="Our Brands">
+        <t t-call="website.layout">
+            <t t-set="title">Our Brands | International &amp; Proprietary Pet Brands | PETS-MART Nigeria</t>
+            <t t-set="website_meta_description">Discover PETS-MART's portfolio of international and proprietary pet brands, connecting quality pet products with over 600 business partners across Nigeria.</t>
+            <div id="wrap" class="pm-ourbrands">
+                <section class="container"><div class="pm-ob-hero">
+                    <div class="pm-ob-hero__copy">
+                        <nav class="pm-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i aria-hidden="true">/</i><span>Company</span><i aria-hidden="true">/</i><span>Our Brands</span></nav>
+                        <h1>Our Brands</h1>
+                        <h2>Global Brands. Local Expertise.</h2>
+                        <p>Connecting internationally recognized pet brands with businesses across Nigeria.</p>
+                        <a class="pm-btn pm-btn--orange pm-ob-btn" href="/brands">Explore All Brands <span aria-hidden="true">›</span></a>
+                    </div>
+                    <img class="pm-ob-hero__img" src="/petmart_theme/static/src/img/banners/all-animals.jpg"
+                         alt="A dog, puppy, cat, rabbit, parrot, budgie, goldfish, tortoise and ferret together" width="740" height="500"/>
+                </div></section>
+
+                <section class="container">
+                    <ul class="pm-ob-stats">
+                        <li><span class="pm-ob-stats__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="'users'"/></t></span><span><b>600+</b> Business Partners</span></li>
+                        <li><span class="pm-ob-stats__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="'globe'"/></t></span><span>International Partnerships</span></li>
+                        <li><span class="pm-ob-stats__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="'truck'"/></t></span><span>Nationwide Distribution</span></li>
+                    </ul>
+                </section>
+
+                <section class="container pm-ob-group">
+                    <h2>Our International Brands</h2>
+                    <p>Working with reputable manufacturers and suppliers across international markets.</p>
+                    <t t-call="petmart_wholesale.our_brands_logos">
+                        <t t-set="pm_brands" t-value="international_brands"/>
+                        <t t-set="pm_row_class" t-value="'pm-ob-logos--intl'"/>
+                    </t>
+                </section>
+
+                <section class="container pm-ob-group">
+                    <h2>Our Proprietary Brands</h2>
+                    <p>Developed through strategic manufacturing partnerships with a focus on quality, innovation and value.</p>
+                    <t t-call="petmart_wholesale.our_brands_logos">
+                        <t t-set="pm_brands" t-value="proprietary_brands"/>
+                        <t t-set="pm_row_class" t-value="'pm-ob-logos--own'"/>
+                    </t>
+                </section>
+
+                <section class="pm-ob-band">
+                    <div class="container pm-ob-band__inner">
+                        <h2>Stock the Brands Your Customers Love.</h2>
+                        <p>Global trusted pet brands. Local availability. Competitive prices.</p>
+                        <a class="pm-btn pm-btn--orange pm-ob-btn" href="/brands">Explore All Brands <span aria-hidden="true">›</span></a>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <!-- One row of logos. A brand without a logo yet shows its name until staff upload the logo. -->
+    <template id="our_brands_logos" name="Our Brands: logo row">
+        <ul t-attf-class="pm-ob-logos #{pm_row_class} o_not_editable">
+            <li t-foreach="pm_brands" t-as="pm_b">
+                <a t-attf-href="/shop?brand=#{pm_b.id}" t-att-title="pm_b.name">
+                    <img t-if="pm_b.logo" t-att-src="website.image_url(pm_b, 'logo', '512x256')" t-att-alt="pm_b.name + ' logo'" loading="lazy"/>
+                    <span t-else="" class="pm-ob-logos__name" t-out="pm_b.name"/>
+                </a>
+            </li>
+        </ul>
+    </template>
+
+    <!-- the client's 11 brands and supplied logos; only fills what is still empty -->
+    <function model="petmart.brand" name="_petmart_setup_showcase"/>
+
+</odoo>

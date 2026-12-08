@@ -284,6 +284,19 @@ class PetmartBrands(http.Controller):
         })
 
 
+class PetmartOurBrands(http.Controller):
+
+    @http.route('/our-brands', type='http', auth='public', website=True, sitemap=True)
+    def our_brands(self, **kw):
+        # client's Our Brands page (Company menu, Dec 2026): logos picked in Website > eCommerce > Brands
+        brands = request.env['petmart.brand'].sudo().search(
+            [('showcase', '!=', False)], order='showcase_sequence, name')
+        return request.render('petmart_wholesale.our_brands_page', {
+            'international_brands': brands.filtered(lambda b: b.showcase == 'international'),
+            'proprietary_brands': brands.filtered(lambda b: b.showcase == 'proprietary'),
+        })
+
+
 class WholesaleStatus(http.Controller):
 
     @http.route('/wholesale/terms', type='http', auth='public', website=True, sitemap=False)

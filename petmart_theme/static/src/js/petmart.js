@@ -139,7 +139,7 @@ document.addEventListener('click', (ev) => {
     const all = ev.target.closest('[data-pm-legal]');
     if (all) {
         const open = all.dataset.pmLegal === 'open';
-        all.closest('.pm-legal-main').querySelectorAll('.accordion-button').forEach((btn) => {
+        all.closest('.pm-legal-main, .pm-faq').querySelectorAll('.accordion-item:not([hidden]) .accordion-button').forEach((btn) => {
             if (btn.classList.contains('collapsed') === open) {
                 btn.click();
             }
@@ -150,5 +150,38 @@ document.addEventListener('click', (ev) => {
 window.addEventListener('load', () => {
     if (location.hash.length > 1 && document.querySelector('.pm-kit')) {
         pmOpenSection(decodeURIComponent(location.hash.slice(1)));
+    }
+});
+
+/* FAQ page: the search box shows only the questions whose question or answer contains
+   every word typed; topics with no match are hidden. */
+document.addEventListener('input', (ev) => {
+    const box = ev.target.closest('.pm-faq-search input');
+    const page = box && box.closest('.pm-faq-page');
+    if (!page) {
+        return;
+    }
+    const words = box.value.toLowerCase().split(/\s+/).filter(Boolean);
+    let found = 0;
+    page.querySelectorAll('.pm-faq-group').forEach((group) => {
+        let inGroup = 0;
+        group.querySelectorAll('.pm-faq-item').forEach((item) => {
+            const text = item.textContent.toLowerCase();
+            const match = words.every((w) => text.includes(w));
+            item.hidden = !match;
+            inGroup += match ? 1 : 0;
+        });
+        group.hidden = !inGroup;
+        found += inGroup;
+    });
+    page.querySelectorAll('.pm-faq-browse').forEach((el) => { el.hidden = words.length > 0; });
+    page.querySelector('.pm-faq-empty').hidden = found > 0;
+    page.querySelector('.pm-faq-count').textContent = words.length
+        ? `${found} question${found === 1 ? '' : 's'} found` : '';
+});
+document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Enter' && ev.target.closest('.pm-faq-search input')) {
+        ev.preventDefault();
+        document.querySelector('.pm-faq').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 });

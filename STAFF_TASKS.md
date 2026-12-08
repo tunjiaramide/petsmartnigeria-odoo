@@ -23,6 +23,15 @@ Good to know:
 - The page title shown in Google (SEO title) and description: in the editor, **Site → Properties → SEO** (or the *Optimize SEO* button).
 - Legal pages show "Effective date", "Last updated" and "Version" at the top. Update them whenever a policy changes.
 
+### FAQs page (/faq)
+- Questions are grouped in nine topics; each topic is an *Accordion* block in the website editor. Click a question
+  to open it and edit the answer; use the Accordion options to add, remove or move questions.
+- The six "Popular Questions" link to questions by number (e.g. question 48). If a popular question is deleted,
+  ask the developer to update the list.
+- **Confirm before publishing** (client's own review list): approval timeframe, minimum order value and quantities,
+  accepted payment methods, deadline for reporting damaged, missing or incorrect goods, business support hours,
+  and whether cart items reserve stock. Adjust the answers if anything differs.
+
 ### Contact Us and Technical Support messages
 - Messages sent through the website forms arrive by email at **info@petsmartnigeria.com** (with any attached files)
   and are also listed in Odoo under **Website → Enquiries**. Reply to the email to answer the sender, then mark the

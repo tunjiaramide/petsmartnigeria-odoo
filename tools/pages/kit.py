@@ -190,6 +190,63 @@ def text_section(title, body, subtitle=''):
         </section>'''
 
 
+# ---------------------------------------------------------------- FAQ kit
+
+def faq_search(placeholder='Search frequently asked questions…'):
+    """Search box (filters the questions on the page as you type; see petmart.js)."""
+    return f'''<div class="pm-faq-search o_not_editable" contenteditable="false">
+                {icon('search')}
+                <input type="search" placeholder={quoteattr(placeholder)} aria-label="Search frequently asked questions" autocomplete="off"/>
+            </div>'''
+
+
+def faq_topics(topics, heading='Browse by Topic'):
+    """Tiles linking to each topic. topics: [(key, icon, title, short title, questions)]"""
+    tiles = ''.join(f'''<a class="pm-faq-topic" href="#faq-{key}">{icon(ic, 'pm-faq-topic__icon')}<span>{escape(short)}</span></a>'''
+                    for key, ic, _t, short, _q in topics)
+    return f'''<section class="container pm-kit-section pm-faq-browse">
+            <div class="pm-kit-heading"><h2>{escape(heading)}</h2></div>
+            <div class="pm-faq-topics">{tiles}</div>
+        </section>'''
+
+
+def faq_popular(questions, heading='Popular Questions'):
+    """Shortcuts that open a question in the full list. questions: [(number, question)]"""
+    items = ''.join(f'''<li><a href="#faq-{n}"><span>{escape(q)}</span>{icon('arrow-right')}</a></li>''' for n, q in questions)
+    return f'''<section class="container pm-kit-section pm-faq-browse">
+            <div class="pm-kit-heading"><h2>{escape(heading)}</h2></div>
+            <ul class="pm-faq-popular">{items}</ul>
+        </section>'''
+
+
+def faq_list(topics):
+    """All questions, grouped by topic, each topic an Odoo Accordion block (staff can add,
+    remove and move questions in the editor), all closed. Question ids: faq-<number>."""
+    groups = []
+    for key, ic, title, _short, questions in topics:
+        items = ''.join(f'''<div class="accordion-item position-relative z-1 pm-faq-item" data-name="Accordion Item">
+                        <button type="button" id="faq-{n}-btn" class="accordion-header accordion-button collapsed justify-content-between gap-2 bg-transparent fw-bold text-decoration-none text-reset transition-none" data-bs-target="#faq-{n}" aria-controls="faq-{n}" data-bs-toggle="collapse" aria-expanded="false"><span class="flex-grow-1">{escape(q)}</span></button>
+                        <div id="faq-{n}" class="accordion-collapse collapse" role="region" aria-labelledby="faq-{n}-btn">
+                            <div class="accordion-body">{answer}</div>
+                        </div>
+                    </div>''' for n, q, answer in questions)
+        groups.append(f'''<div id="faq-{key}" class="pm-faq-group">
+                    <h2 class="pm-faq-group__title">{icon(ic)}{escape(title)}</h2>
+                    <div class="s_accordion" data-name="Accordion">
+                        <div class="accordion pm-legal-accordion">{items}</div>
+                    </div>
+                </div>''')
+    return f'''<section class="container pm-kit-section pm-faq">
+            <div class="pm-legal-tools">
+                <span class="pm-faq-count" aria-live="polite"></span>
+                <button type="button" class="pm-legal-expand" data-pm-legal="open">Expand all</button>
+                <button type="button" class="pm-legal-expand" data-pm-legal="close">Collapse all</button>
+            </div>
+            {''.join(groups)}
+            <p class="pm-faq-empty" hidden="hidden">No questions match your search. Try another word, or <a href="/contact-us">contact our business support team</a>.</p>
+        </section>'''
+
+
 # Where the "Button:" lines of the client's documents lead
 LINKS = {
     'Open a Wholesale Account': '/web/signup',

@@ -85,3 +85,8 @@ class PetmartEnquiryController(http.Controller):
     def old_contact_page(self, **kw):
         """Odoo's own contact page is replaced by /contact-us (client's design, Dec 2026)."""
         return request.redirect('/contact-us', code=301)
+
+    @http.route('/faqs', type='http', auth='public', website=True, sitemap=False)
+    def faqs_alias(self, **kw):
+        """The client's brief suggests /faqs; the page lives at /faq (footer link)."""
+        return request.redirect('/faq', code=301)

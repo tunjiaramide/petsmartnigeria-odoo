@@ -20,6 +20,7 @@
         'data/pages/shipping_delivery.xml',
         'data/pages/technical_support.xml',
         'data/pages/contact_us.xml',
+        'data/pages/faq.xml',
     ],
     'assets': {
         'web.assets_frontend': [

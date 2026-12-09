@@ -721,7 +721,7 @@ $pm-font: 'Lexend', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 .pm-tiles__icon { display: grid; place-items: center; flex: none; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: #fff; color: $pm-orange;
     .pm-icon { width: 1.35rem; height: 1.35rem; } }
 .pm-qa .s_accordion { max-width: 52rem; margin: 0 auto; }
-.pm-qa-more { text-align: center; margin: -.6rem 0 0; font-weight: 600; }
+.pm-qa-more { text-align: center; margin: 1.6rem 0 0; font-weight: 600; }
 .pm-cta-band { display: flex; align-items: center; gap: 2rem; overflow: hidden; border-radius: 18px; background: linear-gradient(115deg, $pm-navy, $pm-blue-dark); color: #fff; padding: 0 0 0 2.2rem;
     p { font-size: 1.08rem; margin: .3rem 0 1.1rem; opacity: .92; } }
 #wrapwrap main .pm-cta-band h2 { color: #fff; margin: 0; }
@@ -945,6 +945,7 @@ body.pm-cc-open { overflow: hidden; }
     .pm-icon { width: 1.6rem; height: 1.6rem; } }
 .pm-check { list-style: none; padding: 0; margin: .4rem 0 1rem; display: grid; gap: .5rem 1.4rem;
     &--cols2 { grid-template-columns: 1fr 1fr; }
+    li.pm-check__wide { grid-column: 1 / -1; }
     li { display: flex; gap: .55rem; align-items: flex-start; } }
 .pm-check__icon { flex: none; display: grid; place-items: center; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: rgba($pm-orange, .15); color: $pm-orange; margin-top: .12rem;
     .pm-icon { width: .85rem; height: .85rem; stroke-width: 3; } }

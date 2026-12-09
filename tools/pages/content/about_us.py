@@ -53,9 +53,9 @@ PAGE = dict(
     + '<div class="container"><p class="pm-tiles-note">Our wholesale platform is exclusively designed for approved business customers.</p></div>'
     + split_section('Our Product Portfolio',
                     '<p>We offer an extensive selection of products across multiple categories, including:</p>'
-                    + check_list(['Dog and cat nutrition', 'Veterinary pharmaceuticals and healthcare products',
-                                  'Nutritional supplements', 'Pet treats and rewards', 'Cat litter and hygiene products',
-                                  'Grooming and pet care products', 'Bird and aquatic products', 'Pet toys and accessories'], cols=2)
+                    + check_list(['Dog and cat nutrition', 'Nutritional supplements', 'Pet treats and rewards',
+                                  'Cat litter and hygiene products', 'Grooming and pet care products', 'Bird and aquatic products',
+                                  'Pet toys and accessories', 'Veterinary pharmaceuticals and healthcare products'], cols=2, wide_last=True)
                     + '<p>Our portfolio brings together internationally recognized brands and proprietary product lines, providing businesses with access to a diverse range of products through one wholesale platform.</p>',
                     'categories/toys.jpg', 'Dog and cat playing with pet toys', reverse=True,
                     extra=buttons([BRANDS]))

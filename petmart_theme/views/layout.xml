@@ -171,7 +171,11 @@
                             <li class="pm-nav__item"><a class="pm-nav__link" href="/shop?order=create_date+desc">New Arrivals</a></li>
                             <li class="pm-nav__item"><a class="pm-nav__link pm-nav__deals" href="/shop?order=create_date+desc">Deals</a></li>
                         </ul>
-                        <a href="/wholesale/pending" class="pm-pill"><t t-call="petmart_theme.icon" name.f="paw"/> Wholesale</a>
+                        <!-- visitors: open an account; signed in but not approved: application status; approved: reorder -->
+                        <t t-set="pm_ws_state" t-value="website._petmart_wholesale_state()"/>
+                        <a t-if="pm_ws_state == 'public'" href="/web/signup" class="pm-pill"><t t-call="petmart_theme.icon" name.f="paw"/> Open an Account</a>
+                        <a t-elif="pm_ws_state == 'approved'" href="/reorder" class="pm-pill"><t t-call="petmart_theme.icon" name.f="paw"/> Reorder</a>
+                        <a t-else="" href="/wholesale/pending" class="pm-pill"><t t-call="petmart_theme.icon" name.f="paw"/> Account Status</a>
                     </div>
                 </div>
                 <a href="/web/signup" class="pm-header__promo">

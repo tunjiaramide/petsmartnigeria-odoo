@@ -253,9 +253,11 @@ def img_tag(image, alt, cls=''):
     return f'<img{c} src="/petmart_theme/static/src/img/{image}" alt={quoteattr(alt)} loading="lazy"/>'
 
 
-def check_list(items, cols=1):
-    """Bulleted list with check icons. items: [text]"""
-    lis = ''.join(f'<li>{icon("check", "pm-check__icon")}<span>{escape(t)}</span></li>' for t in items)
+def check_list(items, cols=1, wide_last=False):
+    """Bulleted list with check icons. items: [text]. wide_last: the last item runs across all columns
+    (for one long item in a two-column list)."""
+    lis = ''.join(f'<li{" class=\"pm-check__wide\"" if wide_last and i == len(items) - 1 else ""}>'
+                  f'{icon("check", "pm-check__icon")}<span>{escape(t)}</span></li>' for i, t in enumerate(items))
     return f'<ul class="pm-check pm-check--cols{cols}">{lis}</ul>'
 
 

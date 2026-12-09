@@ -1,4 +1,19 @@
-from odoo import models
+import base64
+
+from odoo import api, models
+from odoo.tools import file_open
+
+# Site identity, set by _petmart_setup_identity on install and on every module update, but only
+# where the value is still Odoo's default, so anything staff change afterwards is kept.
+SITE_NAME = 'PETS-MART'
+HOME_SEO = {
+    'website_meta_title': 'PETS-MART Nigeria | Wholesale Pet Products Distributor',
+    'website_meta_description': 'Wholesale pet food, supplies and veterinary products for pet shops, vets and pet businesses '
+                                'across Nigeria. Trusted global brands, nationwide delivery.',
+    'website_meta_keywords': 'wholesale pet products Nigeria, pet food distributor Nigeria, pet supplies wholesale Lagos, '
+                             'veterinary products Nigeria, B2B pet supplies, pet shop supplier Nigeria',
+}
+ODOO_DEFAULT_HOME_DESCRIPTION = 'This is the homepage of the website'
 
 # Animals shown in the header mega menu, in this order (xml ids in data/categories.xml).
 NAV_CATEGORIES = ('cat_dog', 'cat_cat', 'cat_bird', 'cat_fish', 'cat_pharmacy')
@@ -27,3 +42,23 @@ class Website(models.Model):
             if category:
                 categories |= category.sudo()
         return categories
+
+    @api.model
+    def _petmart_setup_identity(self):
+        """Favicon, website name and homepage SEO. A data <record> on website.default_website only
+        works on a fresh install: Odoo marks that record "noupdate", so module updates skip it (this
+        is why the live site kept Odoo's favicon). This runs on every update instead, and only
+        replaces values that are still Odoo's defaults."""
+        with file_open('web/static/img/favicon.ico', 'rb') as f:
+            odoo_favicon = f.read()
+        with file_open('petmart_theme/static/src/img/brand/favicon.png', 'rb') as f:
+            our_favicon = base64.b64encode(f.read())
+        for website in self.sudo().search([]):
+            if not website.favicon or base64.b64decode(website.favicon) == odoo_favicon:
+                website.favicon = our_favicon
+            if website.name in ('My Website', 'My Website 1', False):
+                website.name = SITE_NAME
+        pages = self.env['website.page'].sudo().with_context(active_test=False).search([('url', '=', '/')])
+        for page in pages:
+            if not page.website_meta_title and page.website_meta_description in (False, '', ODOO_DEFAULT_HOME_DESCRIPTION):
+                page.write(HOME_SEO)

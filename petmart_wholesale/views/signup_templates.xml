@@ -37,6 +37,12 @@
         <xpath expr="//input[@name='redirect']" position="attributes">
             <attribute name="t-att-value">redirect or (None if token else '/wholesale/pending')</attribute>
         </xpath>
+        <!-- Odoo puts the cursor in the name box, which sits halfway down this longer form, so the
+             page opened in the middle: keep that only for the short invitation form -->
+        <xpath expr="//input[@name='name']" position="attributes">
+            <attribute name="autofocus"/>
+            <attribute name="t-att-autofocus">'autofocus' if token else None</attribute>
+        </xpath>
         <xpath expr="//label[@for='name']" position="replace">
             <label for="name" class="form-label">Full name<span t-if="not token" class="pm-req"> *</span></label>
         </xpath>

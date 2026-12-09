@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- Browser-tab icon: the heart and paw from the logo. Applied again on every module update;
-         to change it, replace static/src/img/brand/favicon.png (square PNG, transparent background). -->
-    <record id="website.default_website" model="website">
-        <field name="favicon" type="base64" file="petmart_theme/static/src/img/brand/favicon.png"/>
-    </record>
+    <!-- Browser-tab icon (heart and paw from the logo), website name and homepage SEO title and
+         description: see Website._petmart_setup_identity (models/website.py). Applied on every module
+         update, but only where the value is still Odoo's default, so staff changes are kept.
+         To change the icon, replace static/src/img/brand/favicon.png (square PNG, transparent background)
+         or upload one in Website > Configuration > Settings. -->
+    <function model="website" name="_petmart_setup_identity"/>
 
 </odoo>

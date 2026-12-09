@@ -175,7 +175,6 @@
                     </div>
                 </div>
                 <a href="/web/signup" class="pm-header__promo">
-                    <t t-call="petmart_theme.icon" name.f="percent"/>
                     Create a wholesale account today and enjoy 2% off all orders until March 31, 2027!
                 </a>
             </div>

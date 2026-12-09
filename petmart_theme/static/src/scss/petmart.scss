@@ -326,7 +326,8 @@ $pm-font: 'Lexend', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     main .form-control, main .form-select { border-color: $pm-line; border-radius: 10px;
         &:focus { border-color: $pm-blue; box-shadow: 0 0 0 .2rem rgba($pm-blue, .15); } }
     .page-link { color: $pm-blue; border-color: $pm-line; }
-    .page-item.active .page-link { background: $pm-blue; border-color: $pm-blue; color: #fff; }
+    /* !important: the site-wide "main a" link colour (blue) would otherwise hide the current page number */
+    .page-item.active .page-link { background: $pm-blue; border-color: $pm-blue; color: #fff !important; }
 }
 
 /* ---------- Shop listing ---------- */

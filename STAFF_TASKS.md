@@ -1,0 +1,155 @@
+# Tasks for PETS-MART staff
+
+Settings and content that PETS-MART staff manage themselves in Odoo (no developer needed).
+Updated as each part of the website is built. Paths are Odoo menus; signed in as an administrator.
+
+## To do now
+
+| # | Task | Where in Odoo | Notes |
+|---|------|---------------|-------|
+| 1 | Add the official social media links (Facebook, Instagram, LinkedIn, YouTube) | Website → Configuration → Settings → *Social Media* | Each icon in the footer appears only once its link is filled in. Paste the full address, e.g. `https://www.facebook.com/...` **Pending: the client will send the links (Dec 2026).** |
+| 2 | Upload the first resources (catalogues, product guides, brand, training and marketing materials) | Website → Resource Center → New | Until then the page shows "Our resource library is being prepared". Only publish verified material PETS-MART is authorised to share. See *Resource Center* below. |
+| 3 | Confirm the effective date and version of each legal page | **Website → Configuration → Legal & Policies → Policy Versions**: open each policy's version 1.0 | Every policy starts as *Version 1.0, effective 8 December 2026* (placeholder). Correct the dates (legal review recommended). The pages and the customers' acceptance records use these. |
+| 4 | Add the registered office address | Privacy Policy page → **Edit** → last section *Privacy and Data Protection Enquiries* | The client's text had the placeholder "[Insert Registered Business Address]"; it was left out. Add a line *Registered Office: …* once the address is confirmed (and in Legal Notices → Corporate Information if wanted). |
+| 5 | Publish the first blog posts | Open **/blog** while signed in → **+ New → Blog Post** (or **Website → Site → Blog Posts**) | The blog is empty. Each post needs a title, a cover photo (click the cover, *Background*) and the article. The blog's own title, subtitle and cover photo can be edited on /blog in the editor. |
+| 6 | Replace the About Us photos with actual PETS-MART photographs | Open **/about-us** → **Edit** → click a photo → **Replace** | The client asked for real photos (warehouse, team, premises, deliveries). The page uses product photos from the shop until then, in 4 places: *Who We Are*, *Our Product Portfolio*, *Our Global Partnerships* and *Quality and Regulatory Compliance*. Landscape photos of at least 1200 px wide look best. |
+| 7 | Upload the 5 missing brand logos: Royal Canin, Boréal, Gemon, Bugalugs, Animology | **Website → eCommerce → Brands** → click **View** at the end of the brand's row → click the logo box → upload → **Save** | The client's zip had only 6 of the 11 logos. Until a logo is uploaded, the Our Brands page shows the brand's name in its tile. Use the original PNG/SVG-quality logo, on white or transparent. **Pending: still missing from the client (Dec 2026).** |
+| 8 | Recruitment email address: nothing to do for now | **Settings → Technical → System Parameters** → key `petmart.careers_email` | **Decided (Dec 2026): applications go to info@petsmartnigeria.com** (the default, no setting needed). To use another address later (e.g. careers@…), create this key with that address as its value. |
+| 9 | Give the Recruitment role to whoever handles applications | **Settings → Users** → open the user → *PETSMART* section → **Careers: Recruitment** | Applications contain personal data and CVs: only this role and Odoo administrators can see them. |
+| 10 | Replace the Careers photo with a PETS-MART team photograph | Open **/careers** → **Edit** → click the photo in *Why Work with Us?* → **Replace** | Uses a shop photo until then. |
+
+## Ongoing: how to manage things
+
+### Editing the text of the Help Center, Legal & Policies and Company pages
+1. Open the page on the website while signed in, click **Edit** (top right).
+2. Click any text to change it. On Help Center pages, click a block to open it, then edit the text inside.
+   On Legal pages, click a section heading to open it; the editor's *Accordion* options can add, remove or move sections.
+3. Click **Save**.
+
+Good to know:
+- Once a page has been edited and saved, it becomes the company's own copy: later developer updates to that
+  page no longer reach it. While the developer is still building a page, tell them before editing it.
+- The page title shown in Google (SEO title) and description: in the editor, **Site → Properties → SEO** (or the *Optimize SEO* button).
+- Legal pages show "Effective date", "Last updated" and "Version" at the top. They are not edited on the page:
+  see *Changing a legal policy* below.
+
+### Changing a legal policy (version history and customer acceptance)
+1. Edit the policy text on its page in the website editor (as above) and save.
+2. Go to **Website → Configuration → Legal & Policies → Policy Versions**, click **New**: choose the policy,
+   enter the new version number (e.g. 1.1), the effective date and the last-updated date, and note what changed.
+   Never delete or overwrite old versions: they are the version history.
+3. From the effective date, the page shows the new version (within about an hour for signed-out visitors), and
+   new registrations and orders record it.
+
+What customers accept (client's "Mandatory Customer Acknowledgements"):
+- **Registration**: two required boxes (legitimate business; Terms of Service + Terms and Conditions of Sale,
+  acknowledging the Privacy Policy) and the optional marketing consent.
+- **Payment page**: two required boxes (order reviewed; Terms of Service, Terms and Conditions of Sale, Cancellation,
+  Returns & Refunds Policy, Shipping & Delivery Policy) and a required shipment insurance choice. The payment
+  button stays disabled until all are done.
+- Every acceptance is stored with the date, IP address and policy versions: **Legal & Policies → Acceptance Records**
+  (read-only), and on each sales order in the *Customer Acknowledgements* tab.
+
+### About Us page (/about-us)
+- All the text can be changed on the page itself: **Edit**, click the text, type, **Save**. This includes the
+  "600+ Business Partners" figure, which appears twice (top of the page and the *Nationwide Distribution
+  Network* band). Update both when the number grows.
+- After the page has been edited in the website editor, later website updates from the developer no longer
+  change its text (staff's version is kept).
+
+### Our Brands page (/our-brands)
+- The logos come from the brand list: **Website → eCommerce → Brands**, open a brand (**View** at the end of
+  its row). There you can upload or replace the **logo**, choose the row (**Our Brands page**: International
+  brands / Proprietary brands, or empty to hide it) and its **Order on Our Brands** (lowest first).
+- Filter **On the Our Brands page** shows the brands currently on the page.
+- Each logo opens that brand's products in the shop; **Explore All Brands** opens the A–Z brand directory (/brands).
+- Spektrum: the page uses the "Spektrum Cat Litter" brand (its logo is the cat litter one). Gemon and Leo's
+  were added to the brand list for this page; assign them to their products when those are added.
+- The page text (titles, subtitles, band) can be edited on the page in the website editor.
+
+### Careers (/careers): vacancies and applications
+- **Publish a vacancy:** **Website → Careers → Vacancies → New**. Fill in the client's standard format: job
+  title, location, employment type, job description, responsibilities, qualifications, experience required and
+  application deadline (plus a one-line summary for the list), then **Publish on the website**. It appears under
+  *Current Vacancies* on /careers with its own page and an **Apply Now** button.
+- **Expiry is automatic:** the day after the deadline the vacancy disappears from the website (a daily job also
+  unpublishes it in the backend; it shows an "Expired" ribbon). To reopen, move the deadline and publish again.
+- **Applications:** **Website → Careers → Applications**. Each one shows the applicant's details, the CV (click
+  to download), the cover letter and their consent. Move it through *Under review → Shortlist → Not selected /
+  close*; notes and emails can be added at the bottom. Each application is also emailed (with the CV) to the
+  recruitment address, and the applicant automatically receives the client's acknowledgement email.
+- **Submit Your CV** (general applications) arrive without a vacancy; filter **General CVs** to see them.
+- **Data retention:** applicants may tick "keep my application on file for future vacancies". For those who did
+  not (filter **Not to be kept**), delete the application once that recruitment is finished.
+- The form accepts PDF and Word (.docx) CVs up to 5 MB, and has spam protection (hidden trap field, timing check
+  and a limit of 5 applications per hour from one connection).
+- The two emails can be reworded in **Settings → Technical → Email Templates** ("PETSMART: application received"
+  and "PETSMART: new job application").
+
+### Blog (/blog) and disclaimers
+- The footer **BLOG** button opens the blog. Write posts on the website (**+ New → Blog Post**) and click **Publish**.
+- Every post shows the client's short educational disclaimer at the bottom, with a link to the full Website &
+  Newsletter Disclaimer. For a post that is not informational (e.g. company news), switch it off in the backend:
+  **Website → Site → Blog Posts** → open the post → untick **Show the educational disclaimer**.
+- **Newsletters**: every mailing sent from **Email Marketing** automatically ends with the client's newsletter
+  disclaimer and a link to the full disclaimer. It is added when the mailing is sent, so it does not show in
+  the mailing editor (send yourself a *Test* if you want to see it). Nothing to add by hand.
+- Resource Center items have their own switch ("Show the educational disclaimer") on each resource.
+
+### Cookie consent (banner, Cookie Settings, records)
+- First-time visitors see the "Your Privacy Matters" banner (Reject Non-Essential / Accept All / Customize Preferences).
+  Nothing non-essential runs until they choose. "Cookie Settings" in the footer reopens the preferences at any time.
+- Every choice is recorded (date, choice, Cookie Policy version, IP address, browser):
+  **Website → Configuration → Legal & Policies → Cookie Consents** (read-only).
+- When a new **Cookie Policy** version takes effect (see *Changing a legal policy*), every visitor is asked again.
+- Leave **Website → Settings → Cookies Bar** switched on: it is what keeps Odoo's optional cookies off until consent.
+  (The PETSMART banner replaces Odoo's own bar; the website keeps the client's Cookie Policy page.)
+- **Keep the cookie list up to date**: the table in Cookie Policy section 12 lists every cookie the website uses.
+  Before adding Google Analytics, a Facebook/Meta pixel, a chat widget or any other tracking or embedded tool,
+  ask the developer to connect it to the right consent category, then add its cookies to that table (website editor).
+
+### Shipment insurance quotations
+- When a customer chooses **Request an Insurance Quotation** at checkout, the sales order shows
+  *Shipment insurance: Requested an insurance quotation* (also a column in the orders list, and a filter in
+  Acceptance Records). Send the customer an insurance quotation and confirm cover **before dispatch**.
+- *Proceed without insurance*: the customer accepted the transport risk under the Terms and Conditions of Sale.
+
+### FAQs page (/faq)
+- Questions are grouped in nine topics; each topic is an *Accordion* block in the website editor. Click a question
+  to open it and edit the answer; use the Accordion options to add, remove or move questions.
+- The six "Popular Questions" link to questions by number (e.g. question 48). If a popular question is deleted,
+  ask the developer to update the list.
+- **Confirm before publishing** (client's own review list): approval timeframe, minimum order value and quantities,
+  accepted payment methods, deadline for reporting damaged, missing or incorrect goods, business support hours,
+  and whether cart items reserve stock. Adjust the answers if anything differs.
+
+### Resource Center (/resource-center)
+- Add a resource: **Website → Resource Center → New**. Give a title, the category (one of the six blocks), the type,
+  optionally a brand and product category, then either upload a file (PDF, image, Word, Excel, PowerPoint) or paste a link.
+  YouTube and Vimeo links play on the page.
+- **Approved customers only**: the resource is listed for everyone but only approved wholesale customers can open it.
+- **Published** off hides it from the website without deleting it. Drag rows in the list to change the order.
+- **Show the educational disclaimer** adds the short "general information only" note under guides and training material.
+- Visitors who are not signed in may see a new resource up to an hour later (page cache); signed-in users see it at once.
+- The text of the six blocks is edited in the website editor like the other Help Center pages; the library itself is locked.
+
+### Contact Us and Technical Support messages
+- Messages sent through the website forms arrive by email at **info@petsmartnigeria.com** (with any attached files)
+  and are also listed in Odoo under **Website → Enquiries**. Reply to the email to answer the sender, then mark the
+  enquiry *In progress* / *Done* there so the team can see what is still open.
+- To change the receiving address: **Settings → Technical → System Parameters**, key `petmart.enquiry_email`
+  (developer mode needed).
+- The automatic acknowledgement email the sender receives, and the notification to the company, can be reworded
+  under **Settings → Technical → Email Templates** ("PETSMART: enquiry received" / "PETSMART: new website enquiry").
+- The company's outgoing email must be working for these emails to leave Odoo (Odoo.sh sends mail by default;
+  if a custom mail server is set up, check it under **Settings → Technical → Outgoing Mail Servers**).
+- The Saturday business hours (10:00 AM – 2:00 PM) and other text on the Contact Us page are edited in the website editor.
+  The form itself is locked in the editor so it cannot be broken by accident.
+
+### Discounts
+- The 2% online-order discount (until 31 March 2027) is set up under **eCommerce → Discounts**, not by the developer.
+
+## Earlier items still open
+- Payment (Paystack): live keys are entered under **Website → Configuration → Payment Providers → Paystack** at launch;
+  the webhook address must be added in the Paystack dashboard.
+- Retailer and Distributor price lists are empty until PETS-MART supplies those prices.

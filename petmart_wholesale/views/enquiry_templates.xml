@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Contact Us / Technical Support form. Called from the content pages with kind = 'contact'
+         or 'technical'. Locked in the website editor (o_not_editable) so staff can edit the page
+         text around it without breaking the form. Sent to /petmart/enquiry. -->
+    <template id="enquiry_form" name="PETSMART enquiry form">
+        <t t-set="pm_tech" t-value="kind == 'technical'"/>
+        <t t-set="pm_sent" t-value="request.params.get('sent') == kind"/>
+        <t t-set="pm_error" t-value="request.params.get('error')"/>
+        <t t-set="pm_user" t-value="request.env.user"/>
+        <t t-set="pm_partner" t-value="False if pm_user._is_public() else pm_user.partner_id"/>
+        <t t-set="pm_categories" t-value="request.env['petmart.enquiry']._fields['category'].selection"/>
+        <div t-att-id="'pm-support-form' if pm_tech else 'pm-enquiry-form'" class="pm-form o_not_editable" contenteditable="false">
+            <div t-if="pm_sent" class="pm-form__done" role="status">
+                <span class="pm-form__done-icon" aria-hidden="true">✓</span>
+                <div t-if="pm_tech">
+                    <h3>Support Request Received</h3>
+                    <p>Thank you for contacting PETS-MART. Your technical support request has been received. Our team will review the information provided and contact you for further assistance.</p>
+                </div>
+                <div t-else="">
+                    <h3>Thank You for Contacting PETS-MART</h3>
+                    <p>Your enquiry has been successfully submitted. Our team will review your message and contact you using the information provided.</p>
+                </div>
+            </div>
+            <t t-else="">
+                <div class="pm-form__head">
+                    <h2 t-if="pm_tech">Report a Technical Issue</h2>
+                    <h2 t-else="">Get in Touch</h2>
+                    <p t-if="pm_tech">Tell us what went wrong and our team will look into it.</p>
+                    <p t-else="">Complete the form below to contact our business support team.</p>
+                </div>
+                <div t-if="pm_error" class="alert alert-danger" role="alert">
+                    <t t-if="pm_error == 'missing'">Please fill in every field marked * with valid details.</t>
+                    <t t-elif="pm_error == 'privacy'">Please acknowledge the PETS-MART Privacy Policy.</t>
+                    <t t-elif="pm_error == 'file'">Attachments must be images, PDF, Word or Excel files of up to 5 MB each.</t>
+                    <t t-elif="pm_error == 'busy'">We have received several messages from your connection. Please try again later or email info@petsmartnigeria.com.</t>
+                    <t t-else="">Something went wrong. Please try again.</t>
+                </div>
+                <form action="/petmart/enquiry" method="post" enctype="multipart/form-data" class="pm-form__grid">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <input type="hidden" name="kind" t-att-value="kind"/>
+                    <input type="hidden" name="started" t-att-value="int(time.time())"/>
+                    <!-- left empty by people; robots fill it in -->
+                    <div class="pm-form__trap" aria-hidden="true">
+                        <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"/></label>
+                    </div>
+
+                    <t t-set="pm_fields" t-value="[
+                        ('business_name', 'Business Name', 'Enter your business name', True, pm_partner and (pm_partner.commercial_company_name or pm_partner.company_name) or ''),
+                        ('contact_name', 'Contact Person' if pm_tech else 'Full Name', 'Enter your full name', True, pm_partner and pm_partner.name or ''),
+                        ('email', 'Registered Email Address' if pm_tech else 'Email Address', 'Enter your email address', True, pm_partner and pm_partner.email or ''),
+                        ('phone', 'Telephone / WhatsApp', 'Enter your phone number', True, pm_partner and pm_partner.phone or ''),
+                    ]"/>
+                    <!-- client's order: Contact Us starts with Full Name, Technical Support with Business Name -->
+                    <t t-if="not pm_tech" t-set="pm_fields" t-value="[pm_fields[1], pm_fields[0]] + pm_fields[2:]"/>
+                    <label t-foreach="pm_fields" t-as="f" class="pm-form__field">
+                        <span><t t-out="f[1]"/> <b t-if="f[3]">*</b></span>
+                        <input t-att-type="'email' if f[0] == 'email' else 'tel' if f[0] == 'phone' else 'text'" t-att-name="f[0]" t-att-placeholder="f[2]" t-att-value="f[4]" t-att-required="'required' if f[3] else None" maxlength="200"/>
+                    </label>
+                    <label class="pm-form__field">
+                        <span><t t-if="pm_tech">Issue Category</t><t t-else="">Enquiry Category</t> <b>*</b></span>
+                        <select name="category" required="required">
+                            <option value="">Select <t t-if="pm_tech">issue</t><t t-else="">enquiry</t> category</option>
+                            <t t-foreach="pm_categories" t-as="c">
+                                <option t-if="c[0].startswith('tech_') == pm_tech" t-att-value="c[0]" t-out="c[1]"/>
+                            </t>
+                        </select>
+                    </label>
+                    <label class="pm-form__field">
+                        <span>Order / Invoice Reference <small>(optional)</small></span>
+                        <input type="text" name="reference" placeholder="Enter reference number" maxlength="100"/>
+                    </label>
+                    <label t-if="not pm_tech" class="pm-form__field pm-form__field--wide">
+                        <span>Subject <b>*</b></span>
+                        <input type="text" name="subject" placeholder="Enter the subject of your enquiry" required="required" maxlength="200"/>
+                    </label>
+                    <label t-if="pm_tech" class="pm-form__field pm-form__field--wide">
+                        <span>Device and Browser <small>(optional)</small></span>
+                        <input type="text" name="device" placeholder="e.g. Android phone, Chrome" maxlength="200"/>
+                    </label>
+                    <label class="pm-form__field pm-form__field--wide">
+                        <span><t t-if="pm_tech">Description of Issue</t><t t-else="">Message</t> <b>*</b></span>
+                        <textarea name="message" rows="5" required="required" maxlength="5000"
+                                  t-att-placeholder="'What happened, on which page, and when?' if pm_tech else 'How can we assist you?'"/>
+                    </label>
+                    <label class="pm-form__field pm-form__field--wide">
+                        <span><t t-if="pm_tech">Screenshot of the error</t><t t-else="">Attach supporting documents</t> <small>(optional, up to 3 files, 5 MB each)</small></span>
+                        <input type="file" name="attachments" multiple="multiple"
+                               t-att-accept="'image/*,.pdf' if pm_tech else 'image/*,.pdf,.doc,.docx,.xls,.xlsx'"/>
+                    </label>
+                    <p class="pm-form__note pm-form__field--wide">Please do not include passwords, banking PINs, one-time passwords or other confidential financial information.</p>
+                    <label class="pm-form__check pm-form__field--wide">
+                        <input type="checkbox" name="privacy_ack" value="1" t-att-required="None if pm_tech else 'required'"/>
+                        <span>I acknowledge the PETS-MART <a href="/privacy-policy" target="_blank">Privacy Policy</a>.<b t-if="not pm_tech"> *</b></span>
+                    </label>
+                    <div class="pm-form__submit pm-form__field--wide">
+                        <button type="submit" class="pm-btn pm-btn--orange">
+                            <t t-if="pm_tech">Submit Support Request</t><t t-else="">Submit Enquiry</t>
+                        </button>
+                        <small>Fields marked * are required.</small>
+                    </div>
+                </form>
+            </t>
+        </div>
+    </template>
+
+</odoo>

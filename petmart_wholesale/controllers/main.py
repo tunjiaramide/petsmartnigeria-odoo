@@ -50,6 +50,13 @@ DOCUMENT_TYPES = ('.pdf', '.jpg', '.jpeg', '.png')
 DOCUMENT_MAX_SIZE = 5 * 1024 * 1024
 
 
+# Registration acknowledgements, word for word from the client's brief (Dec 2026)
+REGISTRATION_STATEMENTS = [
+    "I confirm that I am registering on behalf of a legitimate business and am authorized to represent that business.",
+    "I have read and agree to the PETS-MART Terms of Service and Terms and Conditions of Sale, and acknowledge the Privacy Policy.",
+]
+
+
 def _order_redirect():
     """The catalogue is open to everyone, but the cart and checkout are only for
     staff and approved customers: visitors go to the login form, signed-in
@@ -112,10 +119,10 @@ class PetmartSignup(AuthSignupHome):
             [int(value) for value in form.getlist('wholesale_category_ids') if value.isdigit()]).exists()
         if not categories:
             missing.append(env._("Product categories of interest"))
+        if not form.get('accept_business'):
+            missing.append(env._("Confirmation that you represent a legitimate business"))
         if not form.get('accept_terms'):
-            missing.append(env._("Acceptance of the B2B terms and conditions"))
-        if not form.get('accept_privacy'):
-            missing.append(env._("Acknowledgement of the privacy notice"))
+            missing.append(env._("Agreement to the Terms of Service and Terms and Conditions of Sale"))
         if missing:
             raise UserError(env._("Please complete: %(fields)s.", fields=', '.join(missing)))
 
@@ -150,6 +157,11 @@ class PetmartSignup(AuthSignupHome):
             return res
         Users = request.env['res.users'].sudo()
         user = Users.search(Users._get_login_domain(qcontext.get('login')), limit=1)
+        if user:
+            # proof of the registration acknowledgements, with the policy versions accepted
+            request.env['petmart.policy.acceptance']._record(
+                'registration', user.partner_id, REGISTRATION_STATEMENTS,
+                ip_address=request.httprequest.remote_addr)
         for label, filename, content in self._petmart_signup_documents() if user else []:
             request.env['ir.attachment'].sudo().create({
                 'name': '%s - %s' % (label, filename),
@@ -272,11 +284,25 @@ class PetmartBrands(http.Controller):
         })
 
 
+class PetmartOurBrands(http.Controller):
+
+    @http.route('/our-brands', type='http', auth='public', website=True, sitemap=True)
+    def our_brands(self, **kw):
+        # client's Our Brands page (Company menu, Dec 2026): logos picked in Website > eCommerce > Brands
+        brands = request.env['petmart.brand'].sudo().search(
+            [('showcase', '!=', False)], order='showcase_sequence, name')
+        return request.render('petmart_wholesale.our_brands_page', {
+            'international_brands': brands.filtered(lambda b: b.showcase == 'international'),
+            'proprietary_brands': brands.filtered(lambda b: b.showcase == 'proprietary'),
+        })
+
+
 class WholesaleStatus(http.Controller):
 
-    @http.route('/wholesale/terms', type='http', auth='public', website=True, sitemap=True)
+    @http.route('/wholesale/terms', type='http', auth='public', website=True, sitemap=False)
     def terms(self, **kw):
-        return request.render('petmart_wholesale.terms_page')
+        # the early terms draft, replaced by the Legal & Policies pages (Dec 2026)
+        return request.redirect('/terms-of-service', code=301)
 
     @http.route('/wholesale/pending', type='http', auth='user', website=True, sitemap=False)
     def pending(self, **kw):

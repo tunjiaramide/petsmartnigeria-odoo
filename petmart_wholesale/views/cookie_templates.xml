@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Cookie consent (client's Cookie Policy brief, Dec 2026): first-visit notification and the
+         Cookie Preferences panel, replacing Odoo's own cookie bar. Shown until the visitor makes a
+         choice, and again when a new Cookie Policy version takes effect. Non-essential cookies stay
+         off until consent; the choice is kept in the "pm_cookie_consent" cookie, passed on to Odoo
+         (website_cookies_bar) and recorded under Website > Legal & Policies > Cookie Consents.
+         Script: static/src/js/cookie_consent.js. -->
+    <template id="cookie_consent" inherit_id="website.cookies_bar" name="PETSMART cookie consent">
+        <xpath expr="//div[@id='website_cookies_bar']" position="replace">
+            <t t-set="pm_cookie_version" t-value="request.env['petmart.policy.version']._current_versions(['cookie'])"/>
+            <div t-if="website.cookies_bar" id="pm-cookie-consent" class="pm-cc o_not_editable o_no_save" contenteditable="false"
+                 t-att-data-policy="pm_cookie_version.version or '1'">
+                <!-- First-visit notification -->
+                <section class="pm-cc__banner" role="region" aria-labelledby="pm-cc-title" hidden="hidden">
+                    <div class="pm-cc__head">
+                        <span class="pm-cc__brand">PETS<i>-</i>MART</span>
+                        <svg class="pm-cc__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12.5A9 9 0 1 1 11.5 3a3 3 0 0 0 3.5 3.5 3 3 0 0 0 3.5 3.5 3 3 0 0 0 2.5 2.5z"/>
+                            <circle cx="8.5" cy="10" r=".8" fill="currentColor"/><circle cx="12" cy="15.5" r=".8" fill="currentColor"/>
+                            <circle cx="7.5" cy="15" r=".8" fill="currentColor"/><circle cx="16" cy="14" r=".8" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <h2 id="pm-cc-title">Your Privacy Matters</h2>
+                    <p>PETS-MART uses cookies to support essential website functionality, maintain account security and improve your wholesale shopping experience. With your permission, we may also use cookies for analytics, personalization and marketing.</p>
+                    <p>You can manage or withdraw your consent at any time through Cookie Settings.</p>
+                    <p class="pm-cc__links"><a href="/cookie-policy">Cookie Policy</a> <span aria-hidden="true">|</span> <a href="/privacy-policy">Privacy Policy</a></p>
+                    <div class="pm-cc__actions">
+                        <button type="button" class="pm-cc__btn pm-cc__btn--dark" data-pm-cc="reject">Reject Non-Essential</button>
+                        <button type="button" class="pm-cc__btn pm-cc__btn--dark" data-pm-cc="accept">Accept All</button>
+                        <button type="button" class="pm-cc__btn pm-cc__btn--line pm-cc__btn--wide" data-pm-cc="customize">Customize Preferences</button>
+                    </div>
+                </section>
+
+                <!-- Cookie Preferences panel (Customize Preferences, footer "Cookie Settings") -->
+                <div class="pm-cc__overlay" hidden="hidden">
+                    <div class="pm-cc__panel" role="dialog" aria-modal="true" aria-labelledby="pm-cc-pref-title" tabindex="-1">
+                        <div class="pm-cc__head">
+                            <span class="pm-cc__brand">PETS<i>-</i>MART</span>
+                            <button type="button" class="pm-cc__close" data-pm-cc="close" aria-label="Close">×</button>
+                        </div>
+                        <h2 id="pm-cc-pref-title">Cookie Preferences</h2>
+                        <p class="pm-cc__sub">Choose which categories of cookies you wish to allow.</p>
+                        <ul class="pm-cc__cats">
+                            <li>
+                                <div><b>Strictly Necessary Cookies</b><span>Essential for account access, security, shopping cart and checkout.</span></div>
+                                <em class="pm-cc__always">Always Active</em>
+                            </li>
+                            <li>
+                                <label for="pm-cc-functional"><b>Functional Cookies</b><span>Remember preferences and enhance website functionality.</span></label>
+                                <input type="checkbox" role="switch" id="pm-cc-functional" class="pm-cc__switch" name="functional"/>
+                            </li>
+                            <li>
+                                <label for="pm-cc-analytics"><b>Analytics &amp; Performance Cookies</b><span>Help us understand website usage and improve performance.</span></label>
+                                <input type="checkbox" role="switch" id="pm-cc-analytics" class="pm-cc__switch" name="analytics"/>
+                            </li>
+                            <li>
+                                <label for="pm-cc-marketing"><b>Marketing &amp; Advertising Cookies</b><span>Support relevant promotions and advertising activities.</span></label>
+                                <input type="checkbox" role="switch" id="pm-cc-marketing" class="pm-cc__switch" name="marketing"/>
+                            </li>
+                        </ul>
+                        <div class="pm-cc__actions">
+                            <button type="button" class="pm-cc__btn pm-cc__btn--dark pm-cc__btn--wide" data-pm-cc="save">Save My Preferences</button>
+                            <button type="button" class="pm-cc__btn pm-cc__btn--line" data-pm-cc="reject">Reject Non-Essential</button>
+                            <button type="button" class="pm-cc__btn pm-cc__btn--line" data-pm-cc="accept">Accept All</button>
+                        </div>
+                        <p class="pm-cc__links pm-cc__links--center"><a href="/cookie-policy">Cookie Policy</a> <span aria-hidden="true">|</span> <a href="/privacy-policy">Privacy Policy</a></p>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+</odoo>

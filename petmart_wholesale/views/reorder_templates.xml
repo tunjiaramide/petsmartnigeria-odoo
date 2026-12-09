@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Business > Reorder (/reorder), from the client's REORDER.docx (Dec 2026).
+         Controller: controllers/reorder.py. Styles and the quantity buttons: petmart_theme. -->
+
+    <template id="reorder_banner" name="PETSMART reorder banner">
+        <section class="pm-kit-banner">
+            <div class="container">
+                <nav class="pm-crumbs" aria-label="Breadcrumb">
+                    <a href="/">Home</a><span>/</span><span>Business</span><span>/</span>
+                    <t t-if="pm_crumb"><a href="/reorder">Reorder</a><span>/</span><span t-out="pm_crumb"/></t>
+                    <span t-else="">Reorder</span>
+                </nav>
+                <div class="pm-kit-banner__row">
+                    <span class="pm-kit-banner__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="'refresh'"/></t></span>
+                    <div class="pm-kit-banner__copy">
+                        <p class="pm-kit-banner__eyebrow">Business</p>
+                        <h1 t-out="pm_title"/>
+                        <p class="pm-kit-banner__tagline" t-if="pm_tagline" t-out="pm_tagline"/>
+                        <p class="pm-kit-banner__intro" t-if="pm_intro" t-out="pm_intro"/>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="reorder_message" name="PETSMART reorder message">
+        <div t-if="pm_msg" t-attf-class="alert #{'alert-warning' if pm_msg_error else 'alert-success'}" role="status" t-out="pm_msg"/>
+    </template>
+
+    <!-- Product picker: rows with tick box, quantity, stock and line total, then the actions.
+         pm_lines, pm_source ('order:<id>', 'list:<id>', 'frequent'), pm_back, pm_lists, pm_currency;
+         pm_list_page: on a saved list's own page (Save changes, Remove). -->
+    <template id="reorder_picker" name="PETSMART reorder product picker">
+        <form action="/reorder/pick" method="post" class="pm-review"
+              t-att-data-symbol="pm_currency.symbol" t-att-data-position="pm_currency.position">
+            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+            <input type="hidden" name="source" t-att-value="pm_source"/>
+            <input type="hidden" name="back" t-att-value="pm_back"/>
+            <div class="pm-review__head" aria-hidden="true">
+                <span>Product / current price</span><span>Quantity / availability</span><span>Line total</span>
+            </div>
+            <div t-foreach="pm_lines" t-as="line" t-attf-class="pm-review__row #{'' if line['ok'] else 'is-off'}"
+                 t-att-data-price="line['price']">
+                <t t-set="p" t-value="line['product']"/>
+                <label class="pm-review__product">
+                    <input type="checkbox" t-attf-name="pick_#{p.id}" value="1" t-att-checked="'checked' if line['ok'] else None"
+                           t-att-disabled="None if line['ok'] else 'disabled'" class="pm-review__pick"/>
+                    <img t-attf-src="/web/image/product.product/#{p.id}/image_128" alt="" loading="lazy"/>
+                    <span>
+                        <b t-out="p.display_name"/>
+                        <small>
+                            <t t-if="line['ok']"><t t-out="line['price']" t-options="{'widget': 'monetary', 'display_currency': pm_currency}"/> each · </t>
+                            <t t-if="line['times']">ordered <t t-out="line['times']"/> times</t>
+                            <t t-elif="pm_list_page">on your list: <t t-out="line['previous_qty']"/></t>
+                            <t t-else="">previously <t t-out="line['previous_qty']"/></t>
+                        </small>
+                    </span>
+                </label>
+                <div class="pm-review__qty">
+                    <t t-if="line['ok']">
+                        <div class="pm-qty">
+                            <button type="button" class="pm-qty__btn" data-step="-1" aria-label="Decrease quantity">−</button>
+                            <input type="number" t-attf-name="qty_#{p.id}" t-att-value="line['qty']" min="0" inputmode="numeric"
+                                   t-att-max="line['available']" t-attf-aria-label="Quantity of #{p.display_name}"/>
+                            <button type="button" class="pm-qty__btn" data-step="1" aria-label="Increase quantity">+</button>
+                        </div>
+                        <span t-if="line['available'] is None or line['available'] &gt;= line['previous_qty']" class="pm-avail pm-avail--in">In stock</span>
+                        <span t-else="" class="pm-avail pm-avail--low">Only <t t-out="line['available']"/> available</span>
+                    </t>
+                    <t t-else="">
+                        <span class="pm-review__na">Unavailable</span>
+                        <span class="pm-avail pm-avail--out" t-out="line['reason']"/>
+                    </t>
+                    <button t-if="pm_list_page" type="submit" name="action" t-attf-value="remove_#{p.id}" class="pm-review__remove">Remove</button>
+                </div>
+                <b class="pm-review__total"/>
+            </div>
+            <div class="pm-review__foot">
+                <p class="pm-review__sum">Total quantity: <b class="pm-review__units">0</b> units <span>|</span> Subtotal: <b class="pm-review__subtotal">0</b></p>
+                <div class="pm-review__buttons">
+                    <button t-if="pm_list_page" type="submit" name="action" value="save" class="pm-btn pm-btn--line">Save Changes</button>
+                    <button type="submit" name="action" value="cart" class="pm-btn pm-btn--orange"
+                            t-att-disabled="None if any(l['ok'] for l in pm_lines) else 'disabled'">Add Selected Products to Cart</button>
+                </div>
+            </div>
+            <div t-if="not pm_list_page" class="pm-review__save">
+                <span>Save the selected products to a list:</span>
+                <select name="list_id" aria-label="Saved product list" class="pm-review__list">
+                    <option t-foreach="pm_lists" t-as="l" t-att-value="l.id" t-out="l.name"/>
+                    <option value="">+ New list…</option>
+                </select>
+                <input type="text" name="new_list_name" maxlength="60" placeholder="New list name, e.g. Monthly dog food"
+                       aria-label="New list name" t-attf-class="pm-review__newname #{'d-none' if pm_lists else ''}"/>
+                <button type="submit" name="action" value="save_list" class="pm-btn pm-btn--line">Save to List</button>
+            </div>
+            <p class="pm-review__note">Current wholesale prices apply. Delivery charges are calculated separately. Products are added to your existing cart.</p>
+        </form>
+    </template>
+
+    <template id="reorder_page" name="Reorder">
+        <t t-call="website.layout">
+            <t t-set="additional_title">Reorder</t>
+            <div id="wrap" class="pm-kit pm-reorder">
+                <t t-call="petmart_wholesale.reorder_banner">
+                    <t t-set="pm_title">Restock Your Business in Minutes</t>
+                    <t t-set="pm_tagline">Less time ordering. More time growing your business.</t>
+                    <t t-set="pm_intro">Access your previous orders, adjust quantities and quickly replenish your inventory.</t>
+                </t>
+
+                <section class="container pm-kit-section">
+                    <t t-call="petmart_wholesale.reorder_message"/>
+                    <div class="pm-reorder-ways">
+                        <a class="pm-reorder-way" href="#pm-orders">
+                            <span class="pm-reorder-way__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="'clipboard'"/></t></span>
+                            <span><b>Previous Orders</b><small>Reorder from purchase history.</small></span>
+                        </a>
+                        <a class="pm-reorder-way" href="#pm-frequent">
+                            <span class="pm-reorder-way__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="'refresh'"/></t></span>
+                            <span><b>Frequently Purchased</b><small>Find your regular products.</small></span>
+                        </a>
+                        <a class="pm-reorder-way" href="#pm-lists">
+                            <span class="pm-reorder-way__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="'bag'"/></t></span>
+                            <span><b>Saved Product Lists</b><small>Access preferred products.</small></span>
+                        </a>
+                    </div>
+                </section>
+
+                <!-- visitors and accounts that are not approved -->
+                <section t-if="pm_state != 'approved'" class="container pm-kit-section">
+                    <div class="pm-reorder-gate">
+                        <t t-if="pm_state == 'public'">
+                            <h2>Welcome Back!</h2>
+                            <p>Sign in to your wholesale account to access previous orders, frequently purchased products and saved product lists.</p>
+                            <a class="pm-btn pm-btn--orange" href="/web/login?redirect=/reorder">Sign In to Your Account</a>
+                            <p class="pm-reorder-gate__new">New to PETS-MART? Join our wholesale network and start growing your business.</p>
+                            <a class="pm-btn pm-btn--blue" href="/web/signup">Open a Wholesale Account</a>
+                        </t>
+                        <t t-else="">
+                            <h2>Reordering is available to approved wholesale accounts</h2>
+                            <p>Your account is not approved for wholesale ordering yet. You can check where your application stands on your account status page.</p>
+                            <a class="pm-btn pm-btn--orange" href="/wholesale/pending">View Account Status</a>
+                        </t>
+                    </div>
+                </section>
+
+                <t t-else="">
+                    <section id="pm-orders" class="container pm-kit-section pm-reorder-section">
+                        <div class="pm-reorder-head">
+                            <h2>Your Previous Orders</h2>
+                            <form action="/reorder#pm-orders" method="get" class="pm-reorder-search" role="search">
+                                <t t-call="petmart_theme.icon"><t t-set="name" t-value="'search'"/></t>
+                                <input type="search" name="q" t-att-value="pm_q" placeholder="Search by order number, product or date" aria-label="Search previous orders"/>
+                                <button type="submit" class="pm-btn pm-btn--blue">Search</button>
+                            </form>
+                        </div>
+                        <p t-if="pm_q" class="pm-reorder-found">
+                            <t t-out="pm_total"/> order<t t-if="pm_total != 1">s</t> found for “<t t-out="pm_q"/>”. <a href="/reorder#pm-orders">Show all orders</a>
+                        </p>
+                        <div t-if="not pm_orders" class="pm-reorder-empty">
+                            <t t-if="pm_q">No previous orders match your search. Try an order number (e.g. S00012), a product name or a date such as 25/11/2026 or November 2026.</t>
+                            <t t-else="">You have no previous orders yet. Your confirmed orders will appear here, ready to reorder.</t>
+                        </div>
+                        <ul t-else="" class="pm-reorder-orders">
+                            <li t-foreach="pm_orders" t-as="row" class="pm-reorder-order">
+                                <t t-set="o" t-value="row['order']"/>
+                                <div class="pm-reorder-order__main">
+                                    <b>Order <t t-out="o.name"/></b>
+                                    <span class="pm-reorder-status" t-att-data-status="row['status']" t-out="row['status']"/>
+                                    <small><span t-out="o.date_order" t-options="{'widget': 'date', 'format': 'd MMMM y'}"/> · <t t-out="row['products']"/> product<t t-if="row['products'] != 1">s</t></small>
+                                </div>
+                                <b class="pm-reorder-order__total" t-out="o.amount_total" t-options="{'widget': 'monetary', 'display_currency': o.currency_id}"/>
+                                <div class="pm-reorder-order__actions">
+                                    <a class="pm-btn pm-btn--line" t-att-href="o.get_portal_url()">View Order</a>
+                                    <a class="pm-btn pm-btn--orange" t-attf-href="/reorder/#{o.id}">Reorder</a>
+                                </div>
+                            </li>
+                        </ul>
+                        <p t-if="pm_more" class="pm-reorder-more">
+                            <a class="pm-btn pm-btn--line" t-attf-href="/reorder?#{keep_query('q', page=pm_page + 1)}#pm-orders">Show more orders</a>
+                        </p>
+                    </section>
+
+                    <section id="pm-frequent" class="container pm-kit-section pm-reorder-section">
+                        <div class="pm-reorder-head">
+                            <h2>Frequently Purchased Products</h2>
+                            <p class="pm-reorder-sub">Products you have ordered more than once in the past year, with your usual quantity.</p>
+                        </div>
+                        <div t-if="not pm_lines" class="pm-reorder-empty">Products you order regularly will appear here automatically.</div>
+                        <t t-else="" t-call="petmart_wholesale.reorder_picker"/>
+                    </section>
+
+                    <section id="pm-lists" class="container pm-kit-section pm-reorder-section">
+                        <div class="pm-reorder-head">
+                            <h2>Saved Product Lists</h2>
+                            <form action="/reorder/lists/new" method="post" class="pm-reorder-search pm-reorder-newlist">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <input type="text" name="name" maxlength="60" required="required" placeholder="New list name, e.g. Monthly dog food" aria-label="New list name"/>
+                                <button type="submit" class="pm-btn pm-btn--blue">Create List</button>
+                            </form>
+                        </div>
+                        <div t-if="not pm_lists" class="pm-reorder-empty">Create lists of the products you buy together, e.g. “Monthly dog food” or “Clinic supplies”. You can also save products to a list from a previous order or from your frequently purchased products.</div>
+                        <ul t-else="" class="pm-reorder-lists">
+                            <li t-foreach="pm_lists" t-as="l" class="pm-reorder-order">
+                                <div class="pm-reorder-order__main">
+                                    <b t-out="l.name"/>
+                                    <small><t t-out="l.product_count"/> product<t t-if="l.product_count != 1">s</t> · updated <span t-out="l.write_date" t-options="{'widget': 'date', 'format': 'd MMMM y'}"/></small>
+                                </div>
+                                <div class="pm-reorder-order__actions">
+                                    <a class="pm-btn pm-btn--orange" t-attf-href="/reorder/list/#{l.id}">Open List</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </section>
+                </t>
+
+                <section class="container pm-kit-section">
+                    <div class="pm-reorder-strip">
+                        <b>Keep Your Shelves Stocked.</b>
+                        <a class="pm-btn pm-btn--orange" href="/shop">Continue Shopping</a>
+                    </div>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="reorder_review" name="Review your reorder">
+        <t t-call="website.layout">
+            <t t-set="additional_title">Review Your Reorder</t>
+            <div id="wrap" class="pm-kit pm-reorder">
+                <t t-call="petmart_wholesale.reorder_banner">
+                    <t t-set="pm_crumb" t-value="pm_order.name"/>
+                    <t t-set="pm_title">Review Your Reorder</t>
+                    <t t-set="pm_tagline">Reordering from order <t t-out="pm_order.name"/></t>
+                    <t t-set="pm_intro">Choose the products and quantities you need. Current wholesale prices and warehouse stock are shown below.</t>
+                </t>
+                <section class="container pm-kit-section">
+                    <t t-call="petmart_wholesale.reorder_message"/>
+                    <div t-if="not pm_lines" class="pm-reorder-empty">None of the products in this order can be bought online any more.</div>
+                    <t t-else="" t-call="petmart_wholesale.reorder_picker"/>
+                    <p class="mt-3"><a href="/reorder#pm-orders">← Back to previous orders</a></p>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <template id="reorder_list" name="Saved product list">
+        <t t-call="website.layout">
+            <t t-set="additional_title" t-value="pm_list.name"/>
+            <div id="wrap" class="pm-kit pm-reorder">
+                <t t-call="petmart_wholesale.reorder_banner">
+                    <t t-set="pm_crumb" t-value="pm_list.name"/>
+                    <t t-set="pm_title" t-value="pm_list.name"/>
+                    <t t-set="pm_tagline">Saved Product List</t>
+                    <t t-set="pm_intro">Adjust quantities, remove products you no longer need, then add the list to your cart. Current wholesale prices and warehouse stock are shown below.</t>
+                </t>
+                <section class="container pm-kit-section">
+                    <t t-call="petmart_wholesale.reorder_message"/>
+                    <div class="pm-list-tools">
+                        <form t-attf-action="/reorder/list/#{pm_list.id}/rename" method="post" class="pm-reorder-search">
+                            <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                            <input type="text" name="name" maxlength="60" required="required" t-att-value="pm_list.name" aria-label="List name"/>
+                            <button type="submit" class="pm-btn pm-btn--line">Rename</button>
+                        </form>
+                        <details class="pm-list-delete">
+                            <summary class="pm-review__remove">Delete this list</summary>
+                            <form t-attf-action="/reorder/list/#{pm_list.id}/delete" method="post">
+                                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                <span>Delete “<t t-out="pm_list.name"/>”? This cannot be undone.</span>
+                                <button type="submit" class="pm-btn pm-btn--orange">Yes, Delete List</button>
+                            </form>
+                        </details>
+                    </div>
+                    <div t-if="not pm_lines" class="pm-reorder-empty">This list is empty. Open a <a href="/reorder#pm-orders">previous order</a> or your <a href="/reorder#pm-frequent">frequently purchased products</a>, tick the products you want and choose “Save to List”.</div>
+                    <t t-else="">
+                        <t t-set="pm_list_page" t-value="True"/>
+                        <t t-call="petmart_wholesale.reorder_picker"/>
+                    </t>
+                    <p class="mt-3"><a href="/reorder#pm-lists">← Back to saved lists</a></p>
+                </section>
+            </div>
+        </t>
+    </template>
+
+</odoo>

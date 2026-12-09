@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Client's short disclaimer under every educational / informational blog post
+         (switch per post: "Show the educational disclaimer", on by default) -->
+    <template id="blog_post_disclaimer" inherit_id="website_blog.blog_post_content" name="PETSMART blog disclaimer">
+        <xpath expr="//div[@t-field='blog_post.content']" position="after">
+            <aside t-if="blog_post.petmart_disclaimer" class="pm-blog-disclaimer o_not_editable" contenteditable="false">
+                <b>Disclaimer:</b> This content is provided for general informational and educational purposes only. It does not constitute professional veterinary, medical or nutritional advice. Users are encouraged to independently verify information and seek appropriate professional guidance before acting upon it.
+                <a href="/website-newsletter-disclaimer">Read our full Website &amp; Newsletter Disclaimer.</a>
+            </aside>
+        </xpath>
+    </template>
+
+    <record id="blog_post_form_petmart" model="ir.ui.view">
+        <field name="name">blog.post.form.petmart</field>
+        <field name="model">blog.post</field>
+        <field name="inherit_id" ref="website_blog.view_blog_post_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='blog_id']" position="after">
+                <field name="petmart_disclaimer"/>
+            </xpath>
+        </field>
+    </record>
+
+    <function model="blog.blog" name="_petmart_setup_blog"/>
+
+</odoo>

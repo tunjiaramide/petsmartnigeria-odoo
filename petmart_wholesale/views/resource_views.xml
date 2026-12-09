@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Website > Resource Center: staff upload, update, categorise and remove resources -->
+    <record id="petmart_resource_view_list" model="ir.ui.view">
+        <field name="name">petmart.resource.list</field>
+        <field name="model">petmart.resource</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="resource_type"/>
+                <field name="brand_id" optional="show"/>
+                <field name="product_category_id" optional="hide"/>
+                <field name="restricted" string="Approved only"/>
+                <field name="is_published" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="petmart_resource_view_form" model="ir.ui.view">
+        <field name="name">petmart.resource.form</field>
+        <field name="model">petmart.resource</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" placeholder="e.g. Royal Canin 2027 Product Catalogue"/></h1></div>
+                    <group>
+                        <group string="Where it appears">
+                            <field name="category"/>
+                            <field name="resource_type"/>
+                            <field name="brand_id"/>
+                            <field name="product_category_id"/>
+                        </group>
+                        <group string="Visibility">
+                            <field name="is_published"/>
+                            <field name="restricted"/>
+                            <field name="educational"/>
+                            <field name="sequence"/>
+                        </group>
+                    </group>
+                    <group string="Content">
+                        <field name="description" placeholder="One or two sentences shown on the website"/>
+                        <field name="file" filename="file_name"/>
+                        <field name="file_name" invisible="1"/>
+                        <field name="url" widget="url" placeholder="https://www.youtube.com/watch?v=... or the manufacturer's page"/>
+                    </group>
+                    <div class="text-muted">
+                        Give either a file (PDF, image, Word, Excel, PowerPoint) or a link. YouTube and Vimeo links play on the page.
+                        Only publish verified resources that PETS-MART is authorised to share.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="petmart_resource_view_search" model="ir.ui.view">
+        <field name="name">petmart.resource.search</field>
+        <field name="model">petmart.resource</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="brand_id"/>
+                <filter name="published" string="Published" domain="[('is_published', '=', True)]"/>
+                <filter name="unpublished" string="Not published" domain="[('is_published', '=', False)]"/>
+                <filter name="restricted" string="Approved customers only" domain="[('restricted', '=', True)]"/>
+                <group>
+                    <filter name="by_category" string="Category" context="{'group_by': 'category'}"/>
+                    <filter name="by_type" string="Type" context="{'group_by': 'resource_type'}"/>
+                    <filter name="by_brand" string="Brand" context="{'group_by': 'brand_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="petmart_resource_action" model="ir.actions.act_window">
+        <field name="name">Resource Center</field>
+        <field name="res_model">petmart.resource</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add the first resource</p>
+            <p>Catalogues, product guides, brand materials, training and marketing resources shown on the website's Resource Center page.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_petmart_resources" name="Resource Center" parent="website.menu_website_configuration"
+              action="petmart_resource_action" sequence="16" groups="petmart_wholesale.group_petmart_editor,base.group_system"/>
+
+</odoo>

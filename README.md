@@ -12,6 +12,16 @@ Install order: `petmart_wholesale` first, then `petmart_theme`.
 `petmart_catalog` (sample products) exists only on the developer's machine and is deliberately
 **not** in this repository – never install sample data on production.
 
+## Staff tasks
+Settings and content the client's staff manage themselves (social links, page text, discounts, …) are listed in
+**[STAFF_TASKS.md](STAFF_TASKS.md)**, ready to share with the client. Add to it whenever a change needs staff action.
+
+## Content pages (Help Center, Legal & Policies, Company)
+Built from `tools/pages/`: page text lives in `tools/pages/content/<key>.py`, the shared layouts in `tools/pages/kit.py`.
+Run `python tools/pages/build.py` to regenerate `petmart_theme/data/pages/*.xml`, then list any new file in the theme
+manifest. Staff can edit these pages in the website editor; an edited page becomes the company's own copy and later
+code changes to it no longer apply.
+
 ## Branches (Odoo.sh)
 `development` → test build  ·  `staging` → copy of production data  ·  `production` → live.
 Never commit straight to `production`. Full procedure: **[ODOO_SH_DEPLOY.md](ODOO_SH_DEPLOY.md)**.

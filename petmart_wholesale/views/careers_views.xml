@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Vacancies -->
+    <record id="petmart_vacancy_view_list" model="ir.ui.view">
+        <field name="name">petmart.vacancy.list</field>
+        <field name="model">petmart.vacancy</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="not is_open">
+                <field name="name"/>
+                <field name="location"/>
+                <field name="employment_type"/>
+                <field name="deadline"/>
+                <field name="is_published" widget="boolean_toggle"/>
+                <field name="is_open"/>
+                <field name="application_count" string="Applications"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="petmart_vacancy_view_form" model="ir.ui.view">
+        <field name="name">petmart.vacancy.form</field>
+        <field name="model">petmart.vacancy</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_toggle_published" type="object" string="Publish on the website" class="btn-primary" invisible="is_published"/>
+                    <button name="action_toggle_published" type="object" string="Unpublish" invisible="not is_published"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_applications" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                            <field name="application_count" widget="statinfo" string="Applications"/>
+                        </button>
+                        <button name="action_open_website" type="object" class="oe_stat_button" icon="fa-globe" invisible="not is_open">
+                            <span class="o_stat_text">Go to website</span>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Live" bg_color="text-bg-success" invisible="not is_open"/>
+                    <widget name="web_ribbon" title="Expired" bg_color="text-bg-warning" invisible="is_open or not is_published"/>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="e.g. Veterinary Sales Representative"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="location"/>
+                            <field name="employment_type"/>
+                            <field name="area"/>
+                        </group>
+                        <group>
+                            <field name="deadline"/>
+                            <field name="experience"/>
+                            <field name="is_published"/>
+                            <field name="is_open" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="summary" placeholder="One or two sentences shown in the vacancy list on /careers"/>
+                    <notebook>
+                        <page string="Job description" name="description"><field name="description"/></page>
+                        <page string="Responsibilities" name="responsibilities"><field name="responsibilities" placeholder="One responsibility per bullet point"/></page>
+                        <page string="Qualifications" name="qualifications"><field name="qualifications" placeholder="One qualification per bullet point"/></page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="petmart_vacancy_view_search" model="ir.ui.view">
+        <field name="name">petmart.vacancy.search</field>
+        <field name="model">petmart.vacancy</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="location"/>
+                <filter name="open" string="Live on the website" domain="[('is_open', '=', True)]"/>
+                <filter name="not_open" string="Not live (draft or expired)" domain="[('is_open', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="petmart_vacancy_action" model="ir.actions.act_window">
+        <field name="name">Vacancies</field>
+        <field name="res_model">petmart.vacancy</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Publish a vacancy</p>
+            <p>Fill in the job title, location, employment type, description, responsibilities, qualifications,
+               experience and application deadline, then click <b>Publish on the website</b>. The vacancy
+               appears on /careers with its own page and leaves the website automatically after the deadline.</p>
+        </field>
+    </record>
+
+    <!-- Applications -->
+    <record id="petmart_job_application_view_list" model="ir.ui.view">
+        <field name="name">petmart.job.application.list</field>
+        <field name="model">petmart.job.application</field>
+        <field name="arch" type="xml">
+            <list decoration-bf="state == 'new'" decoration-muted="state == 'closed'">
+                <field name="create_date" string="Received"/>
+                <field name="applicant_name"/>
+                <field name="position_label"/>
+                <field name="email"/>
+                <field name="phone" optional="show"/>
+                <field name="location" optional="hide"/>
+                <field name="keep_for_future" optional="show" string="Keep for future"/>
+                <field name="state" widget="badge" decoration-info="state == 'new'" decoration-warning="state == 'review'" decoration-success="state == 'shortlisted'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="petmart_job_application_view_form" model="ir.ui.view">
+        <field name="name">petmart.job.application.form</field>
+        <field name="model">petmart.job.application</field>
+        <field name="arch" type="xml">
+            <form create="false">
+                <header>
+                    <button name="action_review" type="object" string="Under review" invisible="state != 'new'" class="btn-primary"/>
+                    <button name="action_shortlist" type="object" string="Shortlist" invisible="state in ('shortlisted', 'closed')"/>
+                    <button name="action_close" type="object" string="Not selected / close" invisible="state == 'closed'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="applicant_name" readonly="1"/></h1>
+                        <h3><field name="position_label"/></h3></div>
+                    <group>
+                        <group string="Applicant">
+                            <field name="email" widget="email" readonly="1"/>
+                            <field name="phone" widget="phone" readonly="1"/>
+                            <field name="location" readonly="1"/>
+                            <field name="linkedin" widget="url" readonly="1"/>
+                        </group>
+                        <group string="Application">
+                            <field name="create_date" string="Received" readonly="1"/>
+                            <field name="vacancy_id" readonly="1"/>
+                            <field name="area" readonly="1"/>
+                            <field name="qualification" readonly="1"/>
+                            <field name="experience_years" readonly="1"/>
+                            <field name="cv" filename="cv_filename" readonly="1"/>
+                            <field name="cv_filename" invisible="1"/>
+                        </group>
+                    </group>
+                    <separator string="Cover letter / message"/>
+                    <field name="cover_letter" readonly="1"/>
+                    <group string="Consent">
+                        <field name="privacy_accepted"/>
+                        <field name="privacy_version"/>
+                        <field name="keep_for_future"/>
+                        <field name="ip_address" groups="base.group_system"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="petmart_job_application_view_search" model="ir.ui.view">
+        <field name="name">petmart.job.application.search</field>
+        <field name="model">petmart.job.application</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="applicant_name"/>
+                <field name="email"/>
+                <field name="vacancy_id"/>
+                <filter name="open" string="Open" domain="[('state', '!=', 'closed')]"/>
+                <filter name="general" string="General CVs" domain="[('vacancy_id', '=', False)]"/>
+                <filter name="no_keep" string="Not to be kept" domain="[('keep_for_future', '=', False)]"
+                        help="Applicants who did not agree to be kept on file: delete once the recruitment is finished"/>
+                <group>
+                    <filter name="by_vacancy" string="Vacancy" context="{'group_by': 'vacancy_id'}"/>
+                    <filter name="by_area" string="Area of interest" context="{'group_by': 'area'}"/>
+                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="petmart_job_application_action" model="ir.actions.act_window">
+        <field name="name">Applications</field>
+        <field name="res_model">petmart.job.application</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_open': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No applications yet</p>
+            <p>Applications sent from the Careers page (Apply Now and Submit Your CV) appear here, with the CV.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_petmart_careers" name="Careers" parent="website.menu_website_configuration" sequence="16"
+              groups="petmart_wholesale.group_petmart_careers,base.group_system"/>
+    <menuitem id="menu_petmart_vacancies" name="Vacancies" parent="menu_petmart_careers" action="petmart_vacancy_action" sequence="1"/>
+    <menuitem id="menu_petmart_job_applications" name="Applications" parent="menu_petmart_careers" action="petmart_job_application_action" sequence="2"/>
+
+</odoo>

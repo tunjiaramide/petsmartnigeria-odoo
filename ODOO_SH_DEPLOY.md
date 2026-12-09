@@ -167,6 +167,41 @@ are yours to run – they publish code.)
 5. Raise `version` in the module's `__manifest__.py` for each release (e.g. `19.0.1.0.1`).
 6. Take a manual backup (Odoo.sh → Backups → *Create*) **before** each production release.
 
+### B6. Release notes: client corrections, December 2026 (Corrections.docx, steps 1–20)
+**Versions:** `petmart_wholesale` 19.0.1.22.0 · `petmart_theme` 19.0.1.10.0 (commits `746930b` … this release).
+
+1. **Backup** production first (B5 step 6).
+2. Push to `development`, then `staging`. On staging, **upgrade both modules**: Apps → *PETSMART Wholesale (B2B)* → Upgrade,
+   then *PETSMART Nigeria Theme* → Upgrade (or `-u petmart_wholesale,petmart_theme`).
+3. The upgrade installs two standard Odoo apps automatically, as dependencies: **Blog** (`website_blog`) and
+   **Email Marketing** (`mass_mailing`). Nothing to do by hand.
+4. What the upgrade sets up by itself (each only if still at Odoo's default, so staff changes are kept):
+   - New pages: Help Center (Account & Registration, Ordering & Payments, Shipping & Delivery, Technical Support,
+     FAQ, Resource Center, Contact Us), Business (Wholesale Program, Reorder), the 8 Legal & Policies pages,
+     About Us, Our Brands, Careers (+ job pages and application form), Blog.
+   - Footer in the client's layout; homepage pictures and wording.
+   - Policy versions 1.0 (effective 8 December 2026) for every legal page; customer acknowledgements at
+     registration and checkout, recorded under Website → Legal & Policies.
+   - Cookie consent banner switched on (every visitor sees it once); Odoo's sample /cookie-policy page removed.
+   - Blog renamed *PETS-MART Blog* with cover photo; newsletter disclaimer added to every mailing.
+   - The 11 brands of the Our Brands page selected (Gemon and Leo's added) with the 6 supplied logos.
+   - Daily job "PETSMART: unpublish expired vacancies".
+5. **Check on staging** (mails are captured in the build's *Mails* tab, so forms are safe to test):
+   - Open each page above on a phone and a computer; click the footer links.
+   - Send a Contact Us form and a Careers application (with a small PDF): both appear in Odoo
+     (Website → Enquiries / Careers → Applications) and two emails each appear in the *Mails* tab.
+   - Register a test customer and place a test order: the acknowledgement boxes must be ticked and are recorded.
+   - Cookie banner: *Reject Non-Essential* hides it; footer *Cookie Settings* reopens it.
+6. Same on `production`, then hand **STAFF_TASKS.md → "To do now"** to the client (social links, resources,
+   legal page dates, office address, blog posts, About Us/Careers photos, recruitment role). Website name (C1)
+   may now be *PETS-MART* to match the new pages.
+   - **Still pending from the client:** the 5 missing brand logos (Royal Canin, Boréal, Gemon, Bugalugs,
+     Animology; their tiles show the brand name until uploaded) and the social media links (sent later;
+     footer icons appear once filled in).
+   - **Recruitment email:** applications go to info@petsmartnigeria.com (decided, Dec 2026).
+7. If someone already edited the homepage or footer in the website editor on production, their copy wins over
+   the theme: compare with staging and use *Reset to theme version* only if they agree **(verify wording)**.
+
 ---
 
 ## PART C – Products, prices, stock and go-live

@@ -126,11 +126,11 @@
                     </div>
                 </section>
 
-                <!-- Popular categories: one tall card + five smaller ones. Photos live in static/src/img/categories -->
+                <!-- Product collections: one tall card + five smaller ones. Photos live in static/src/img/categories -->
                 <section class="container pm-section">
-                    <h2 class="pm-h2">Explore popular categories</h2>
+                    <h2 class="pm-h2">Explore Our Product Collections</h2>
                     <div class="pm-catgrid">
-                        <a t-foreach="[('cat_dog_food','dog-food','Dog Food'),('cat_pharmacy','pharmacy','Pharmacy'),('cat_dog_treats','dog-treats','Dog Treats'),('cat_cat_food','cat-food','Cat Food'),('cat_cat_litter','cat-litter','Cat Litter'),('cat_grooming','grooming','Grooming')]"
+                        <a t-foreach="[('cat_dog_food','dog-food','Dog Food'),('cat_pharmacy','pharmacy','Pharmacy'),('cat_dog_treats','dog-treats','Dog Treats'),('cat_cat_food','cat-food','Cat Food'),('cat_cat_litter','cat-litter','Cat Litter'),('cat_dog_supplies_toys','toys','Toys')]"
                            t-as="c" t-attf-class="pm-catcard pm-catcard--#{c_index + 1}" t-att-href="website._petmart_category_url(c[0])">
                             <span class="pm-catcard__img"><img t-attf-src="/petmart_theme/static/src/img/categories/#{c[1]}.jpg" t-att-alt="c[2]" loading="lazy"/></span>
                             <span class="pm-catcard__label" t-out="c[2]"/>
@@ -145,7 +145,7 @@
                         <div class="pm-banner__art"><img src="/petmart_theme/static/src/img/banners/wholesale-product.png" alt="Wholesale pet food" loading="lazy"/></div>
                         <div class="pm-banner__copy">
                             <h2>Wholesale prices. Better margins.</h2>
-                            <p>Get competitive pricing when you stock up for your business — from single stores to multi-location retailers.</p>
+                            <p>Access globally trusted pet brands at competitive wholesale prices, helping your business maximize profitability and grow with confidence.</p>
                             <a href="/shop" class="pm-btn pm-btn--blue">Shop Wholesale</a>
                         </div>
                     </div>
@@ -156,9 +156,9 @@
                     <h2 class="pm-h2">Pet business made easy</h2>
                     <div class="pm-features">
                         <div class="pm-feature"><span class="pm-feature__icon"><t t-call="petmart_theme.icon" name.f="cart"/></span><b>Easy Online Ordering</b><p>Reorder in a few taps, save your favorite lists.</p></div>
-                        <div class="pm-feature"><span class="pm-feature__icon"><t t-call="petmart_theme.icon" name.f="truck"/></span><b>Reliable Nationwide Delivery</b><p>Fast, tracked delivery to every state in Nigeria.</p></div>
+                        <div class="pm-feature"><span class="pm-feature__icon"><img src="/petmart_theme/static/src/img/icons/range.png" alt="" loading="lazy"/></span><b>Extensive Product Range</b><p>Trusted international pet brands and essential supplies - all on one platform.</p></div>
                         <div class="pm-feature"><span class="pm-feature__icon"><t t-call="petmart_theme.icon" name.f="headset"/></span><b>Business Support</b><p>Dedicated account help for wholesale partners.</p></div>
-                        <div class="pm-feature"><span class="pm-feature__icon"><t t-call="petmart_theme.icon" name.f="refresh"/></span><b>Easy Reordering</b><p>Set up autoship so your shelves never run dry.</p></div>
+                        <div class="pm-feature"><span class="pm-feature__icon"><img src="/petmart_theme/static/src/img/icons/stock.png" alt="" loading="lazy"/></span><b>Real-Time Stock Availability</b><p>Check available inventory and plan your purchases with confidence.</p></div>
                     </div>
                 </section>
 
@@ -167,11 +167,11 @@
                     <div class="pm-cta">
                         <div>
                             <h2>Keep your shelves stocked.</h2>
-                            <p>Reliable pet-product supply for growing businesses, delivered on your schedule.</p>
+                            <p>Reliable pet-product supply for growing businesses</p>
                             <a href="/shop" class="pm-btn pm-btn--orange">Shop Now</a>
                         </div>
-                        <!-- Round photo: static/src/img/banners/cta-pets.jpg (square, 640px) -->
-                        <div class="pm-cta__art"><img class="pm-cta__photo" src="/petmart_theme/static/src/img/banners/cta-pets.jpg" alt="Two happy dogs" loading="lazy"/></div>
+                        <!-- Round photo: static/src/img/banners/cta-collie.jpg (square, 640px) -->
+                        <div class="pm-cta__art"><img class="pm-cta__photo" src="/petmart_theme/static/src/img/banners/cta-collie.jpg" alt="Border Collie with a puppy food bowl" loading="lazy"/></div>
                     </div>
                 </section>
             </div>

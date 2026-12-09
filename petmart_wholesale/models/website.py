@@ -4,6 +4,20 @@ from odoo import models
 class Website(models.Model):
     _inherit = 'website'
 
+    def write(self, vals):
+        res = super().write(vals)
+        if vals.get('cookies_bar'):
+            # Turning the cookie bar on makes Odoo add its own sample /cookie-policy page for the
+            # website, which would hide the client's Cookie Policy page (petmart_theme): remove it.
+            sample = self.env['website.page'].sudo().search([
+                ('website_id', 'in', self.ids), ('url', '=', '/cookie-policy'),
+                ('view_id.key', '=', 'website.cookie_policy'),
+            ])
+            views = sample.view_id
+            sample.unlink()
+            views.exists().filtered("website_id").unlink()
+        return res
+
     def _petmart_can_order(self):
         """Prices and ordering are for staff and approved wholesale customers.
         Everyone else (visitors, pending or rejected accounts) can browse the

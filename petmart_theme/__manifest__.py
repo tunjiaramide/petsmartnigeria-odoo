@@ -1,7 +1,7 @@
 {
     'name': 'PETSMART Nigeria Theme',
     'summary': 'Homepage, header, footer and shop styling for the PETSMART wholesale site',
-    'version': '19.0.1.16.0',
+    'version': '19.0.1.17.0',
     'category': 'Website/Theme',
     'author': 'PETSMART Nigeria',
     'license': 'LGPL-3',

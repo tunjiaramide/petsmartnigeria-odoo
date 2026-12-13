@@ -543,7 +543,6 @@ $pm-font: 'Lexend', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
 /* navy banner */
 .pm-kit-banner { position: relative; overflow: hidden; background: linear-gradient(115deg, $pm-navy 0%, $pm-blue-dark 60%, #163a8f 100%); color: #fff; padding: 1.4rem 0 2rem;
-    &::after { content: ''; position: absolute; right: -4rem; bottom: -5rem; width: 16rem; height: 16rem; border-radius: 50%; border: 2.2rem solid $pm-orange; }
     .container { position: relative; z-index: 1; } }
 .pm-kit-banner__row { display: flex; align-items: center; gap: 2rem; }
 .pm-kit-banner__icon { flex: none; display: grid; place-items: center; width: 6rem; height: 6rem; padding-right: 2rem; border-right: 2px solid rgba(255, 255, 255, .35); box-sizing: content-box;
@@ -633,7 +632,6 @@ $pm-font: 'Lexend', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 @media (max-width: 575px) {
     .pm-hc-grid { grid-template-columns: 1fr; }
     .pm-kit-banner__icon { display: none; }
-    .pm-kit-banner::after { width: 8rem; height: 8rem; right: -3rem; bottom: -3.5rem; border-width: 1.2rem; opacity: .55; }
     .pm-kit-journey ol { flex-direction: column; align-items: center; gap: 1rem; }
     .pm-kit-journey li::after { display: none; }
     .pm-kit-support__copy { padding-left: 0; border-left: 0; }
@@ -1072,12 +1070,9 @@ body.pm-cc-open { overflow: hidden; }
     .pm-job { flex-direction: column; align-items: flex-start; gap: .7rem; }
 }
 
-/* Legal pages: plain header, no decorative ring (client: minimal, no decorative banners) */
-.pm-legal-page .pm-kit-banner::after { display: none; }
-
 @media print {
     header#top, #footer, .pm-legal-toc, .pm-legal-tools, .pm-kit-support, .pm-crumbs, .pm-form, .pm-faq-search, .pm-faq-browse, .o_cookies_bar { display: none !important; }
-    .pm-kit-banner { background: none !important; color: #000; padding: 0; &::after { display: none; } }
+    .pm-kit-banner { background: none !important; color: #000; padding: 0; }
     #wrapwrap main .pm-kit-banner h1, .pm-kit-banner__dates b { color: #000; }
     .pm-kit-banner__eyebrow, .pm-kit-banner__dates, .pm-kit-banner__intro { color: #333; }
     .pm-legal-layout { display: block; }

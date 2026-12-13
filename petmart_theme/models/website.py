@@ -19,8 +19,21 @@ ODOO_DEFAULT_HOME_DESCRIPTION = 'This is the homepage of the website'
 NAV_CATEGORIES = ('cat_dog', 'cat_cat', 'cat_bird', 'cat_fish', 'cat_pharmacy')
 
 
+# Links behind the footer icons (Website > Configuration > Settings > Social Media).
+SOCIAL_FIELDS = ('social_facebook', 'social_instagram', 'social_linkedin', 'social_youtube')
+
+
 class Website(models.Model):
     _inherit = 'website'
+
+    def write(self, vals):
+        # "www.facebook.com/..." typed without https:// would open as a page of our own site
+        vals = dict(vals)
+        for name in SOCIAL_FIELDS:
+            link = (vals.get(name) or '').strip()
+            if link and '://' not in link:
+                vals[name] = 'https://' + link.lstrip('/')
+        return super().write(vals)
 
     def _petmart_category_url(self, name):
         """Shop URL of one of the theme's categories (e.g. 'cat_dog').

@@ -10,3 +10,4 @@ class ResConfigSettings(models.TransientModel):
     petmart_social_instagram = fields.Char('Instagram', related='website_id.social_instagram', readonly=False)
     petmart_social_linkedin = fields.Char('LinkedIn', related='website_id.social_linkedin', readonly=False)
     petmart_social_youtube = fields.Char('YouTube', related='website_id.social_youtube', readonly=False)
+    petmart_social_tiktok = fields.Char('TikTok', related='website_id.social_tiktok', readonly=False)

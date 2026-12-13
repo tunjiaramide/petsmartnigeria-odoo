@@ -20,7 +20,7 @@ NAV_CATEGORIES = ('cat_dog', 'cat_cat', 'cat_bird', 'cat_fish', 'cat_pharmacy')
 
 
 # Links behind the footer icons (Website > Configuration > Settings > Social Media).
-SOCIAL_FIELDS = ('social_facebook', 'social_instagram', 'social_linkedin', 'social_youtube')
+SOCIAL_FIELDS = ('social_facebook', 'social_instagram', 'social_linkedin', 'social_youtube', 'social_tiktok')
 
 
 class Website(models.Model):

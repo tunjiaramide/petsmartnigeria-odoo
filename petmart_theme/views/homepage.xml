@@ -146,7 +146,8 @@
                         <div class="pm-banner__copy">
                             <h2>Wholesale prices. Better margins.</h2>
                             <p>Access globally trusted pet brands at competitive wholesale prices, helping your business maximize profitability and grow with confidence.</p>
-                            <a href="/shop" class="pm-btn pm-btn--blue">Shop Wholesale</a>
+                            <t t-set="pm_pureluxe" t-value="request.env.ref('petmart_wholesale.brand_pureluxe', raise_if_not_found=False)"/>
+                            <a t-att-href="'/shop?brand=%s' % pm_pureluxe.id if pm_pureluxe else '/shop'" class="pm-btn pm-btn--blue">Shop Wholesale</a>
                         </div>
                     </div>
                 </section>
@@ -168,7 +169,8 @@
                         <div>
                             <h2>Keep your shelves stocked.</h2>
                             <p>Reliable pet-product supply for growing businesses</p>
-                            <a href="/shop" class="pm-btn pm-btn--orange">Shop Now</a>
+                            <t t-set="pm_nutroplan" t-value="request.env.ref('petmart_wholesale.brand_nutroplan', raise_if_not_found=False)"/>
+                            <a t-att-href="'/shop?brand=%s' % pm_nutroplan.id if pm_nutroplan else '/shop'" class="pm-btn pm-btn--orange">Shop Now</a>
                         </div>
                         <!-- Round photo: static/src/img/banners/cta-collie.jpg (square, 640px) -->
                         <div class="pm-cta__art"><img class="pm-cta__photo" src="/petmart_theme/static/src/img/banners/cta-collie.jpg" alt="Border Collie with a puppy food bowl" loading="lazy"/></div>

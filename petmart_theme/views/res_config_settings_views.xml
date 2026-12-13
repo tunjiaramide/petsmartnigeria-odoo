@@ -28,6 +28,10 @@
                                 <label class="col-lg-3" for="petmart_social_youtube"/>
                                 <field name="petmart_social_youtube" placeholder="https://www.youtube.com/@..."/>
                             </div>
+                            <div class="row mt8">
+                                <label class="col-lg-3" for="petmart_social_tiktok"/>
+                                <field name="petmart_social_tiktok" placeholder="https://www.tiktok.com/@..."/>
+                            </div>
                         </div>
                     </setting>
                 </block>

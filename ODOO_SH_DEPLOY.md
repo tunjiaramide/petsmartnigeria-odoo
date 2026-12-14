@@ -260,7 +260,7 @@ These are text in the theme code. Change them locally, push, release (B5):
 - "Free nationwide delivery on qualifying wholesale orders over ₦150,000" – text only, **not enforced**;
   configure real delivery rules in Website → Configuration → Shipping if you offer this
 - "Terms · Privacy · Returns" links (`/privacy` etc.) – create those pages first
-- Menu items *Other Animals, Services, Brands, Deals* currently point to the shop / contact page
+- Menu items *Other Animals, Services, Brands* currently point to the shop / contact page
 - "Wholesale Bestsellers" shows the first 5 published products (not a real sales ranking)
 - Social icons / About / Careers pages do not exist yet
 

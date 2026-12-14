@@ -60,7 +60,7 @@ TOPICS = [
         (24, 'Do you offer discounts for large orders?',
          '<p>Additional discounts may be available on selected products or qualifying bulk orders. <a href="/contact-us">Contact our business support team</a> for applicable offers.</p>'),
         (25, 'Do you offer wholesale promotions?',
-         '<p>Yes. From time to time, we offer promotional pricing and special wholesale deals on selected products. Visit the <a href="/shop?order=create_date+desc">Deals section</a> for available offers.</p>'),
+         '<p>Yes. From time to time, we offer promotional pricing and special wholesale deals on selected products. Visit the <a href="/deals">Deals section</a> for available offers.</p>'),
         (26, 'Can I use an expired promotional offer?',
          '<p>No. Promotional offers are subject to their stated validity periods, availability and applicable terms.</p>'),
         (27, 'Are delivery charges included in wholesale prices?',

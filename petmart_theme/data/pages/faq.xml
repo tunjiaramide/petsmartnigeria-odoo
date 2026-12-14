@@ -169,7 +169,7 @@
                     </div><div class="accordion-item position-relative z-1 pm-faq-item" data-name="Accordion Item">
                         <button type="button" id="faq-25-btn" class="accordion-header accordion-button collapsed justify-content-between gap-2 bg-transparent fw-bold text-decoration-none text-reset transition-none" data-bs-target="#faq-25" aria-controls="faq-25" data-bs-toggle="collapse" aria-expanded="false"><span class="flex-grow-1">Do you offer wholesale promotions?</span></button>
                         <div id="faq-25" class="accordion-collapse collapse" role="region" aria-labelledby="faq-25-btn">
-                            <div class="accordion-body"><p>Yes. From time to time, we offer promotional pricing and special wholesale deals on selected products. Visit the <a href="/shop?order=create_date+desc">Deals section</a> for available offers.</p></div>
+                            <div class="accordion-body"><p>Yes. From time to time, we offer promotional pricing and special wholesale deals on selected products. Visit the <a href="/deals">Deals section</a> for available offers.</p></div>
                         </div>
                     </div><div class="accordion-item position-relative z-1 pm-faq-item" data-name="Accordion Item">
                         <button type="button" id="faq-26-btn" class="accordion-header accordion-button collapsed justify-content-between gap-2 bg-transparent fw-bold text-decoration-none text-reset transition-none" data-bs-target="#faq-26" aria-controls="faq-26" data-bs-toggle="collapse" aria-expanded="false"><span class="flex-grow-1">Can I use an expired promotional offer?</span></button>

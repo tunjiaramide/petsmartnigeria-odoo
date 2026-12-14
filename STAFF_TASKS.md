@@ -23,6 +23,15 @@ Updated as each part of the website is built. Paths are Odoo menus; signed in as
 
 ## Ongoing: how to manage things
 
+### Deals page (/deals)
+- **Put a product on the page:** **Website → eCommerce → Products** → open the product → *Sales* tab → *Categories* →
+  add **Deals**. Keep its normal category (Dog, Cat...) as well. The product must be published.
+- **The menu button** *Deals* is always shown. While no published product is in the category, the page is empty
+  ("No product defined"), so keep at least one offer in it.
+- **When the offer ends:** remove **Deals** from the product's categories.
+- Adding a product to Deals does **not** change its price: set the offer price in the price lists.
+- Don't delete the Deals category itself; renaming it is fine, but the menu button keeps the word *Deals*.
+
 ### Editing the text of the Help Center, Legal & Policies and Company pages
 1. Open the page on the website while signed in, click **Edit** (top right).
 2. Click any text to change it. On Help Center pages, click a block to open it, then edit the text inside.

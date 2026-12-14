@@ -117,4 +117,8 @@
     <record id="cat_pharmacy_treatment_skin_coat" model="product.public.category"><field name="name">Skin &amp; Coat</field><field name="parent_id" ref="cat_pharmacy_treatment"/><field name="sequence">5</field></record>
     <record id="cat_pharmacy_treatment_anti_itch" model="product.public.category"><field name="name">Anti-itch</field><field name="parent_id" ref="cat_pharmacy_treatment"/><field name="sequence">1</field></record>
 
+    <!-- ===== Deals: staff add the products on offer here, next to their normal category. Last in the
+         list, so that a product page still shows its animal category first. ===== -->
+    <record id="cat_deals" model="product.public.category"><field name="name">Deals</field><field name="sequence">1000000</field></record>
+
 </odoo>

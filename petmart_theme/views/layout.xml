@@ -170,7 +170,7 @@
                             </t>
                             <li class="pm-nav__item"><a class="pm-nav__link" href="/brands">Brands</a></li>
                             <li class="pm-nav__item"><a class="pm-nav__link" href="/shop?order=create_date+desc">New Arrivals</a></li>
-                            <li class="pm-nav__item"><a class="pm-nav__link pm-nav__deals" href="/shop?order=create_date+desc">Deals</a></li>
+                            <li class="pm-nav__item"><a class="pm-nav__link pm-nav__deals" t-att-href="website._petmart_category_url('cat_deals')">Deals</a></li>
                         </ul>
                         <!-- visitors: open an account; signed in but not approved: application status; approved: reorder -->
                         <t t-set="pm_ws_state" t-value="website._petmart_wholesale_state()"/>

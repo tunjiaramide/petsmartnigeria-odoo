@@ -1,9 +1,9 @@
 """Company > Careers (/careers). Source: client's Corrections.docx (Dec 2026).
 Client's design: simple, elite and professional; navy and white, minimal orange; a team photograph
-(or any photo until one is supplied). Vacancies are managed in Website > Careers > Vacancies and listed
+(cropped from the client's design until the original photo is supplied). Vacancies are managed in Website > Careers > Vacancies and listed
 live by petmart_wholesale.careers_vacancies; "Apply Now" / "Submit Your CV" open the application form
 (/careers/apply), which emails the recruitment address and acknowledges the applicant."""
-from kit import banner, buttons, split_section, check_list, icon_tiles, closing_band, icon
+from kit import photo_hero, action_cards, icon_tiles, closing_band, icon
 
 PAGE = dict(
     url='/careers',
@@ -11,21 +11,24 @@ PAGE = dict(
     seo_title='Careers at PETS-MART | Pet Industry Jobs in Nigeria',
     description='Explore career opportunities at PETS-MART, a nationwide wholesale pet products distributor in Nigeria. Discover available vacancies and submit your career application.',
     page_class='pm-company pm-careers',
-    body=banner('Company', 'Careers', 'Build Your Future with PETS-MART',
-                'Grow your career. Make an impact. Be part of a growing pet industry.',
-                'user', [('Company', None), ('Careers', None)],
-                extra=buttons([('View Current Vacancies', '#current-vacancies'), ('Submit Your CV', '/careers/apply', 'ghost')]))
+    body=photo_hero('Careers', 'Build Your Future with PETS-MART.',
+                    'Grow your career. Make an impact. Be part of a growing pet industry.',
+                    [('Company', None), ('Careers', None)],
+                    [('View Current Vacancies', '#current-vacancies')],
+                    'company/careers-team.jpg', 'Two PETS-MART team members in the warehouse')
     + '''<section class="container pm-kit-section">
             <div class="pm-careers-lead">
                 <p>At PETS-MART, we believe that the success of our organization is driven by the quality, dedication and professionalism of our people.</p>
                 <p>We are committed to building a team of talented, motivated and forward-thinking individuals who share our passion for excellence and the growth of the pet industry in Nigeria.</p>
             </div>
         </section>'''
-    + split_section('Why Work with Us?',
-                    '<p>We strive to create a professional working environment that encourages:</p>'
-                    + check_list(['Continuous learning and training.', 'Teamwork and collaboration.', 'Innovation and initiative.',
-                                  'Accountability and integrity.', 'Excellence in customer service.']),
-                    'categories/pharmacy.jpg', 'PETS-MART veterinary professional with healthcare products')
+    + icon_tiles('Why Work with Us?', [
+        ('cap', 'Continuous learning and training'),
+        ('users', 'Teamwork and collaboration'),
+        ('bulb', 'Innovation and initiative'),
+        ('shield', 'Accountability and integrity'),
+        ('award', 'Excellence in customer service'),
+    ], sub='We strive to create a professional working environment that encourages:')
     + icon_tiles('Explore Career Opportunities', [
         ('pill', 'Veterinary Medicine and Animal Health'),
         ('percent', 'Sales and Business Development'),
@@ -37,21 +40,17 @@ PAGE = dict(
         ('globe', 'Information Technology and E-commerce'),
         ('shield', 'Regulatory Affairs and Compliance'),
     ], sub='We welcome qualified and motivated individuals across various areas of our business, including:')
+    + action_cards([
+        ('briefcase', 'Current Vacancies',
+         '<p>Explore our current employment opportunities and apply for positions that match your qualifications, experience and career interests.</p>',
+         'View Current Vacancies', '#current-vacancies'),
+        ('cv', "Can't Find a Suitable Vacancy?",
+         '<p>We welcome applications from qualified individuals interested in future employment opportunities with PETS-MART. Submit your CV and professional information for consideration when suitable opportunities become available.</p>',
+         'Submit Your CV', '/careers/apply'),
+    ])
     + '''<section class="container pm-kit-section" id="current-vacancies">
-            <div class="pm-kit-heading"><h2>Current Vacancies</h2>
-                <p>Explore our current employment opportunities and apply for positions that match your qualifications, experience and career interests.</p></div>
+            <div class="pm-kit-heading"><h2>Open Positions</h2></div>
             <t t-call="petmart_wholesale.careers_vacancies"/>
-        </section>'''
-    + f'''<section class="container pm-kit-section">
-            <div class="pm-careers-cv">
-                <div class="pm-careers-cv__copy">
-                    <h2>General Career Applications</h2>
-                    <p><b>Can't find a suitable vacancy?</b></p>
-                    <p>We welcome applications from qualified individuals interested in future employment opportunities with PETS-MART.</p>
-                    <p>Submit your CV and professional information for consideration when suitable opportunities become available.</p>
-                </div>
-                {buttons([('Submit Your CV', '/careers/apply')])}
-            </div>
         </section>'''
     + f'''<section class="container pm-kit-section">
             <div class="pm-mvs">

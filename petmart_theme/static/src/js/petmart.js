@@ -258,3 +258,15 @@ document.addEventListener('change', (ev) => {
         }
     }
 });
+
+/* Blog article: "In this article" and the topic buttons scroll smoothly to their section. */
+document.addEventListener('click', (ev) => {
+    const link = ev.target.closest('.pm-article a[href^="#"]');
+    const target = link && document.getElementById(decodeURIComponent(link.getAttribute('href').slice(1)));
+    if (target) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+        history.replaceState(history.state, '', link.getAttribute('href'));
+    }
+}, true);

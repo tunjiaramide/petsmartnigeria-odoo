@@ -202,6 +202,20 @@ are yours to run – they publish code.)
 7. If someone already edited the homepage or footer in the website editor on production, their copy wins over
    the theme: compare with staging and use *Reset to theme version* only if they agree **(verify wording)**.
 
+### B7. Release notes: second client corrections, December 2026 (blog, bank transfer, page corrections)
+**Versions:** `petmart_wholesale` 19.0.1.24.0 · `petmart_theme` 19.0.1.21.0. Same routine as B6 (backup, staging, upgrade both modules).
+
+1. The upgrade needs Odoo's **Custom Payment Modes** app (`payment_custom`), installed automatically.
+2. Set up by the upgrade: six blog categories with subcategories; 12 articles, **published straight away** (client decision; loaded once; staff
+   changes and deletions are kept); logos of Royal Canin, Boréal and Gemon where the brand had none; the delivery line at checkout
+   reads *Delivery fee to be confirmed by PETS-MART* (only if it still had our earlier name).
+3. If a corrected page (FAQ, policies, About Us, Careers…) was edited in the website editor on production, that copy hides
+   the corrections: compare with staging.
+4. **Check on staging**: /blog and two articles on a phone and a computer; Wire Transfer in test mode with bank details,
+   place an order, download the invoice, upload a proof, verify it. Check the four Royal Canin product links in the
+   *Pregnancy* and *Puppies and Kittens* articles (they use production's product addresses).
+5. Then hand over **STAFF_TASKS.md → "To do now"** tasks 5, 6, 7, 10 and 14.
+
 ---
 
 ## PART C – Products, prices, stock and go-live

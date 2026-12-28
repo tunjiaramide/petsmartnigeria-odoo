@@ -34,3 +34,6 @@ access_petmart_vacancy_careers,petmart.vacancy careers,model_petmart_vacancy,gro
 access_petmart_vacancy_system,petmart.vacancy admin,model_petmart_vacancy,base.group_system,1,1,1,1
 access_petmart_job_application_careers,petmart.job.application careers,model_petmart_job_application,group_petmart_careers,1,1,1,1
 access_petmart_job_application_system,petmart.job.application admin,model_petmart_job_application,base.group_system,1,1,1,1
+access_petmart_payment_proof_editor,petmart.payment.proof editor,model_petmart_payment_proof,group_petmart_editor,1,1,0,0
+access_petmart_payment_proof_salesman,petmart.payment.proof sales,model_petmart_payment_proof,sales_team.group_sale_salesman,1,0,0,0
+access_petmart_payment_proof_system,petmart.payment.proof admin,model_petmart_payment_proof,base.group_system,1,1,1,1

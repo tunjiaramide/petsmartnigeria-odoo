@@ -13,4 +13,5 @@ from . import resource
 from . import policy
 from . import cookie_consent
 from . import blog
+from . import bank_transfer
 from . import careers

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The client's articles (this folder), loaded once each and published -->
+    <function model="blog.post" name="_petmart_import_articles">
+        <value>petmart_theme/data/blog</value>
+    </function>
+</odoo>

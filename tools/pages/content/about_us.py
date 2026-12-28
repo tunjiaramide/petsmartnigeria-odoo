@@ -5,7 +5,7 @@ Wholesale Account (primary), Explore Our Brands (secondary), Contact Us; minimal
 Photos are placeholders from the theme until actual PETS-MART photographs are supplied (staff replace
 them in the website editor; see STAFF_TASKS.md)."""
 from kit import (banner, buttons, intro_stat, split_section, mv_cards, benefit_cards, icon_tiles,
-                 check_list, stat_band, check_grid, closing_band, EMAIL, PHONE, PHONE_TEL)
+                 check_list, stat_band, check_grid, closing_band, NIGERIA_MAP, EMAIL, PHONE, PHONE_TEL)
 
 PRIMARY = ('Open a Wholesale Account', '/web/signup')
 BRANDS = ('Explore Our Brands', '/brands', 'line')
@@ -19,7 +19,8 @@ PAGE = dict(
     body=banner('Company', 'About Us', 'Where Pet Businesses Shop',
                 'Global trusted pet brands. Local availability. Competitive prices.',
                 'paw', [('Company', None), ('About Us', None)],
-                extra=buttons([PRIMARY, ('Explore Our Brands', '/brands', 'ghost')]))
+                extra=buttons([PRIMARY, ('Explore Our Brands', '/brands', 'ghost')]),
+                photo='company/warehouse.jpg', photo_alt='PETS-MART warehouse with racks of pet food')
     + intro_stat([
         'PETS-MART is an established wholesale distributor and importer of pet products in Nigeria, connecting internationally recognized brands with businesses across the Nigerian pet industry.',
         'Through our extensive product portfolio and nationwide distribution network, we support over 600 business partners, providing access to quality pet products at competitive wholesale prices.',
@@ -68,7 +69,7 @@ PAGE = dict(
         'With a centralized warehouse and an extensive network of business customers, PETS-MART serves over 600 business partners across Nigeria.',
         'Our distribution model is designed to simplify wholesale procurement, consolidate purchasing requirements and improve access to a wide range of pet products.',
         'Through independent third-party logistics providers, we facilitate the distribution of wholesale orders to businesses nationwide.',
-    ])
+    ], art=NIGERIA_MAP)
     + '''<section class="container pm-kit-section">
             <div class="pm-platform">
                 <div class="pm-platform__copy">

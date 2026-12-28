@@ -69,7 +69,7 @@
                 </div><div id="pm-hc-dispatch-delivery-timelines" class="pm-hc-panel collapse" data-bs-parent="#pm-hc-panels">
                     <div class="pm-hc-panel__inner">
                         <h2>Dispatch &amp; Delivery Timelines</h2>
-                        <p>Orders are prepared for dispatch following full payment and payment verification.</p><p>Delivery timelines depend on the destination, order size, transportation arrangements and the operations of the respective logistics company.</p><p>Upon dispatch, PETS-MART will provide the customer with the estimated delivery date communicated by the logistics or transport company.</p><p>Estimated delivery dates are indicative and are not guaranteed.</p><p>Third-party logistics companies may occasionally experience delays due to poor road conditions, adverse weather, vehicle breakdowns, traffic disruptions or other unforeseen circumstances.</p><p>PETS-MART shall not be held responsible for transportation delays arising from circumstances beyond its reasonable control.</p><p>Dispatched orders cannot be cancelled, rejected or returned solely on the grounds of delayed delivery.</p>
+                        <p>Orders are prepared for dispatch following full payment and payment verification.</p><p>Delivery timelines depend on the destination, order size, transportation arrangements and the operations of the respective logistics company.</p><p>Upon dispatch, PETS-MART will provide the customer with the estimated delivery date communicated by the logistics or transport company.</p><p>Estimated delivery dates are indicative and are not guaranteed.</p><p>Third-party logistics companies may occasionally experience delays due to poor road conditions, adverse weather, vehicle breakdowns, traffic disruptions or other unforeseen circumstances.</p><p>PETS-MART shall not be held responsible for transportation delays arising from circumstances beyond its control.</p><p>Dispatched orders cannot be cancelled, rejected or returned solely on the grounds of delayed delivery.</p>
                         
                     </div>
                 </div><div id="pm-hc-shipment-updates-tracking" class="pm-hc-panel collapse" data-bs-parent="#pm-hc-panels">
@@ -104,7 +104,7 @@
                     <a href="tel:+2348033059367"><span><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;phone&apos;"/></t></span>+234 803-305-9367</a>
                 </div>
                 <div class="pm-kit-support__actions">
-                    <a class="pm-btn pm-btn--orange" href="/contactus">Contact Us</a>
+                    <a class="pm-btn pm-btn--orange" href="/contact-us">Contact Us</a>
                     <a class="pm-btn pm-btn--ghost" href="https://wa.me/2348033059367" target="_blank" rel="noopener"><span><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;chat&apos;"/></t></span>Chat With Us</a>
                 </div>
             </div>

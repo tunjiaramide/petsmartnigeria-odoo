@@ -4,18 +4,15 @@
     <template id="page_careers" name="PETSMART page: Careers">
         <t t-call="website.layout">
             <div id="wrap" class="pm-kit pm-company pm-careers">
-        <section class="pm-kit-banner">
+        <section class="pm-photo-hero">
+            <div class="pm-photo-hero__media"><img src="/petmart_theme/static/src/img/company/careers-team.jpg" alt="Two PETS-MART team members in the warehouse"/></div>
             <div class="container">
-                <nav class="pm-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i aria-hidden="true">/</i><span>Company</span><i aria-hidden="true">/</i><span>Careers</span></nav>
-                <div class="pm-kit-banner__row">
-                    <span class="pm-kit-banner__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;user&apos;"/></t></span>
-                    <div class="pm-kit-banner__copy">
-                        <p class="pm-kit-banner__eyebrow">Company</p>
-                        <h1>Careers</h1>
-                        <p class="pm-kit-banner__tagline">Build Your Future with PETS-MART</p>
-                        <p class="pm-kit-banner__intro">Grow your career. Make an impact. Be part of a growing pet industry.</p>
-                        <div class="pm-kit-actions"><a class="pm-btn pm-btn--orange" href="#current-vacancies">View Current Vacancies</a><a class="pm-btn pm-btn--ghost" href="/careers/apply">Submit Your CV</a></div>
-                    </div>
+                <div class="pm-photo-hero__copy">
+                    <nav class="pm-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i aria-hidden="true">/</i><span>Company</span><i aria-hidden="true">/</i><span>Careers</span></nav>
+                    <h1>Careers</h1>
+                    <p class="pm-photo-hero__tagline">Build Your Future with PETS-MART.</p>
+                    <p>Grow your career. Make an impact. Be part of a growing pet industry.</p>
+                    <div class="pm-kit-actions"><a class="pm-btn pm-btn--orange" href="#current-vacancies">View Current Vacancies</a></div>
                 </div>
             </div>
         </section><section class="container pm-kit-section">
@@ -24,27 +21,16 @@
                 <p>We are committed to building a team of talented, motivated and forward-thinking individuals who share our passion for excellence and the growth of the pet industry in Nigeria.</p>
             </div>
         </section><section class="container pm-kit-section">
-            <div class="pm-split">
-                <div class="pm-split__copy"><h2>Why Work with Us?</h2><p>We strive to create a professional working environment that encourages:</p><ul class="pm-check pm-check--cols1"><li><span class="pm-check__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;check&apos;"/></t></span><span>Continuous learning and training.</span></li><li><span class="pm-check__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;check&apos;"/></t></span><span>Teamwork and collaboration.</span></li><li><span class="pm-check__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;check&apos;"/></t></span><span>Innovation and initiative.</span></li><li><span class="pm-check__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;check&apos;"/></t></span><span>Accountability and integrity.</span></li><li><span class="pm-check__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;check&apos;"/></t></span><span>Excellence in customer service.</span></li></ul></div>
-                <div class="pm-split__media"><img src="/petmart_theme/static/src/img/categories/pharmacy.jpg" alt="PETS-MART veterinary professional with healthcare products" loading="lazy"/></div>
-            </div>
+            <div class="pm-kit-heading"><h2>Why Work with Us?</h2><p>We strive to create a professional working environment that encourages:</p></div>
+            <ul class="pm-tiles"><li><span class="pm-tiles__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;cap&apos;"/></t></span><span>Continuous learning and training</span></li><li><span class="pm-tiles__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;users&apos;"/></t></span><span>Teamwork and collaboration</span></li><li><span class="pm-tiles__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;bulb&apos;"/></t></span><span>Innovation and initiative</span></li><li><span class="pm-tiles__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;shield&apos;"/></t></span><span>Accountability and integrity</span></li><li><span class="pm-tiles__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;award&apos;"/></t></span><span>Excellence in customer service</span></li></ul>
         </section><section class="container pm-kit-section">
             <div class="pm-kit-heading"><h2>Explore Career Opportunities</h2><p>We welcome qualified and motivated individuals across various areas of our business, including:</p></div>
             <ul class="pm-tiles"><li><span class="pm-tiles__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;pill&apos;"/></t></span><span>Veterinary Medicine and Animal Health</span></li><li><span class="pm-tiles__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;percent&apos;"/></t></span><span>Sales and Business Development</span></li><li><span class="pm-tiles__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;box&apos;"/></t></span><span>Product Management and Marketing</span></li><li><span class="pm-tiles__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;truck&apos;"/></t></span><span>Warehouse and Inventory Management</span></li><li><span class="pm-tiles__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;cart&apos;"/></t></span><span>Procurement and Supply Chain Management</span></li><li><span class="pm-tiles__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;invoice&apos;"/></t></span><span>Finance and Accounting</span></li><li><span class="pm-tiles__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;headset&apos;"/></t></span><span>Customer Service and Administration</span></li><li><span class="pm-tiles__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;globe&apos;"/></t></span><span>Information Technology and E-commerce</span></li><li><span class="pm-tiles__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;shield&apos;"/></t></span><span>Regulatory Affairs and Compliance</span></li></ul>
-        </section><section class="container pm-kit-section" id="current-vacancies">
-            <div class="pm-kit-heading"><h2>Current Vacancies</h2>
-                <p>Explore our current employment opportunities and apply for positions that match your qualifications, experience and career interests.</p></div>
+        </section><section class="container pm-kit-section"><div class="pm-choices"><div class="pm-choice pm-choice--blue"><span class="pm-choice__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;briefcase&apos;"/></t></span>
+                    <div><h2>Current Vacancies</h2><p>Explore our current employment opportunities and apply for positions that match your qualifications, experience and career interests.</p><a class="pm-btn pm-btn--navy" href="#current-vacancies">View Current Vacancies</a></div></div><div class="pm-choice"><span class="pm-choice__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;cv&apos;"/></t></span>
+                    <div><h2>Can't Find a Suitable Vacancy?</h2><p>We welcome applications from qualified individuals interested in future employment opportunities with PETS-MART. Submit your CV and professional information for consideration when suitable opportunities become available.</p><a class="pm-btn pm-btn--navy" href="/careers/apply">Submit Your CV</a></div></div></div></section><section class="container pm-kit-section" id="current-vacancies">
+            <div class="pm-kit-heading"><h2>Open Positions</h2></div>
             <t t-call="petmart_wholesale.careers_vacancies"/>
-        </section><section class="container pm-kit-section">
-            <div class="pm-careers-cv">
-                <div class="pm-careers-cv__copy">
-                    <h2>General Career Applications</h2>
-                    <p><b>Can't find a suitable vacancy?</b></p>
-                    <p>We welcome applications from qualified individuals interested in future employment opportunities with PETS-MART.</p>
-                    <p>Submit your CV and professional information for consideration when suitable opportunities become available.</p>
-                </div>
-                <div class="pm-kit-actions"><a class="pm-btn pm-btn--orange" href="/careers/apply">Submit Your CV</a></div>
-            </div>
         </section><section class="container pm-kit-section">
             <div class="pm-mvs">
                 <div class="pm-mv"><span class="pm-mv__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;clipboard-check&apos;"/></t></span><h2>Our Recruitment Principles</h2>

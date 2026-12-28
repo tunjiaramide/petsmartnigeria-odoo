@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Bank transfer (client's FAQ request, December 2026): invoice with its own number, used as the payment
+         reference; the customer uploads the proof of payment; staff verify it under Website > Payment Proofs. -->
+
+    <template id="bank_transfer_details" name="Bank transfer: invoice and bank details">
+        <p>Please pay <b t-out="pm_order.amount_total" t-options="{'widget': 'monetary', 'display_currency': pm_order.currency_id}"/> by bank transfer and use the invoice number as your payment reference:</p>
+        <p class="pm-transfer__number"><span>Invoice number / payment reference</span><b t-out="pm_order.petmart_invoice_number"/></p>
+        <div class="pm-transfer__bank" t-out="pm_order._petmart_transfer_tx().provider_id.pending_msg"/>
+    </template>
+
+    <template id="bank_transfer_box" name="Bank transfer: order page">
+        <t t-set="pm_state" t-value="sale_order._petmart_transfer_state()"/>
+        <section t-if="pm_state" id="pm-transfer" class="pm-transfer d-print-none">
+            <t t-set="pm_result" t-value="request.params.get('proof')"/>
+            <h3>Payment by bank transfer</h3>
+            <div t-if="pm_result in ('missing', 'file', 'date')" class="alert alert-danger" role="alert">
+                <t t-if="pm_result == 'file'">Please attach 1 to 3 files: PDF, JPG or PNG, up to 5 MB each.</t>
+                <t t-elif="pm_result == 'date'">The payment date cannot be in the future.</t>
+                <t t-else="">Please enter the amount you paid and the payment date.</t>
+            </div>
+            <t t-if="pm_state == 'paid'">
+                <p class="alert alert-success mb-3">Your payment has been verified. Thank you.</p>
+            </t>
+            <t t-elif="pm_state == 'submitted'">
+                <p class="alert alert-info mb-3">We have received your proof of payment. Our team is verifying it and will confirm your order by email.</p>
+            </t>
+            <t t-else="">
+                <p t-if="pm_state == 'rejected'" class="alert alert-warning">We could not verify your last proof of payment: <b t-out="sale_order.sudo().petmart_proof_ids[:1].reject_reason"/> Please send it again below.</p>
+                <t t-call="petmart_wholesale.bank_transfer_details"><t t-set="pm_order" t-value="sale_order"/></t>
+            </t>
+            <p><a class="btn btn-outline-primary" t-att-href="sale_order.get_portal_url(suffix='/invoice')"><i class="fa fa-download me-1" role="presentation"/>Download invoice <t t-out="sale_order.petmart_invoice_number"/></a></p>
+            <form t-if="pm_state in ('awaiting', 'rejected')" class="pm-transfer__form" method="post" enctype="multipart/form-data" t-attf-action="/my/orders/#{sale_order.id}/proof">
+                <h4>I have made the payment</h4>
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <input type="hidden" name="access_token" t-att-value="sale_order.access_token"/>
+                <div class="row g-3">
+                    <div class="col-md-6"><label class="form-label" for="pm_amount">Amount paid (<t t-out="sale_order.currency_id.symbol"/>) *</label><input id="pm_amount" class="form-control" name="amount" type="number" min="1" step="0.01" required="required" t-att-value="'%.2f' % sale_order.amount_total"/></div>
+                    <div class="col-md-6"><label class="form-label" for="pm_date">Payment date *</label><input id="pm_date" class="form-control" name="payment_date" type="date" required="required" t-att-max="datetime.date.today().isoformat()"/></div>
+                    <div class="col-12"><label class="form-label" for="pm_payer">Name on the account you paid from</label><input id="pm_payer" class="form-control" name="payer_name" maxlength="120"/></div>
+                    <div class="col-12"><label class="form-label" for="pm_proof">Proof of payment * <small class="text-muted">PDF, JPG or PNG, up to 3 files of 5 MB</small></label><input id="pm_proof" class="form-control" name="proof" type="file" multiple="multiple" required="required" accept=".pdf,.jpg,.jpeg,.png"/></div>
+                    <div class="col-12"><label class="form-label" for="pm_note">Note</label><textarea id="pm_note" class="form-control" name="note" rows="2" maxlength="1000"/></div>
+                    <div class="col-12"><button type="submit" class="btn btn-primary">Send proof of payment</button></div>
+                </div>
+            </form>
+        </section>
+    </template>
+
+    <template id="sale_order_portal_transfer" inherit_id="sale.sale_order_portal_content" name="PETSMART bank transfer on order page">
+        <xpath expr="//div[@id='introduction']" position="after">
+            <t t-if="report_type == 'html'" t-call="petmart_wholesale.bank_transfer_box"/>
+        </xpath>
+        <!-- the box above replaces Odoo's own message for bank transfers -->
+        <xpath expr="//span[@id='transaction_info']" position="attributes">
+            <attribute name="t-if">not sale_order._petmart_transfer_state()</attribute>
+        </xpath>
+    </template>
+
+    <!-- No "Accept & Pay" button while a transfer is expected -->
+    <template id="sale_order_portal_transfer_sidebar" inherit_id="sale.sale_order_portal_template" name="PETSMART bank transfer sidebar">
+        <xpath expr="//t[@t-set='current_tx']" position="attributes">
+            <attribute name="t-value">not sale_order._petmart_transfer_state() and sale_order.get_portal_last_transaction()</attribute>
+        </xpath>
+        <xpath expr="//div[@id='sale_order_sidebar_button']" position="before">
+            <a t-if="sale_order._petmart_transfer_state() in ('awaiting', 'rejected')" class="btn btn-primary" href="#pm-transfer">I have made the payment</a>
+        </xpath>
+    </template>
+
+    <!-- "Orders", not "Quotations", in the page trail -->
+    <template id="portal_breadcrumb_transfer" inherit_id="sale.portal_my_home_menu_sale" name="PETSMART bank transfer breadcrumb">
+        <xpath expr="//li[@id='portal_breadcrumbs_sale']/a" position="attributes">
+            <attribute name="t-if">sale_order and not sale_order.petmart_invoice_number</attribute>
+        </xpath>
+        <xpath expr="//li[@id='portal_breadcrumbs_sale']/a" position="before">
+            <a t-if="sale_order and sale_order.petmart_invoice_number" href="/my/orders">Orders</a>
+        </xpath>
+        <xpath expr="//li[@id='portal_breadcrumbs_sale']/t[@t-else]" position="attributes">
+            <attribute name="t-else"/>
+            <attribute name="t-if">not sale_order</attribute>
+        </xpath>
+    </template>
+
+    <template id="portal_my_orders_transfer" inherit_id="sale.portal_my_orders" name="PETSMART payment status in order list">
+        <xpath expr="//a[@t-att-href='order.get_portal_url()']" position="after">
+            <t t-set="pm_state" t-value="order._petmart_transfer_state()"/>
+            <span t-if="pm_state in ('awaiting', 'rejected')" class="badge text-bg-warning ms-1">Awaiting payment</span>
+            <span t-if="pm_state == 'submitted'" class="badge text-bg-info ms-1">Payment being verified</span>
+        </xpath>
+    </template>
+
+    <!-- Order confirmation page after checkout -->
+    <template id="confirmation_transfer" inherit_id="website_sale.payment_confirmation_status" name="PETSMART bank transfer on confirmation page">
+        <xpath expr="//div[@name='order_confirmation']" position="before">
+            <section t-if="order._petmart_transfer_state()" class="pm-transfer">
+                <h3>Payment by bank transfer</h3>
+                <t t-call="petmart_wholesale.bank_transfer_details"><t t-set="pm_order" t-value="order"/></t>
+                <p>After paying, send us your proof of payment so that we can confirm your order.</p>
+                <p class="d-flex flex-wrap gap-2">
+                    <a class="btn btn-primary" t-att-href="order.get_portal_url(anchor='pm-transfer')">I have made the payment</a>
+                    <a class="btn btn-outline-primary" t-att-href="order.get_portal_url(suffix='/invoice')"><i class="fa fa-download me-1" role="presentation"/>Download invoice</a>
+                </p>
+            </section>
+        </xpath>
+        <xpath expr="//div[@name='order_confirmation']" position="attributes">
+            <attribute name="t-attf-class">mt-3 #{'d-none' if order._petmart_transfer_state() else ''}</attribute>
+            <attribute name="class"/>
+        </xpath>
+    </template>
+
+    <!-- The invoice (PDF) -->
+    <template id="report_transfer_invoice">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-set="pm_transfer_invoice" t-value="True"/>
+                <t t-call="sale.report_saleorder_document" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+    <template id="report_saleorder_transfer" inherit_id="sale.report_saleorder_document" name="PETSMART invoice for bank transfer">
+        <xpath expr="//t[@t-set='layout_document_title']" position="after">
+            <t t-if="pm_transfer_invoice" t-set="layout_document_title">Invoice <t t-out="doc.petmart_invoice_number"/></t>
+        </xpath>
+        <xpath expr="//div[@name='informations_date']/strong[1]" position="before">
+            <strong t-if="pm_transfer_invoice">Invoice Date</strong>
+        </xpath>
+        <xpath expr="//div[@name='informations_date']/strong[@t-if='is_proforma']" position="attributes">
+            <attribute name="t-if"/>
+            <attribute name="t-elif">is_proforma</attribute>
+        </xpath>
+        <xpath expr="//div[@name='expiration_date']" position="attributes">
+            <attribute name="t-if">doc.validity_date and doc.state in ['draft', 'sent'] and not pm_transfer_invoice</attribute>
+        </xpath>
+        <xpath expr="//div[@id='total']" position="after">
+            <div t-if="pm_transfer_invoice" class="mt-3 mb-3 p-3 border">
+                <p class="mb-1"><b>Payment by bank transfer</b> (Order <t t-out="doc.name"/>)</p>
+                <p class="mb-1">Payment reference: <b t-out="doc.petmart_invoice_number"/></p>
+                <div t-out="doc._petmart_transfer_tx().provider_id.pending_msg"/>
+                <p class="mb-0">After paying, open this order in your account on the PETS-MART website and upload your proof of payment. Your order is confirmed once we have verified the payment.</p>
+            </div>
+        </xpath>
+    </template>
+    <record id="action_report_transfer_invoice" model="ir.actions.report">
+        <field name="name">Bank transfer invoice</field>
+        <field name="model">sale.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">petmart_wholesale.report_transfer_invoice</field>
+        <field name="report_file">petmart_wholesale.report_transfer_invoice</field>
+        <field name="print_report_name">'Invoice %s' % (object.petmart_invoice_number or object.name)</field>
+    </record>
+
+    <!-- Staff -->
+    <record id="petmart_payment_proof_view_list" model="ir.ui.view">
+        <field name="name">petmart.payment.proof.list</field>
+        <field name="model">petmart.payment.proof</field>
+        <field name="arch" type="xml">
+            <list decoration-bf="state == 'new'" create="0">
+                <field name="create_date" string="Received"/>
+                <field name="invoice_number"/>
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <field name="amount"/>
+                <field name="order_total"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="payment_date"/>
+                <field name="state" widget="badge" decoration-info="state == 'new'" decoration-success="state == 'verified'" decoration-danger="state == 'rejected'"/>
+            </list>
+        </field>
+    </record>
+    <record id="petmart_payment_proof_view_form" model="ir.ui.view">
+        <field name="name">petmart.payment.proof.form</field>
+        <field name="model">petmart.payment.proof</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_verify" type="object" string="Payment received: confirm the order" class="btn-primary" invisible="state == 'verified'" confirm="Is the full amount in the bank account? The order will be confirmed and the customer notified."/>
+                    <button name="action_reject" type="object" string="Not accepted" invisible="state != 'new'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="invoice_number"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="order_id"/>
+                            <field name="partner_id"/>
+                            <field name="order_total"/>
+                            <field name="create_date" string="Received"/>
+                        </group>
+                        <group>
+                            <field name="amount"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="payment_date"/>
+                            <field name="payer_name"/>
+                            <field name="reject_reason" readonly="state != 'new'"/>
+                        </group>
+                    </group>
+                    <field name="attachment_ids" widget="many2many_binary"/>
+                    <field name="note" invisible="not note"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="petmart_payment_proof_view_search" model="ir.ui.view">
+        <field name="name">petmart.payment.proof.search</field>
+        <field name="model">petmart.payment.proof</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="invoice_number"/>
+                <field name="order_id"/>
+                <field name="partner_id"/>
+                <filter name="to_verify" string="To verify" domain="[('state', '=', 'new')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="petmart_payment_proof_action" model="ir.actions.act_window">
+        <field name="name">Payment Proofs</field>
+        <field name="res_model">petmart.payment.proof</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_to_verify': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No proofs of payment to verify</p>
+            <p>When a customer pays by bank transfer and uploads the proof, it appears here.</p>
+        </field>
+    </record>
+    <menuitem id="menu_petmart_payment_proofs" name="Payment Proofs" parent="website.menu_website_configuration"
+              action="petmart_payment_proof_action" sequence="16" groups="petmart_wholesale.group_petmart_editor,base.group_system"/>
+
+    <record id="sale_order_form_transfer" model="ir.ui.view">
+        <field name="name">sale.order.form.petmart.transfer</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_petmart_proofs" type="object" class="oe_stat_button" icon="fa-university" invisible="not petmart_proof_count">
+                    <field name="petmart_proof_count" widget="statinfo" string="Payment proofs"/>
+                </button>
+            </xpath>
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="petmart_invoice_number" invisible="not petmart_invoice_number"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

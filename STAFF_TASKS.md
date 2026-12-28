@@ -9,17 +9,18 @@ Updated as each part of the website is built. Paths are Odoo menus; signed in as
 |---|------|---------------|-------|
 | 1 | Add the official social media links (Facebook, Instagram, LinkedIn, YouTube, TikTok) | Website → Configuration → Settings → *Social Media* | Each icon in the footer appears only once its link is filled in. Paste the full address, e.g. `https://www.facebook.com/...` **Facebook, Instagram, LinkedIn and YouTube are done (Dec 2026); TikTok still to be added.** |
 | 2 | Upload the first resources (catalogues, product guides, brand, training and marketing materials) | Website → Resource Center → New | Until then the page shows "Our resource library is being prepared". Only publish verified material PETS-MART is authorised to share. See *Resource Center* below. |
-| 3 | Confirm the effective date and version of each legal page | **Website → Configuration → Legal & Policies → Policy Versions**: open each policy's version 1.0 | Every policy starts as *Version 1.0, effective 8 December 2026* (placeholder). Correct the dates (legal review recommended). The pages and the customers' acceptance records use these. |
+| 3 | Confirm the effective date and version of each legal page | **Website → Legal & Policies → Policy Versions**: open each policy's version 1.0 | Every policy starts as *Version 1.0, effective 8 December 2026* (placeholder). Correct the dates (legal review recommended). The pages and the customers' acceptance records use these. |
 | 4 | Add the registered office address | Privacy Policy page → **Edit** → last section *Privacy and Data Protection Enquiries* | The client's text had the placeholder "[Insert Registered Business Address]"; it was left out. Add a line *Registered Office: …* once the address is confirmed (and in Legal Notices → Corporate Information if wanted). |
-| 5 | Publish the first blog posts | Open **/blog** while signed in → **+ New → Blog Post** (or **Website → Site → Blog Posts**) | The blog is empty. Each post needs a title, a cover photo (click the cover, *Background*) and the article. The blog's own title, subtitle and cover photo can be edited on /blog in the editor. |
-| 6 | Replace the About Us photos with actual PETS-MART photographs | Open **/about-us** → **Edit** → click a photo → **Replace** | The client asked for real photos (warehouse, team, premises, deliveries). The page uses product photos from the shop until then, in 4 places: *Who We Are*, *Our Product Portfolio*, *Our Global Partnerships* and *Quality and Regulatory Compliance*. Landscape photos of at least 1200 px wide look best. |
-| 7 | Upload the 5 missing brand logos: Royal Canin, Boréal, Gemon, Bugalugs, Animology | **Website → eCommerce → Brands** → click **View** at the end of the brand's row → click the logo box → upload → **Save** | The client's zip had only 6 of the 11 logos. Until a logo is uploaded, the Our Brands page shows the brand's name in its tile. Use the original PNG/SVG-quality logo, on white or transparent. **Pending: still missing from the client (Dec 2026).** |
+| 5 | Read through the 12 blog articles on the website | **/blog**, or **Website → Blog → Articles** | They are **published by the website update**. To hide one, switch **Published** off. *How to Start a Pet Shop* and *How Veterinary Clinics…* are marked as featured. See *Blog* below. |
+| 6 | Supply the original photos | Send to the developer, or open the page → **Edit** → click the photo → **Replace** | **Careers** team photo and the top pictures of *Understanding Pet Food Labels* and *Premium vs. Super-Premium* were cut from the design mockups, so they are small. The **About Us** banner uses the client's warehouse photo from the blog material, because the mockup's own warehouse photo was not supplied separately. |
+| 7 | Upload the 2 missing brand logos: Bugalugs, Animology | **Website → eCommerce → Brands** → click **View** at the end of the brand's row → click the logo box → upload → **Save** | Royal Canin, Boréal and Gemon were added in December 2026. Until a logo is uploaded, the Our Brands page shows the brand's name. Use the original PNG/SVG-quality logo. |
 | 8 | Recruitment email address: nothing to do for now | **Settings → Technical → System Parameters** → key `petmart.careers_email` | **Decided (Dec 2026): applications go to info@petsmartnigeria.com** (the default, no setting needed). To use another address later (e.g. careers@…), create this key with that address as its value. |
 | 9 | Give the Recruitment role to whoever handles applications | **Settings → Users** → open the user → *PETSMART* section → **Careers: Recruitment** | Applications contain personal data and CVs: only this role and Odoo administrators can see them. |
-| 10 | Replace the Careers photo with a PETS-MART team photograph | Open **/careers** → **Edit** → click the photo in *Why Work with Us?* → **Replace** | Uses a shop photo until then. |
+| 10 | Switch on bank transfer | **Website → Configuration → Payment Providers → Wire Transfer**: *Messages* tab → **Pending Message** = bank name, account name, account number; then *State* = Enabled and **Published** | Bank transfer is **not offered at checkout until this is done**. The FAQ already describes it. Ask the accountant to set the bank **Journal** too, so payments are recorded in accounting. See *Bank transfers* below. |
 | 11 | Tidy the stray shop categories made by the product import | **Website → eCommerce → Categories** | The import created extra top-level categories next to Dog, Cat, Bird, Fish and Pharmacy, e.g. *puppy supplies*, *DOG, food, Pregnancy, Puppy Food Wet*, *CAT, food, Wet Food*, *Adult Dry Cat Food*, *DETANGLING SPRAY*, *CAT/COLOGNE*, *Dod/tie-out/Cable*, *Kitten Milk*, *Dog/Puppy Milk*. For each one: put its products in the right category of the tree (product → *Sales* tab → *Categories*), then delete it. The category strip that showed them on /shop is switched off (Dec 2026). When importing products later, give the full path of an existing category (e.g. `Dog / Food / Wet Food`) rather than a list of words. |
 | 12 | Merge the two "Size" attributes | **Website → eCommerce → Attributes** (or Sales → Configuration → Attributes) | The shop filters show both *size* and *Size*. Keep one (*Size*), move its values into it on the affected products, then delete the other. |
 | 13 | Website name, homepage SEO and favicon: nothing to do | **Website → Configuration → Settings** (name, favicon); homepage → **Edit → Page → Properties / Optimize SEO** (title, description) | **Done by the theme update (Dec 2026):** website name *PETS-MART*, homepage title *PETS-MART Nigeria \| Wholesale Pet Products Distributor* with a matching description, and the heart-and-paw favicon. Staff can change any of them there; later updates keep staff changes. |
+| 14 | Record the changed legal pages as new versions | **Website → Legal & Policies → Policy Versions → New** | The December 2026 corrections changed the **Terms of Service**, **Terms and Conditions of Sale**, **Cancellation, Returns & Refunds Policy** and **Shipping & Delivery Policy**. Add version 1.1 with the effective date for each (legal review recommended). |
 
 ## Ongoing: how to manage things
 
@@ -47,7 +48,7 @@ Good to know:
 
 ### Changing a legal policy (version history and customer acceptance)
 1. Edit the policy text on its page in the website editor (as above) and save.
-2. Go to **Website → Configuration → Legal & Policies → Policy Versions**, click **New**: choose the policy,
+2. Go to **Website → Legal & Policies → Policy Versions**, click **New**: choose the policy,
    enter the new version number (e.g. 1.1), the effective date and the last-updated date, and note what changed.
    Never delete or overwrite old versions: they are the version history.
 3. From the effective date, the page shows the new version (within about an hour for signed-out visitors), and
@@ -99,10 +100,20 @@ What customers accept (client's "Mandatory Customer Acknowledgements"):
   and "PETSMART: new job application").
 
 ### Blog (/blog) and disclaimers
-- The footer **BLOG** button opens the blog. Write posts on the website (**+ New → Blog Post**) and click **Publish**.
-- Every post shows the client's short educational disclaimer at the bottom, with a link to the full Website &
-  Newsletter Disclaimer. For a post that is not informational (e.g. company news), switch it off in the backend:
-  **Website → Site → Blog Posts** → open the post → untick **Show the educational disclaimer**.
+- **Articles**: **Website → Blog → Articles** → **New**. Fill in the title, **Category**, *Subcategories and tags*,
+  subtitle (introduction), **Featured image** and its description, author and reading time (worked out when empty). Then click
+  **Go to Website** → **Edit** to write the text and add pictures. Use *Heading 2* for main sections: they make the
+  "In this article" list by themselves.
+- **Draft / publish / schedule**: an article is a draft until **Published** is on. To schedule it, set **Publishing date** to a
+  future date and switch Published on: it appears at that time.
+- **Featured articles**: tick **Featured article** (the two newest are shown on /blog). The newest others appear under *Latest Articles*.
+- **Related articles** at the end: choose them, or leave empty and the website picks articles on the same topic.
+- **SEO**: the *SEO* tab has the title, description and keywords; **Web address** is the end of the link. Do not change the web address
+  after publishing.
+- **Categories** and **Subcategories & Tags** are in the same **Website → Blog** menu. A tag with *Subcategory of* filled in is listed under that
+  category on /blog.
+- The Blog menu needs the *Website: Editor and Designer* right (**Settings → Users** → the user → *Website*). The store Editor role alone is not enough.
+- Every article shows the client's educational disclaimer; untick **Show the educational disclaimer** for company news.
 - **Newsletters**: every mailing sent from **Email Marketing** automatically ends with the client's newsletter
   disclaimer and a link to the full disclaimer. It is added when the mailing is sent, so it does not show in
   the mailing editor (send yourself a *Test* if you want to see it). Nothing to add by hand.
@@ -112,13 +123,24 @@ What customers accept (client's "Mandatory Customer Acknowledgements"):
 - First-time visitors see the "Your Privacy Matters" banner (Reject Non-Essential / Accept All / Customize Preferences).
   Nothing non-essential runs until they choose. "Cookie Settings" in the footer reopens the preferences at any time.
 - Every choice is recorded (date, choice, Cookie Policy version, IP address, browser):
-  **Website → Configuration → Legal & Policies → Cookie Consents** (read-only).
+  **Website → Legal & Policies → Cookie Consents** (read-only).
 - When a new **Cookie Policy** version takes effect (see *Changing a legal policy*), every visitor is asked again.
 - Leave **Website → Settings → Cookies Bar** switched on: it is what keeps Odoo's optional cookies off until consent.
   (The PETSMART banner replaces Odoo's own bar; the website keeps the client's Cookie Policy page.)
 - **Keep the cookie list up to date**: the table in Cookie Policy section 12 lists every cookie the website uses.
   Before adding Google Analytics, a Facebook/Meta pixel, a chat widget or any other tracking or embedded tool,
   ask the developer to connect it to the right consent category, then add its cookies to that table (website editor).
+
+### Bank transfers: invoices and proofs of payment
+- A customer who chooses bank transfer at checkout gets an **invoice number** (e.g. PM-2026-00001), used as the payment reference,
+  a PDF invoice and the bank details. The order waits as *Quotation Sent* in Odoo until the payment is verified.
+- After paying, the customer opens the order in their account, clicks **I have made the payment** and uploads the proof.
+  It arrives by email (same address as enquiries) and under **Website → Payment Proofs** (store Editors and administrators).
+- **Check the bank account first**, never only the receipt. Then click **Payment received: confirm the order**. If something is wrong,
+  write the reason and click **Not accepted**: the customer gets it by email and can send a new proof.
+- This invoice is a request for payment. The accounting invoice is still made in Odoo from the sales order as usual.
+- If the order's message history says the payment was *not recorded in accounting*, the accountant records it by hand
+  (the bank journal is not set on Wire Transfer).
 
 ### Shipment insurance quotations
 - When a customer chooses **Request an Insurance Quotation** at checkout, the sales order shows

@@ -1,27 +1,268 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- Client's short disclaimer under every educational / informational blog post
-         (switch per post: "Show the educational disclaimer", on by default) -->
-    <template id="blog_post_disclaimer" inherit_id="website_blog.blog_post_content" name="PETSMART blog disclaimer">
-        <xpath expr="//div[@t-field='blog_post.content']" position="after">
-            <aside t-if="blog_post.petmart_disclaimer" class="pm-blog-disclaimer o_not_editable" contenteditable="false">
-                <b>Disclaimer:</b> This content is provided for general informational and educational purposes only. It does not constitute professional veterinary, medical or nutritional advice. Users are encouraged to independently verify information and seek appropriate professional guidance before acting upon it.
-                <a href="/website-newsletter-disclaimer">Read our full Website &amp; Newsletter Disclaimer.</a>
-            </aside>
-        </xpath>
+    <!-- PETS-MART Blog (client's brief, December 2026). A category is an Odoo blog, a subcategory is a blog tag
+         with "Subcategory of" filled in. Pages: controllers/blog.py; styles: petmart_theme (Blog section). -->
+
+    <template id="blog_search" name="Blog: search box">
+        <form class="pm-blog-search" t-att-action="pm_action or '/blog'" method="get" role="search">
+            <input type="search" name="search" class="form-control" placeholder="Search articles…" aria-label="Search articles" t-att-value="search or ''"/>
+            <button type="submit" class="pm-btn pm-btn--navy">Search</button>
+        </form>
     </template>
 
+    <template id="blog_card" name="Blog: article card">
+        <article t-attf-class="pm-blog-card #{'pm-blog-card--large' if pm_large else ''}">
+            <a t-att-href="pm_post.website_url" class="pm-blog-card__media" tabindex="-1" aria-hidden="true">
+                <t t-set="pm_img" t-value="pm_post._petmart_image_url(800)"/>
+                <img t-if="pm_img" t-att-src="pm_img" alt="" loading="lazy"/>
+            </a>
+            <div class="pm-blog-card__body">
+                <a class="pm-blog-label" t-attf-href="/blog/#{slug(pm_post.blog_id)}" t-out="pm_post.blog_id.name"/>
+                <h3><a t-att-href="pm_post.website_url" t-out="pm_post.name"/></h3>
+                <p t-out="pm_post._petmart_summary()"/>
+                <span t-if="not pm_post.website_published" class="badge text-bg-warning">Draft</span>
+                <a class="pm-blog-card__go" t-att-href="pm_post.website_url" t-attf-aria-label="Read Article: #{pm_post.name}">Read Article <span aria-hidden="true">›</span></a>
+            </div>
+        </article>
+    </template>
+
+    <!-- /blog -->
+    <template id="blog_landing" name="Blog: first page">
+        <t t-call="website.layout">
+            <t t-set="additional_title">PETS-MART Blog</t>
+            <t t-set="website_meta_description">Expert insights for veterinary professionals, pet retailers and growing pet businesses: pet business growth, nutrition, inventory and industry news from PETS-MART.</t>
+            <div id="wrap" class="pm-blog">
+                <section class="pm-blog-head">
+                    <div class="container">
+                        <nav class="pm-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i aria-hidden="true">/</i><span>Blog</span></nav>
+                        <div class="pm-blog-head__row">
+                            <div>
+                                <h1>PETS-MART Blog</h1>
+                                <p>Expert insights for veterinary professionals, pet retailers and growing pet businesses.</p>
+                            </div>
+                            <t t-call="petmart_wholesale.blog_search"/>
+                        </div>
+                    </div>
+                </section>
+                <section class="container pm-blog-section">
+                    <h2>Explore by Category</h2>
+                    <p class="pm-blog-section__sub">Browse topics or select a subcategory.</p>
+                    <div class="pm-blog-cats">
+                        <div t-foreach="blogs" t-as="pm_blog" class="pm-blog-cat">
+                            <span class="pm-blog-cat__icon"><t t-call="petmart_theme.icon"><t t-set="name" t-value="pm_blog.petmart_icon or 'paw'"/></t></span>
+                            <div>
+                                <h3><a t-attf-href="/blog/#{slug(pm_blog)}"><t t-out="pm_blog.name"/><span aria-hidden="true">›</span></a></h3>
+                                <ul><li t-foreach="pm_blog.petmart_subcategory_ids.sorted('id')" t-as="pm_sub"><a t-attf-href="/blog/tag/#{slug(pm_sub)}" t-out="pm_sub.name"/></li></ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section t-if="featured" class="container pm-blog-section">
+                    <h2>Featured Articles</h2>
+                    <div class="pm-blog-grid pm-blog-grid--2">
+                        <t t-foreach="featured" t-as="pm_post"><t t-call="petmart_wholesale.blog_card"><t t-set="pm_large" t-value="True"/></t></t>
+                    </div>
+                </section>
+                <section t-if="latest" class="container pm-blog-section">
+                    <h2>Latest Articles</h2>
+                    <div class="pm-blog-grid">
+                        <t t-foreach="latest" t-as="pm_post"><t t-call="petmart_wholesale.blog_card"/></t>
+                    </div>
+                </section>
+                <div class="container pm-blog-all">
+                    <a t-if="featured or latest" class="pm-btn pm-btn--line" href="/blog/articles">View all articles</a>
+                    <p t-else="">New articles are on their way. Please check back soon.</p>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- A category, a subcategory/tag, search results, or all articles -->
+    <template id="blog_list" name="Blog: list of articles">
+        <t t-call="website.layout">
+            <t t-set="pm_heading" t-value="(pm_tag and pm_tag.name) or (blog and blog.name) or (search and 'Search results') or 'All Articles'"/>
+            <t t-set="additional_title" t-value="pm_heading + ' – PETS-MART Blog'"/>
+            <t t-set="website_meta_description" t-value="(blog and blog.subtitle) or (pm_heading + ': articles for pet retailers and veterinary professionals from the PETS-MART Blog.')"/>
+            <div id="wrap" class="pm-blog">
+                <section class="pm-blog-head">
+                    <div class="container">
+                        <nav class="pm-crumbs" aria-label="Breadcrumb"><a href="/">Home</a><i aria-hidden="true">/</i><a href="/blog">Blog</a><i aria-hidden="true">/</i><t t-if="pm_tag and pm_tag.petmart_blog_id"><a t-attf-href="/blog/#{slug(pm_tag.petmart_blog_id)}" t-out="pm_tag.petmart_blog_id.name"/><i aria-hidden="true">/</i></t><span t-out="pm_heading"/></nav>
+                        <div class="pm-blog-head__row">
+                            <div>
+                                <h1 t-out="pm_heading"/>
+                                <p t-if="search"><t t-out="search_count"/> article(s) found for “<t t-out="original_search or search"/>”.</p>
+                                <p t-elif="blog and blog.subtitle" t-out="blog.subtitle"/>
+                            </div>
+                            <t t-call="petmart_wholesale.blog_search"/>
+                        </div>
+                        <ul t-if="blog and blog.petmart_subcategory_ids" class="pm-blog-chips">
+                            <li t-foreach="blog.petmart_subcategory_ids.sorted('id')" t-as="pm_sub"><a t-attf-href="/blog/tag/#{slug(pm_sub)}" t-out="pm_sub.name"/></li>
+                        </ul>
+                    </div>
+                </section>
+                <section class="container pm-blog-section">
+                    <div t-if="posts" class="pm-blog-grid">
+                        <t t-foreach="posts" t-as="pm_post"><t t-call="petmart_wholesale.blog_card"/></t>
+                    </div>
+                    <p t-else="" class="pm-blog-none">There are no articles here yet. <a href="/blog/articles">View all articles</a></p>
+                    <div class="d-flex justify-content-center mt-4"><t t-call="website.pager"/></div>
+                    <h2 class="pm-blog-more">Explore by Category</h2>
+                    <ul class="pm-blog-chips">
+                        <li t-foreach="blogs" t-as="pm_blog"><a t-attf-href="/blog/#{slug(pm_blog)}" t-att-aria-current="'page' if blog and blog.id == pm_blog.id else None" t-out="pm_blog.name"/></li>
+                    </ul>
+                </section>
+            </div>
+        </t>
+    </template>
+
+    <!-- One article -->
+    <template id="blog_article" name="Blog: article" track="1">
+        <t t-call="website.layout">
+            <t t-set="pm_toc" t-value="blog_post._petmart_toc()"/>
+            <t t-set="pm_hero" t-value="blog_post._petmart_image_url()"/>
+            <div id="wrap" class="pm-blog pm-article">
+                <script type="application/ld+json" t-out="blog_post._petmart_structured_data()"/>
+                <div class="container">
+                    <nav class="pm-crumbs" aria-label="Breadcrumb">
+                        <t t-foreach="blog_post._petmart_breadcrumb()" t-as="pm_c"><t t-if="pm_c_last"><span t-out="pm_c[0]"/></t><t t-else=""><a t-att-href="pm_c[1]" t-out="pm_c[0]"/><i aria-hidden="true">/</i></t></t>
+                    </nav>
+                    <header class="pm-article-head">
+                        <a class="pm-blog-label" t-attf-href="/blog/#{slug(blog_post.blog_id)}" t-out="blog_post.blog_id.name"/>
+                        <h1 t-field="blog_post.name"/>
+                        <p t-if="blog_post.subtitle or editable" class="pm-article-head__intro" t-field="blog_post.subtitle" placeholder="Short introduction"/>
+                        <p class="pm-article-head__meta">
+                            <span>By <b t-out="blog_post.petmart_author or 'PETS-MART LTD'"/><t t-if="blog_post.petmart_author_role"> — <t t-out="blog_post.petmart_author_role"/></t></span>
+                            <time t-att-datetime="blog_post.post_date.date().isoformat()" t-out="blog_post.post_date" t-options="{'widget': 'date', 'format': 'd MMMM yyyy'}"/>
+                            <span t-out="blog_post._petmart_read_label()"/>
+                            <span t-if="not blog_post.website_published" class="badge text-bg-warning">Draft</span>
+                        </p>
+                    </header>
+                    <img t-if="pm_hero" class="pm-article-hero" t-att-src="pm_hero" t-att-alt="blog_post.petmart_image_alt or blog_post.name" fetchpriority="high"/>
+                    <div t-if="blog_post.petmart_topic_cards" t-field="blog_post.petmart_topic_cards" class="pm-article-topics o_not_editable"/>
+                    <div class="pm-article-layout">
+                        <aside class="pm-article-side o_not_editable" contenteditable="false">
+                            <nav t-if="pm_toc" class="pm-article-toc" aria-label="In this article">
+                                <h2>In this article</h2>
+                                <ul><li t-foreach="pm_toc" t-as="pm_t"><a t-attf-href="##{pm_t[0]}" t-out="pm_t[1]"/></li></ul>
+                            </nav>
+                        </aside>
+                        <div class="pm-article-main">
+                            <div t-field="blog_post.content" class="pm-article-body o_wblog_post_content_field"/>
+                            <aside t-if="blog_post.petmart_disclaimer" class="pm-blog-disclaimer o_not_editable" contenteditable="false">
+                                <b>Disclaimer:</b> This content is provided for general informational and educational purposes only. It does not constitute professional veterinary, medical or nutritional advice. Users are encouraged to independently verify information and seek appropriate professional guidance before acting upon it.
+                                <a href="/website-newsletter-disclaimer">Read our full Website &amp; Newsletter Disclaimer.</a>
+                            </aside>
+                            <ul t-if="blog_post.tag_ids" class="pm-blog-chips o_not_editable" aria-label="Tags">
+                                <li t-foreach="blog_post.tag_ids" t-as="pm_tg"><a t-attf-href="/blog/tag/#{slug(pm_tg)}" t-out="pm_tg.name"/></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <t t-set="pm_related" t-value="blog_post._petmart_related()"/>
+                    <section t-if="pm_related" class="pm-blog-section pm-article-related o_not_editable" contenteditable="false">
+                        <h2>Related Articles</h2>
+                        <div class="pm-blog-grid">
+                            <t t-foreach="pm_related" t-as="pm_post"><t t-call="petmart_wholesale.blog_card"/></t>
+                        </div>
+                        <p class="pm-blog-all"><a class="pm-btn pm-btn--line" href="/blog/articles">View all articles</a></p>
+                    </section>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- Admin forms -->
     <record id="blog_post_form_petmart" model="ir.ui.view">
         <field name="name">blog.post.form.petmart</field>
         <field name="model">blog.post</field>
         <field name="inherit_id" ref="website_blog.view_blog_post_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='blog_id']" position="after">
+            <xpath expr="//field[@name='blog_id']" position="attributes">
+                <attribute name="string">Category</attribute>
+            </xpath>
+            <xpath expr="//field[@name='tag_ids']" position="attributes">
+                <attribute name="string">Subcategories and tags</attribute>
+            </xpath>
+            <xpath expr="//field[@name='tag_ids']" position="after">
+                <field name="teaser_manual" string="Short text on the article card" placeholder="Empty: the subtitle is used"/>
+                <field name="petmart_slug" placeholder="filled in from the title"/>
+                <field name="petmart_featured"/>
                 <field name="petmart_disclaimer"/>
+                <field name="petmart_related_ids" widget="many2many_tags"/>
+            </xpath>
+            <xpath expr="//group[@name='blog_details']" position="after">
+                <group string="Featured image">
+                    <field name="petmart_image" widget="image" options="{'size': [320, 180]}"/>
+                    <field name="petmart_image_alt"/>
+                </group>
+            </xpath>
+            <xpath expr="//field[@name='author_id']" position="before">
+                <field name="petmart_author"/>
+                <field name="petmart_author_role"/>
+                <field name="petmart_read_time"/>
+            </xpath>
+            <xpath expr="//page[@name='seo']" position="attributes">
+                <attribute name="groups"/>
             </xpath>
         </field>
     </record>
+    <record id="blog_blog_form_petmart" model="ir.ui.view">
+        <field name="name">blog.blog.form.petmart</field>
+        <field name="model">blog.blog</field>
+        <field name="inherit_id" ref="website_blog.view_blog_blog_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='subtitle']" position="after">
+                <field name="petmart_icon"/>
+                <field name="petmart_subcategory_ids" widget="many2many_tags"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="blog_tag_form_petmart" model="ir.ui.view">
+        <field name="name">blog.tag.form.petmart</field>
+        <field name="model">blog.tag</field>
+        <field name="inherit_id" ref="website_blog.blog_tag_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="after"><field name="petmart_blog_id"/></xpath>
+        </field>
+    </record>
+    <record id="blog_tag_list_petmart" model="ir.ui.view">
+        <field name="name">blog.tag.list.petmart</field>
+        <field name="model">blog.tag</field>
+        <field name="inherit_id" ref="website_blog.blog_tag_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="after"><field name="petmart_blog_id"/></xpath>
+        </field>
+    </record>
+    <record id="blog_article_list" model="ir.ui.view">
+        <field name="name">blog.post.list.petmart.admin</field>
+        <field name="model">blog.post</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <list default_order="post_date desc">
+                <field name="name"/>
+                <field name="blog_id" string="Category"/>
+                <field name="tag_ids" widget="many2many_tags" optional="hide"/>
+                <field name="post_date"/>
+                <field name="petmart_featured" widget="boolean_toggle"/>
+                <field name="is_published" string="Published" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+    <record id="blog_article_action" model="ir.actions.act_window">
+        <field name="name">Articles</field>
+        <field name="res_model">blog.post</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('blog_article_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('website_blog.view_blog_post_form')})]"/>
+    </record>
+    <!-- Directly under Website: Odoo's own Configuration menu is for administrators only -->
+    <menuitem id="menu_petmart_blog" name="Blog" parent="website.menu_website_configuration" sequence="17" groups="website.group_website_designer"/>
+    <menuitem id="menu_blog_articles" name="Articles" parent="menu_petmart_blog" action="blog_article_action" sequence="10"/>
+    <menuitem id="menu_petmart_blog_categories" name="Categories" parent="menu_petmart_blog" action="website_blog.action_blog_blog" sequence="20"/>
+    <menuitem id="menu_petmart_blog_tags" name="Subcategories &amp; Tags" parent="menu_petmart_blog" action="website_blog.action_tags" sequence="30"/>
+    <record id="website_blog.menu_blog_global" model="ir.ui.menu"><field name="name">Categories</field></record>
+    <record id="website_blog.menu_blog_tag_global" model="ir.ui.menu"><field name="name">Subcategories &amp; Tags</field></record>
 
     <function model="blog.blog" name="_petmart_setup_blog"/>
 

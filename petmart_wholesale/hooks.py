@@ -6,7 +6,7 @@ def _rename_delivery_method(env):
     customer. Odoo's free delivery method stays (checkout needs one) but no longer reads as free."""
     carrier = env.ref('delivery.free_delivery_carrier', raise_if_not_found=False)
     if carrier:
-        carrier.name = 'Delivery (cost sent to you after ordering)'
+        carrier.name = 'Delivery fee to be confirmed by PETS-MART'
 
 
 COMPANY_DETAILS = {

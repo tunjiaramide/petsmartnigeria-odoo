@@ -5,9 +5,9 @@ import base64
 # The client's Our Brands page (Dec 2026): 7 international and 4 proprietary brands, in their order.
 # (brand name as in the brand list, group, logo file under static/src/img/brands or None)
 SHOWCASE = [
-    ('Royal Canin', 'international', None),
-    ('Boreal', 'international', None),
-    ('Gemon', 'international', None),
+    ('Royal Canin', 'international', 'royal-canin.png'),
+    ('Boreal', 'international', 'boreal.png'),
+    ('Gemon', 'international', 'gemon.png'),
     ("Leo's", 'international', 'leos.png'),
     ('FM Brown', 'international', 'fm-browns.png'),
     ('Bugalugs', 'international', None),
@@ -58,3 +58,12 @@ class PetmartBrand(models.Model):
                 with file_open(f'petmart_wholesale/static/src/img/brands/{logo}', 'rb') as f:
                     values['logo'] = base64.b64encode(f.read())
             brand.write(values)
+
+    @api.model
+    def _petmart_fill_logos(self):
+        """Add the supplied logos to showcase brands that have none (called once, by migrations)."""
+        for name, _group, logo in SHOWCASE:
+            brand = self.with_context(active_test=False).search([('name', '=ilike', name)], limit=1)
+            if logo and brand and not brand.logo:
+                with file_open(f'petmart_wholesale/static/src/img/brands/{logo}', 'rb') as f:
+                    brand.logo = base64.b64encode(f.read())

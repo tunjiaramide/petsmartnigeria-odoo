@@ -1,0 +1,370 @@
+[
+ {
+  "slug": "how-to-start-a-pet-shop-in-nigeria",
+  "name": "How to Start a Pet Shop in Nigeria: A Complete Business Guide",
+  "category": "business",
+  "subcategories": [
+   "Starting a Pet Business"
+  ],
+  "tags": [
+   "Pet Business in Nigeria",
+   "Pet Shop Startup",
+   "Wholesale Pet Products",
+   "Pet Retail Business",
+   "Pet Shop Management",
+   "Pet Food Distribution",
+   "Pet Business Guide",
+   "PETS-MART",
+   "Pet Industry Nigeria",
+   "Retail Growth"
+  ],
+  "subtitle": "A practical guide for entrepreneurs planning to build and grow a successful pet retail business in Nigeria.",
+  "teaser": "",
+  "author": "PETS-MART Business Team",
+  "author_role": "Retail growth, merchandising and inventory management",
+  "read_time": "",
+  "featured": true,
+  "cover": "petmart_theme/static/src/img/blog/start-pet-shop/pet-shop-aisle-royal-canin.jpg",
+  "cover_alt": "Pet shop aisle stocked with Royal Canin pet food",
+  "topic_cards": "",
+  "meta_title": "How to Start a Pet Shop in Nigeria: A Complete Business Guide",
+  "meta_description": "Learn how to start a pet shop in Nigeria, from business registration and startup capital to choosing a location, sourcing wholesale pet products and growing your business.",
+  "meta_keywords": "How to start a pet shop in Nigeria",
+  "related": [
+   "reduce-pet-shop-inventory-losses",
+   "understanding-pet-food-labels",
+   "veterinary-clinic-retail-revenue"
+  ]
+ },
+ {
+  "slug": "veterinary-clinic-retail-revenue",
+  "name": "How Veterinary Clinics Can Generate Additional Revenue Through Retail Sales",
+  "category": "business",
+  "subcategories": [
+   "Veterinary Practice Growth"
+  ],
+  "tags": [
+   "Veterinary Retail",
+   "Retail Growth"
+  ],
+  "subtitle": "Build a stronger veterinary practice while improving patient care and client convenience",
+  "teaser": "Discover how a carefully managed retail section can complement clinical care and strengthen practice revenue.",
+  "author": "PETS-MART LTD",
+  "author_role": "",
+  "read_time": "",
+  "featured": true,
+  "cover": "petmart_theme/static/src/img/blog/vet-retail/corgi-and-tuxedo-cat.jpg",
+  "cover_alt": "Corgi and tuxedo cat sitting together",
+  "topic_cards": "",
+  "meta_title": "How Veterinary Clinics Can Grow Revenue Through Retail",
+  "meta_description": "See how veterinary clinics in Nigeria can earn additional revenue from a well-managed retail section, from product selection to staff training and wholesale supply.",
+  "meta_keywords": "Veterinary clinic retail sales, veterinary practice growth, wholesale veterinary products Nigeria",
+  "related": [
+   "how-to-start-a-pet-shop-in-nigeria",
+   "reduce-pet-shop-inventory-losses",
+   "premium-vs-super-premium-pet-food"
+  ]
+ },
+ {
+  "slug": "understanding-pet-food-labels",
+  "name": "Understanding Pet Food Labels: A Guide for Pet Retailers",
+  "category": "nutrition",
+  "subcategories": [
+   "Pet Food"
+  ],
+  "tags": [
+   "Retailer Education",
+   "Pet Nutrition"
+  ],
+  "subtitle": "A practical guide to reading and interpreting pet food labels, making informed purchasing decisions, advising customers confidently and stocking the right products for your market.",
+  "teaser": "Learn what product labels reveal about nutritional quality and suitability.",
+  "author": "PETS-MART LTD",
+  "author_role": "",
+  "read_time": "5–7 min read",
+  "featured": false,
+  "cover": "petmart_theme/static/src/img/blog/food-labels/reading-pet-food-label.jpg",
+  "cover_alt": "Nigerian pet retail professional reading a pet food label",
+  "topic_cards": "",
+  "meta_title": "Understanding Pet Food Labels: A Retailer's Guide",
+  "meta_description": "Learn how to read pet food labels, compare nutritional values, understand ingredients and select suitable products for your pet retail business in Nigeria.",
+  "meta_keywords": "Understanding pet food labels",
+  "related": [
+   "how-to-start-a-pet-shop-in-nigeria",
+   "premium-vs-super-premium-pet-food",
+   "pregnancy-and-lactation-nutrition"
+  ]
+ },
+ {
+  "slug": "premium-vs-super-premium-pet-food",
+  "name": "Premium vs. Super-Premium Pet Food: What Retailers Should Know",
+  "category": "nutrition",
+  "subcategories": [
+   "Pet Food"
+  ],
+  "tags": [
+   "Retailer Education",
+   "Pet Nutrition"
+  ],
+  "subtitle": "Understanding pet food market segments, nutritional differences and product positioning to make better purchasing decisions and serve a diverse customer base.",
+  "teaser": "",
+  "author": "PETS-MART LTD",
+  "author_role": "",
+  "read_time": "5–7 min read",
+  "featured": false,
+  "cover": "petmart_theme/static/src/img/blog/premium/comparing-pet-food-bags.jpg",
+  "cover_alt": "Pet retailer comparing premium and super-premium pet food bags",
+  "topic_cards": "",
+  "meta_title": "Premium vs. Super-Premium Pet Food: Retailer's Guide",
+  "meta_description": "Understand the differences between premium and super-premium pet food, compare nutritional quality and build a balanced pet retail portfolio.",
+  "meta_keywords": "Premium vs. super-premium pet food, Pet food quality, pet food market segments, wholesale pet food Nigeria",
+  "related": [
+   "understanding-pet-food-labels",
+   "pregnancy-and-lactation-nutrition",
+   "how-to-start-a-pet-shop-in-nigeria"
+  ]
+ },
+ {
+  "slug": "pregnancy-and-lactation-nutrition",
+  "name": "Why Proper Nutrition Matters During Pregnancy and Lactation",
+  "category": "vet",
+  "subcategories": [
+   "Life-Stage Nutrition"
+  ],
+  "tags": [
+   "Pet Nutrition",
+   "Breeder Education",
+   "Retailer Education"
+  ],
+  "subtitle": "Understanding the importance of maternal nutrition in supporting healthy mothers, foetal development, milk production and the early development of puppies and kittens.",
+  "teaser": "",
+  "author": "PETS-MART LTD",
+  "author_role": "",
+  "read_time": "5–7 min read",
+  "featured": false,
+  "cover": "petmart_theme/static/src/img/blog/pregnancy/cocker-spaniel-nursing-puppies.jpg",
+  "cover_alt": "English Cocker Spaniel nursing her puppies in a clean, comfortable environment",
+  "topic_cards": "",
+  "meta_title": "Pregnancy and Lactation Nutrition in Dogs and Cats",
+  "meta_description": "Learn how proper nutrition during pregnancy and lactation supports healthy dogs, cats, puppies and kittens in this practical guide for retailers and breeders.",
+  "meta_keywords": "Pet nutrition during pregnancy and lactation, Pregnant dog nutrition, lactating dog food, pregnant cat nutrition, maternal pet nutrition",
+  "related": [
+   "understanding-pet-food-labels",
+   "premium-vs-super-premium-pet-food",
+   "common-nutritional-mistakes-puppies-kittens"
+  ]
+ },
+ {
+  "slug": "common-nutritional-mistakes-puppies-kittens",
+  "name": "Common Nutritional Mistakes in Puppies and Kittens",
+  "category": "vet",
+  "subcategories": [
+   "Life-Stage Nutrition"
+  ],
+  "tags": [
+   "Pet Nutrition",
+   "Retailer Education",
+   "Growth & Development"
+  ],
+  "subtitle": "A practical guide to identifying and preventing common nutritional mistakes that can compromise the health, growth and development of puppies and kittens.",
+  "teaser": "",
+  "author": "PETS-MART LTD",
+  "author_role": "",
+  "read_time": "5–7 min read",
+  "featured": false,
+  "cover": "petmart_theme/static/src/img/blog/puppy-mistakes/dobermann-puppy-and-ragdoll-kitten.jpg",
+  "cover_alt": "Dobermann puppy and Ragdoll kitten beside separate feeding bowls",
+  "topic_cards": "",
+  "meta_title": "Common Nutritional Mistakes in Puppies and Kittens",
+  "meta_description": "Discover common nutritional mistakes in puppies and kittens, from inappropriate diets and excessive calcium supplementation to overfeeding and premature weaning.",
+  "meta_keywords": "Nutritional mistakes in puppies and kittens, Puppy nutrition, kitten nutrition, puppy feeding mistakes, large-breed puppy nutrition, weaning puppies and kittens",
+  "related": [
+   "understanding-pet-food-labels",
+   "premium-vs-super-premium-pet-food",
+   "pregnancy-and-lactation-nutrition"
+  ]
+ },
+ {
+  "slug": "reduce-pet-shop-inventory-losses",
+  "name": "How to Reduce Product Expiry and Inventory Losses in Your Pet Shop",
+  "category": "inventory",
+  "subcategories": [
+   "Expiry Management",
+   "Inventory Management"
+  ],
+  "tags": [
+   "Retailer Education",
+   "Business Growth"
+  ],
+  "subtitle": "Practical strategies to minimise product expiry, protect working capital, improve inventory efficiency and build a more profitable pet retail business.",
+  "teaser": "Practical strategies for stock rotation and better inventory management.",
+  "author": "PETS-MART LTD",
+  "author_role": "",
+  "read_time": "5–7 min read",
+  "featured": false,
+  "cover": "petmart_theme/static/src/img/blog/reduce-losses/pet-shop-manager-checking-inventory.jpg",
+  "cover_alt": "Nigerian pet shop manager inspecting inventory with a digital tablet",
+  "topic_cards": "",
+  "meta_title": "How to Reduce Expiry and Inventory Losses in Pet Shops",
+  "meta_description": "Learn practical strategies to reduce product expiry, prevent inventory losses, improve stock rotation and increase the profitability of your pet shop.",
+  "meta_keywords": "Pet shop inventory management, Product expiry, FEFO inventory management, pet shop profitability, stock rotation, inventory losses",
+  "related": [
+   "how-to-start-a-pet-shop-in-nigeria",
+   "understanding-pet-food-labels",
+   "premium-vs-super-premium-pet-food"
+  ]
+ },
+ {
+  "slug": "understanding-fefo-inventory-management",
+  "name": "Understanding FEFO: First Expiry, First Out",
+  "category": "inventory",
+  "subcategories": [
+   "Expiry Management",
+   "Inventory Management"
+  ],
+  "tags": [
+   "Retailer Education",
+   "Retail Operations"
+  ],
+  "subtitle": "A practical guide to effective stock rotation, reducing product expiry, protecting working capital and improving profitability in your pet retail business.",
+  "teaser": "",
+  "author": "PETS-MART LTD",
+  "author_role": "",
+  "read_time": "5–7 min read",
+  "featured": false,
+  "cover": "petmart_theme/static/src/img/blog/fefo/checking-expiry-dates-on-shelf.jpg",
+  "cover_alt": "Nigerian store manager inspecting expiry dates on pet food shelves",
+  "topic_cards": "",
+  "meta_title": "Understanding FEFO: A Pet Retailer's Guide",
+  "meta_description": "Learn how to implement FEFO stock rotation in your pet shop, reduce product expiry, protect working capital and improve inventory management.",
+  "meta_keywords": "First Expiry First Out (FEFO), FEFO vs FIFO, pet shop stock rotation, expiry management, pet retail inventory",
+  "related": [
+   "reduce-pet-shop-inventory-losses",
+   "how-to-start-a-pet-shop-in-nigeria",
+   "fast-moving-and-slow-moving-products"
+  ]
+ },
+ {
+  "slug": "fast-moving-and-slow-moving-products",
+  "name": "How to Identify Fast-Moving and Slow-Moving Products",
+  "category": "inventory",
+  "subcategories": [
+   "Inventory Management",
+   "Retail Merchandising"
+  ],
+  "tags": [
+   "Retailer Education",
+   "Business Growth"
+  ],
+  "subtitle": "A practical guide to understanding product performance, making smarter purchasing decisions, optimising inventory and improving the profitability of your pet shop.",
+  "teaser": "",
+  "author": "PETS-MART LTD",
+  "author_role": "",
+  "read_time": "5–7 min read",
+  "featured": false,
+  "cover": "petmart_theme/static/src/img/blog/fast-slow/reviewing-sales-in-pet-shop.jpg",
+  "cover_alt": "Nigerian business owner reviewing sales performance on a laptop in a pet shop",
+  "topic_cards": "",
+  "meta_title": "Identifying Fast-Moving and Slow-Moving Pet Shop Products",
+  "meta_description": "Learn how to identify fast-moving and slow-moving products, analyse sales performance, reduce dead stock and improve your pet shop's profitability.",
+  "meta_keywords": "Fast-moving and slow-moving products, FSN analysis, pet shop inventory management, sales velocity, inventory turnover, dead stock, retail profitability",
+  "related": [
+   "understanding-fefo-inventory-management",
+   "reduce-pet-shop-inventory-losses",
+   "how-to-start-a-pet-shop-in-nigeria"
+  ]
+ },
+ {
+  "slug": "fluracare-fluralaner-parasite-control",
+  "name": "FluraCare: Understanding Fluralaner and Parasite Control",
+  "category": "brand",
+  "subcategories": [
+   "Brand Education"
+  ],
+  "tags": [
+   "Brand Spotlight",
+   "Veterinary Insights",
+   "Parasite Control"
+  ],
+  "subtitle": "Understanding the science behind fluralaner, its role in flea and tick control, and the importance of effective parasite protection in dogs.",
+  "teaser": "An introduction to the FLURACARE range and the role of fluralaner.",
+  "author": "PETS-MART LTD",
+  "author_role": "",
+  "read_time": "5–7 min read",
+  "featured": false,
+  "cover": "petmart_theme/static/src/img/blog/fluracare/vet-examining-dalmatian.jpg",
+  "cover_alt": "Nigerian veterinarian examining a Dalmatian in a veterinary clinic",
+  "topic_cards": "",
+  "meta_title": "Fluracare for Dogs: Understanding Fluralaner",
+  "meta_description": "Discover how fluralaner works, the importance of flea and tick control in dogs, and the role of Fluracare in responsible parasite management.",
+  "meta_keywords": "Fluracare for Dogs, Fluralaner, flea and tick control, canine parasite control, isoxazolines",
+  "related": [
+   "how-to-start-a-pet-shop-in-nigeria",
+   "veterinary-clinic-retail-revenue",
+   "understanding-pet-food-labels"
+  ]
+ },
+ {
+  "slug": "future-of-the-pet-industry-in-nigeria",
+  "name": "The Future of the Pet Industry in Nigeria",
+  "category": "news",
+  "subcategories": [
+   "Nigerian Pet Industry",
+   "Market Trends"
+  ],
+  "tags": [
+   "Industry Trends",
+   "Business Growth",
+   "Pet Retail",
+   "Nigeria"
+  ],
+  "subtitle": "Exploring the emerging opportunities, changing consumer behaviour and key developments that could shape the future of Nigeria’s pet industry.",
+  "teaser": "",
+  "author": "PETS-MART LTD",
+  "author_role": "",
+  "read_time": "6–8 min read",
+  "featured": false,
+  "cover": "petmart_theme/static/src/img/blog/future/future-of-pet-retail-nigeria.jpg",
+  "cover_alt": "Pet store owner talking to a customer with a dog in a modern Nigerian pet store",
+  "topic_cards": "<nav class=\"pm-topic-cards\" aria-label=\"Topics in this article\"><a href=\"#sec-7-emerging-business-opportunities\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20V13M10 20V10M16 20V7M2.5 20h19M4 8l5-4 4 2.500L20 2\"/></svg><span>Market Growth</span><i aria-hidden=\"true\">›</i></a><a href=\"#sec-2-changing-attitudes-towards-pet-ownership\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 3h3l2.500 12h11l2.500-8H6M9 20h.01M17 20h.01\"/></svg><span>Rising Demand</span><i aria-hidden=\"true\">›</i></a><a href=\"#sec-4-expansion-of-veterinary-and-preventive-healthcare\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 3v6a4 4 0 008 0V3M9 13v3a5 5 0 0010 0v-3M19 9a2 2 0 100 4 2 2 0 000-4\"/></svg><span>Veterinary &amp; Wellness Services</span><i aria-hidden=\"true\">›</i></a><a href=\"#sec-3-growing-opportunities-in-pet-nutrition\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 9.500a1.500 2 0 103 0 1.500 2 0 10-3 0M9 5.500a1.500 2 0 103 0 1.500 2 0 10-3 0M14 6a1.500 2 0 103 0 1.500 2 0 10-3 0M17.500 10.500a1.500 2 0 103 0 1.500 2 0 10-3 0M12.500 12c-3 0-5.500 3.500-5.500 5.500s2 2.500 5.500 2.500 5.500-.5 5.500-2.500-2.500-5.500-5.500-5.500z\"/></svg><span>Premium &amp; Specialized Products</span><i aria-hidden=\"true\">›</i></a><a href=\"#sec-5-digital-transformation-and-e-commerce\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 5h14v10H5zM2 19h20M9 9h6\"/></svg><span>E-commerce &amp; Modern Retail</span><i aria-hidden=\"true\">›</i></a></nav>",
+  "meta_title": "The Future of the Pet Industry in Nigeria: Key Trends",
+  "meta_description": "Explore the trends shaping Nigeria’s pet industry: changing pet ownership, nutrition, veterinary care, e-commerce and the opportunities for pet businesses.",
+  "meta_keywords": "Future of the pet industry in Nigeria, Nigerian pet industry, pet business opportunities, pet retail Nigeria",
+  "related": [
+   "emerging-opportunities-nigeria-cat-care-market",
+   "how-to-start-a-pet-shop-in-nigeria",
+   "veterinary-clinic-retail-revenue"
+  ]
+ },
+ {
+  "slug": "emerging-opportunities-nigeria-cat-care-market",
+  "name": "Emerging Opportunities in Nigeria's Cat Care Market",
+  "category": "news",
+  "subcategories": [
+   "Business Opportunities",
+   "Market Trends"
+  ],
+  "tags": [
+   "Cat Care",
+   "Market Opportunities",
+   "Pet Nutrition",
+   "Retail Growth"
+  ],
+  "subtitle": "Exploring the commercial opportunities in Nigeria's developing cat care market and how pet retailers, veterinary clinics and distributors can position themselves to meet evolving consumer needs.",
+  "teaser": "",
+  "author": "PETS-MART LTD",
+  "author_role": "",
+  "read_time": "6–8 min read",
+  "featured": false,
+  "cover": "petmart_theme/static/src/img/blog/cat-care/cats-and-cat-care-products.jpg",
+  "cover_alt": "Siamese cats on a cat tree beside a pet carrier and premium cat food",
+  "topic_cards": "<nav class=\"pm-topic-cards\" aria-label=\"Topics in this article\"><a href=\"#sec-2-changing-attitudes-towards-cat-ownership\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 21V9L4 3l5 3h6l5-3-1 6v12zM9 12v.01M15 12v.01M11 15h2\"/></svg><span>Changing Cat Ownership</span><i aria-hidden=\"true\">›</i></a><a href=\"#sec-4-the-opportunity-in-feline-nutrition\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h18l-2.500 7h-13zM8 8v.01M12 6v.01M16 8v.01\"/></svg><span>Feline Nutrition</span><i aria-hidden=\"true\">›</i></a><a href=\"#sec-5-cat-litter-a-recurring-revenue-opportunity\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9\"/></svg><span>Cat Litter &amp; Hygiene</span><i aria-hidden=\"true\">›</i></a><a href=\"#sec-6-veterinary-and-preventive-healthcare-opportunities\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 3v6a4 4 0 008 0V3M9 13v3a5 5 0 0010 0v-3M19 9a2 2 0 100 4 2 2 0 000-4\"/></svg><span>Veterinary &amp; Wellness Services</span><i aria-hidden=\"true\">›</i></a><a href=\"#sec-8-how-pet-retailers-can-capitalise-on-the-opportunity\"><svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 10v10h16V10M3 10l2-6h14l2 6zM9 20v-6h6v6\"/></svg><span>Retail Growth Opportunities</span><i aria-hidden=\"true\">›</i></a></nav>",
+  "meta_title": "Nigeria’s Cat Care Market: Emerging Business Opportunities",
+  "meta_description": "Explore Nigeria’s emerging cat care market and business opportunities in feline nutrition, cat litter, veterinary care and specialised retail.",
+  "meta_keywords": "Cat care market in Nigeria, Cat ownership in Nigeria, wholesale cat food, cat litter, feline nutrition, cat care business opportunities",
+  "related": [
+   "future-of-the-pet-industry-in-nigeria",
+   "how-to-start-a-pet-shop-in-nigeria",
+   "fast-moving-and-slow-moving-products"
+  ]
+ }
+]

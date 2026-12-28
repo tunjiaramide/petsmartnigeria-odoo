@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_transfer_invoice" model="ir.sequence">
+            <field name="name">PETSMART bank transfer invoice</field>
+            <field name="code">petmart.transfer.invoice</field>
+            <field name="prefix">PM-%(year)s-</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+
+        <!-- Staff can reword these in Settings > Technical > Email Templates -->
+        <record id="mail_proof_notify" model="mail.template">
+            <field name="name">PETSMART: proof of payment received (to the company)</field>
+            <field name="model_id" ref="petmart_wholesale.model_petmart_payment_proof"/>
+            <field name="email_from">{{ (user.company_id.email_formatted or object.notify_email) }}</field>
+            <field name="use_default_to" eval="False"/>
+            <field name="email_to">{{ object.notify_email }}</field>
+            <field name="reply_to">{{ object.partner_id.email }}</field>
+            <field name="subject">[Payment proof] {{ object.invoice_number }} – {{ object.partner_id.name }}</field>
+            <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #0b1b3f;">
+    <p>A customer has made a bank transfer and uploaded the proof of payment (attached).</p>
+    <table cellpadding="6" style="border-collapse: collapse;">
+        <tr><td><b>Invoice number</b></td><td t-out="object.invoice_number"/></tr>
+        <tr><td><b>Order</b></td><td t-out="object.order_id.name"/></tr>
+        <tr><td><b>Customer</b></td><td t-out="object.partner_id.name"/></tr>
+        <tr><td><b>Amount paid</b></td><td t-out="format_amount(object.amount, object.currency_id)"/></tr>
+        <tr><td><b>Order total</b></td><td t-out="format_amount(object.order_total, object.currency_id)"/></tr>
+        <tr><td><b>Payment date</b></td><td t-out="format_date(object.payment_date)"/></tr>
+        <tr t-if="object.payer_name"><td><b>Paid from</b></td><td t-out="object.payer_name"/></tr>
+    </table>
+    <p t-if="object.note" style="white-space: pre-wrap;" t-out="object.note"/>
+    <p>Check the bank account, then open Odoo: Website &gt; Payment Proofs.</p>
+</div>
+            </field>
+            <field name="auto_delete" eval="False"/>
+        </record>
+        <record id="mail_proof_received" model="mail.template">
+            <field name="name">PETSMART: proof of payment received (to the customer)</field>
+            <field name="model_id" ref="petmart_wholesale.model_petmart_payment_proof"/>
+            <field name="email_from">{{ (user.company_id.email_formatted or object.notify_email) }}</field>
+            <field name="use_default_to" eval="False"/>
+            <field name="email_to">{{ object.partner_id.email_formatted }}</field>
+            <field name="reply_to">{{ object.notify_email }}</field>
+            <field name="subject">We have received your proof of payment – {{ object.invoice_number }}</field>
+            <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #0b1b3f;">
+    <p>Dear <t t-out="object.partner_id.name"/>,</p>
+    <p>Thank you. We have received your proof of payment of <b t-out="format_amount(object.amount, object.currency_id)"/> for invoice <b t-out="object.invoice_number"/>.</p>
+    <p>Our team will verify the payment and confirm your order by email.</p>
+    <p><a t-att-href="object._order_url()">View your order</a></p>
+    <p>PETS-MART</p>
+</div>
+            </field>
+            <field name="auto_delete" eval="False"/>
+        </record>
+        <record id="mail_proof_rejected" model="mail.template">
+            <field name="name">PETSMART: proof of payment not accepted (to the customer)</field>
+            <field name="model_id" ref="petmart_wholesale.model_petmart_payment_proof"/>
+            <field name="email_from">{{ (user.company_id.email_formatted or object.notify_email) }}</field>
+            <field name="use_default_to" eval="False"/>
+            <field name="email_to">{{ object.partner_id.email_formatted }}</field>
+            <field name="reply_to">{{ object.notify_email }}</field>
+            <field name="subject">Your payment for {{ object.invoice_number }} could not be verified</field>
+            <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px; color: #0b1b3f;">
+    <p>Dear <t t-out="object.partner_id.name"/>,</p>
+    <p>We could not verify your payment for invoice <b t-out="object.invoice_number"/>:</p>
+    <p style="border-left: 3px solid #ff7a45; padding-left: 10px;" t-out="object.reject_reason"/>
+    <p><a t-att-href="object._order_url()">Open your order to send a new proof of payment</a>, or reply to this email if you need help.</p>
+    <p>PETS-MART</p>
+</div>
+            </field>
+            <field name="auto_delete" eval="False"/>
+        </record>
+    </data>
+</odoo>

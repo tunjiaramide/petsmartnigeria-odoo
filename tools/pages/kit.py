@@ -47,10 +47,11 @@ def breadcrumb(trail):
     return '<nav class="pm-crumbs" aria-label="Breadcrumb">%s</nav>' % '<i aria-hidden="true">/</i>'.join(parts)
 
 
-def banner(eyebrow, title, tagline='', intro='', icon_name=None, trail=None, extra=''):
-    """Compact navy page header."""
+def banner(eyebrow, title, tagline='', intro='', icon_name=None, trail=None, extra='', photo=None, photo_alt=''):
+    """Compact navy page header. photo: picture under static/src/img, fading into the navy on the right."""
     art = icon(icon_name, 'pm-kit-banner__icon') if icon_name else ''
-    return f'''<section class="pm-kit-banner">
+    photo_html = img_tag(photo, photo_alt, 'pm-kit-banner__photo').replace(' loading="lazy"', '') if photo else ''
+    return f'''<section class="pm-kit-banner{' pm-kit-banner--photo' if photo else ''}">{photo_html}
             <div class="container">
                 {breadcrumb(trail or [])}
                 <div class="pm-kit-banner__row">
@@ -284,6 +285,30 @@ def split_section(title, body, image, alt, reverse=False, eyebrow='', extra=''):
         </section>'''
 
 
+def photo_hero(title, tagline, intro, trail, actions, image, alt):
+    """White page header with a photo cut diagonally on the right and an orange edge (client's Careers design)."""
+    return f'''<section class="pm-photo-hero">
+            <div class="pm-photo-hero__media">{img_tag(image, alt).replace(' loading="lazy"', '')}</div>
+            <div class="container">
+                <div class="pm-photo-hero__copy">
+                    {breadcrumb(trail)}
+                    <h1>{escape(title)}</h1>
+                    <p class="pm-photo-hero__tagline">{escape(tagline)}</p>
+                    <p>{escape(intro)}</p>
+                    {buttons(actions)}
+                </div>
+            </div>
+        </section>'''
+
+
+def action_cards(cards):
+    """Two side-by-side cards with an icon, text and a button. cards: [(icon, title, body XHTML, label, href)]"""
+    items = ''.join(f'''<div class="pm-choice{' pm-choice--blue' if i == 0 else ''}">{icon(ic, 'pm-choice__icon')}
+                    <div><h2>{escape(t)}</h2>{body}{button(label, href, 'navy')}</div></div>'''
+                    for i, (ic, t, body, label, href) in enumerate(cards))
+    return f'<section class="container pm-kit-section"><div class="pm-choices">{items}</div></section>'
+
+
 def mv_cards(cards):
     """Side-by-side statement cards (mission / vision). cards: [(icon, title, text)]"""
     items = ''.join(f'''<div class="pm-mv{' pm-mv--navy' if i == 0 else ''}">{icon(ic, 'pm-mv__icon')}<h2>{escape(t)}</h2><p>{escape(x)}</p></div>'''
@@ -291,12 +316,17 @@ def mv_cards(cards):
     return f'<section class="container pm-kit-section"><div class="pm-mvs">{items}</div></section>'
 
 
-def stat_band(title, stat, stat_label, paras, icon_name='truck'):
-    """Navy band: big statistic on one side, title and paragraphs on the other."""
+# Nigeria's outline (Natural Earth, public domain) with the distribution routes from Lagos, as in the client's design
+NIGERIA_MAP = '''<svg class="pm-ngmap" viewBox="-6 -6 372 304" role="img" aria-label="Map of Nigeria: orders are distributed nationwide from Lagos"><path class="pm-ngmap__land" d="M326.1 7.4L330.8 13.8L335.8 20.7L339.7 26.1L342.5 40.1L342.8 42.8L343.0 44.0L343.3 45.1L343.6 47.0L345.9 47.8L350.1 48.2L353.2 49.6L355.0 51.8L355.2 52.2L356.1 54.0L356.4 55.2L356.1 58.9L355.5 63.6L354.4 66.6L355.0 70.8L354.8 72.5L354.4 73.7L352.5 75.1L349.9 76.5L343.8 80.5L342.0 81.0L339.5 81.1L337.2 82.1L334.6 84.3L328.9 92.3L324.0 100.3L322.3 107.0L320.4 113.4L316.1 117.4L315.5 119.7L315.4 121.0L315.2 124.1L314.7 129.1L314.0 131.6L313.3 132.3L308.7 133.8L306.1 135.7L304.5 139.4L303.9 143.4L302.9 147.9L302.4 151.9L301.7 154.0L300.2 156.1L297.8 158.5L295.8 159.8L290.5 160.6L287.7 165.9L285.4 170.0L285.4 171.7L283.1 180.2L279.3 186.7L279.0 188.9L279.0 190.8L274.1 196.5L272.9 198.1L271.6 200.3L272.8 202.4L274.2 204.4L274.4 205.0L272.2 206.8L268.4 209.9L266.1 211.8L265.6 212.9L265.2 217.6L264.6 218.8L263.0 220.6L260.8 222.5L258.5 224.0L255.9 225.0L253.4 225.4L252.0 224.8L251.3 223.3L249.9 217.6L249.1 216.3L247.5 215.2L244.3 212.0L241.1 208.8L237.2 206.6L236.4 206.8L235.7 207.4L234.6 210.6L233.6 211.8L231.5 212.2L227.9 212.2L225.3 211.7L224.8 211.1L224.2 209.7L223.5 208.6L220.4 210.9L215.5 214.4L213.9 215.0L212.7 215.7L211.1 219.0L209.2 222.5L206.6 224.4L204.2 225.9L202.7 227.3L200.7 228.9L196.7 232.9L191.4 238.2L189.5 241.0L187.7 245.1L186.6 249.6L185.5 254.6L183.7 262.6L181.2 267.1L179.0 270.7L177.3 273.5L176.5 275.8L176.1 275.8L175.3 276.7L172.8 276.1L171.7 274.1L170.1 273.7L167.5 270.8L166.9 271.3L169.7 278.8L168.7 281.8L160.8 281.8L154.1 282.8L149.5 282.7L147.1 281.7L146.1 278.8L145.7 279.1L145.5 280.6L144.0 281.8L138.8 282.1L136.5 280.1L134.6 278.0L132.6 277.0L132.9 277.9L135.2 280.0L135.0 283.1L130.8 286.6L128.1 286.8L126.5 285.3L125.6 282.8L125.2 279.1L124.1 276.7L123.5 276.7L124.0 278.9L124.2 280.7L124.2 284.4L126.2 287.3L123.2 288.2L121.9 288.2L119.5 288.3L119.0 287.2L118.6 284.8L117.9 284.2L117.2 288.2L115.6 288.5L114.4 288.5L109.6 289.4L108.6 289.2L108.3 288.5L108.9 287.3L108.8 285.5L107.1 286.9L106.8 289.7L105.9 290.2L103.0 289.8L99.9 288.3L98.0 286.9L94.8 284.8L88.5 279.1L87.5 276.5L85.7 273.3L84.4 270.1L82.5 264.6L83.1 264.2L84.5 264.7L85.2 263.9L82.6 263.3L82.1 262.6L81.9 260.7L82.0 258.4L84.1 257.5L86.0 257.1L86.9 255.7L87.4 254.3L82.5 256.4L78.0 254.0L77.0 252.5L77.5 251.3L79.7 251.2L82.8 251.3L84.6 250.1L83.5 249.8L81.5 249.8L80.7 249.1L80.8 247.3L80.2 247.7L79.3 249.2L76.2 250.4L74.4 249.2L74.3 246.6L73.9 245.5L72.4 244.6L67.0 237.7L60.3 232.0L54.3 228.0L45.2 226.2L26.3 226.2L25.2 225.7L26.4 224.8L28.0 224.2L34.1 221.0L33.1 220.6L26.8 222.6L24.6 222.7L21.8 226.6L5.1 227.2L3.2 227.4L3.2 225.7L4.0 220.6L4.6 218.6L5.2 217.1L4.5 215.3L3.9 212.9L3.6 209.1L4.4 207.9L4.6 206.5L4.5 204.2L4.5 196.6L4.9 195.8L5.5 195.2L5.5 194.2L4.5 192.2L3.5 190.0L3.6 186.8L3.2 183.7L2.5 182.3L3.0 177.0L3.3 170.3L3.1 167.3L3.7 165.2L4.0 160.1L3.9 155.0L5.2 147.0L8.8 146.7L13.2 146.0L15.1 142.8L16.2 138.9L15.9 134.9L16.7 133.7L18.5 131.5L21.6 128.5L21.5 125.1L22.4 124.1L23.8 123.3L26.0 122.9L28.4 121.3L29.7 118.4L31.0 113.7L28.9 110.4L29.0 109.7L29.8 108.0L31.0 106.2L32.0 105.7L34.3 106.1L34.7 106.0L35.1 105.4L36.6 100.3L36.4 98.9L34.3 95.4L33.9 93.0L33.6 89.3L33.1 86.1L32.5 84.9L31.3 83.9L30.8 83.2L26.3 76.6L26.4 73.5L28.3 69.5L29.5 67.6L31.2 66.5L31.5 65.6L31.0 64.5L30.2 63.7L30.0 61.9L30.2 60.7L30.8 59.4L30.6 56.7L30.6 52.4L30.9 46.3L31.0 42.6L34.6 39.8L39.9 35.2L42.6 30.5L44.1 26.8L45.9 14.8L47.1 14.0L48.7 13.5L54.0 9.1L58.1 7.4L61.2 6.5L65.9 5.7L68.8 6.0L74.1 6.2L78.3 5.8L81.8 3.4L83.4 2.7L85.7 2.3L95.9 5.5L106.2 8.6L108.1 8.3L109.6 8.7L112.2 10.4L116.0 13.9L118.2 16.2L119.3 17.6L124.6 25.3L126.5 27.2L128.5 28.3L130.5 28.6L132.1 28.5L133.5 27.6L135.5 25.9L138.5 25.1L141.0 25.3L153.7 18.4L155.0 18.3L158.7 18.8L162.8 19.8L173.5 26.7L182.2 31.3L188.4 32.8L195.6 33.9L207.9 34.2L217.2 24.4L220.6 22.3L224.7 20.4L226.1 20.1L233.4 18.6L247.7 17.4L261.1 17.9L263.7 18.3L269.4 19.6L278.2 22.7L282.0 25.8L288.0 26.3L292.2 25.7L293.6 22.7L297.9 18.7L301.0 17.1L304.3 15.0L309.6 12.5L313.9 11.3L317.7 8.4L320.8 7.4L326.1 7.4Z"/><path class="pm-ngmap__route" d="M23.1 222.9L38.5 197.1L78.2 26.7L175.4 58.5L312.6 63.6L292.7 142.5L186.4 121.5L144.9 146.7L145.2 225.0L130.7 273.9"/><g class="pm-ngmap__dots"><circle cx="38.5" cy="197.1" r="4"/><circle cx="78.2" cy="26.7" r="4"/><circle cx="175.4" cy="58.5" r="4"/><circle cx="312.6" cy="63.6" r="4"/><circle cx="292.7" cy="142.5" r="4"/><circle cx="186.4" cy="121.5" r="4"/><circle cx="144.9" cy="146.7" r="4"/><circle cx="145.2" cy="225.0" r="4"/><circle cx="130.7" cy="273.9" r="4"/></g><circle class="pm-ngmap__lagos" cx="23.1" cy="222.9" r="8"/><text class="pm-ngmap__name" x="215" y="112">NIGERIA</text><text class="pm-ngmap__city" x="21.1" y="247.9">Lagos</text></svg>'''
+
+
+def stat_band(title, stat, stat_label, paras, icon_name='truck', art=''):
+    """Navy band: big statistic on one side, title and paragraphs on the other. art: XHTML shown
+    in place of the icon (e.g. NIGERIA_MAP)."""
     body = ''.join(f'<p>{x}</p>' for x in paras)
     return f'''<section class="container pm-kit-section">
-            <div class="pm-stat-band">
-                <div class="pm-stat-band__stat">{icon(icon_name, 'pm-stat-band__icon')}<b>{escape(stat)}</b><span>{escape(stat_label)}</span></div>
+            <div class="pm-stat-band{' pm-stat-band--art' if art else ''}">
+                <div class="pm-stat-band__stat">{art or icon(icon_name, 'pm-stat-band__icon')}<b>{escape(stat)}</b><span>{escape(stat_label)}</span></div>
                 <div class="pm-stat-band__copy"><h2>{escape(title)}</h2>{body}</div>
             </div>
         </section>'''

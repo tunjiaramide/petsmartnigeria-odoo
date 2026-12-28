@@ -64,7 +64,7 @@
                     <div class="pm-hc-panel__inner">
                         <h2>Account Approval</h2>
                         <p>All wholesale account applications are subject to verification and approval by PETS-MART.</p><p>Our verification process ensures that wholesale prices, promotions and business benefits remain exclusive to eligible business customers.</p><p>During the review process, we may request additional information or supporting documentation to verify your business.</p><ul><li>Submitting an application does not guarantee approval.</li><li>Wholesale prices and ordering privileges are restricted to approved accounts.</li><li>Incomplete or inaccurate information may delay approval.</li><li>PETS-MART reserves the right to approve or decline applications based on its business eligibility requirements.</li></ul><p>You will be notified once your application has been reviewed.</p>
-                        <div class="pm-kit-actions"><a class="pm-btn pm-btn--orange" href="/contactus">Contact Business Support</a></div>
+                        <div class="pm-kit-actions"><a class="pm-btn pm-btn--orange" href="/contact-us#pm-enquiry-form">Contact Business Support</a></div>
                     </div>
                 </div><div id="pm-hc-access-your-account" class="pm-hc-panel collapse" data-bs-parent="#pm-hc-panels">
                     <div class="pm-hc-panel__inner">
@@ -87,7 +87,7 @@
                 </div><div id="pm-hc-account-security" class="pm-hc-panel collapse" data-bs-parent="#pm-hc-panels">
                     <div class="pm-hc-panel__inner">
                         <h2>Account Security</h2>
-                        <p>Protecting your wholesale account is important to both your business and PETS-MART.</p><ul><li>Use a strong and unique password.</li><li>Do not share your login credentials with unauthorized individuals.</li><li>Restrict account access to authorized employees of your registered business.</li><li>Sign out when using shared or public devices.</li><li>Report suspicious account activity immediately.</li><li>Keep your registered contact information up to date.</li></ul><p>Wholesale accounts are intended solely for the approved business to which they are registered. Account access must not be transferred or shared with unrelated businesses or unauthorized third parties.</p><p>PETS-MART reserves the right to review, suspend or deactivate accounts in cases of unauthorized use, inaccurate business information, fraudulent activity or violation of its Terms and Conditions.</p><p>PETS-MART will never ask you to disclose your account password.</p>
+                        <p>Protecting your wholesale account is important to both your business and PETS-MART.</p><ul><li>Use a strong and unique password.</li><li>Do not share your login credentials with unauthorized individuals.</li><li>Restrict account access to authorized employees of your registered business.</li><li>Sign out when using shared or public devices.</li><li>Report suspicious account activity immediately.</li><li>Keep your registered contact information up to date.</li></ul><p>Wholesale accounts are intended solely for the approved business to which they are registered. Account access must not be transferred or shared with unrelated businesses or unauthorized third parties.</p><p>PETS-MART reserves the right to review, suspend or deactivate accounts in cases of unauthorized use, inaccurate business information, fraudulent activity or violation of its <a href="/terms-of-service">Terms and Conditions</a>.</p><p>PETS-MART will never ask you to disclose your account password.</p>
                         
                     </div>
                 </div>
@@ -111,7 +111,7 @@
                     <a href="tel:+2348033059367"><span><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;phone&apos;"/></t></span>+234 803-305-9367</a>
                 </div>
                 <div class="pm-kit-support__actions">
-                    <a class="pm-btn pm-btn--orange" href="/contactus">Contact Us</a>
+                    <a class="pm-btn pm-btn--orange" href="/contact-us">Contact Us</a>
                     <a class="pm-btn pm-btn--ghost" href="https://wa.me/2348033059367" target="_blank" rel="noopener"><span><t t-call="petmart_theme.icon"><t t-set="name" t-value="&apos;chat&apos;"/></t></span>Chat With Us</a>
                 </div>
             </div>

@@ -5,3 +5,5 @@ from . import resource
 from . import checkout
 from . import cookie
 from . import careers
+from . import blog
+from . import bank_transfer

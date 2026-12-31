@@ -16,11 +16,11 @@ PAGE = dict(
     seo_title='About PETS-MART | Wholesale Pet Products Distributor in Nigeria',
     description='PETS-MART is a nationwide wholesale pet products distributor in Nigeria, connecting international pet brands with over 600 business partners through its dedicated B2B platform.',
     page_class='pm-company',
-    body=banner('Company', 'About Us', 'Where Pet Businesses Shop',
+    body=banner('Your Wholesale Distribution Partner', 'Connecting Global Pet Brands with Nigerian Businesses.', '',
                 'Global trusted pet brands. Local availability. Competitive prices.',
-                'paw', [('Company', None), ('About Us', None)],
-                extra=buttons([PRIMARY, ('Explore Our Brands', '/brands', 'ghost')]),
-                photo='company/warehouse.jpg', photo_alt='PETS-MART warehouse with racks of pet food')
+                None, [('Company', None), ('About Us', None)],
+                extra=buttons([PRIMARY]),
+                photo='company/about-banner.jpg', photo_alt='Warehouse aisle with racks of pet food and a forklift')
     + intro_stat([
         'PETS-MART is an established wholesale distributor and importer of pet products in Nigeria, connecting internationally recognized brands with businesses across the Nigerian pet industry.',
         'Through our extensive product portfolio and nationwide distribution network, we support over 600 business partners, providing access to quality pet products at competitive wholesale prices.',

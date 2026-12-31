@@ -216,6 +216,15 @@ are yours to run – they publish code.)
    *Pregnancy* and *Puppies and Kittens* articles (they use production's product addresses).
 5. Then hand over **STAFF_TASKS.md → "To do now"** tasks 5, 6, 7, 10 and 14.
 
+### B8. Release notes: missed corrections (31 December 2026)
+**Versions:** `petmart_wholesale` 19.0.1.25.0 · `petmart_theme` 19.0.1.22.0. Same routine as B6.
+
+1. About Us: the client's warehouse banner with the design's heading, and their own map drawing. Careers: texts of the
+   *Current Vacancies* and *Can't Find a Suitable Vacancy?* boxes as in the design.
+   Account & Registration: *Terms and Conditions* opens the Terms and Conditions of Sale.
+2. Logos of Gemon, Bugalugs and Animology are filled in where the brand has none.
+3. Upgrade **before** changing the Careers picture in the website editor: once saved there, that page no longer receives updates.
+
 ---
 
 ## PART C – Products, prices, stock and go-live

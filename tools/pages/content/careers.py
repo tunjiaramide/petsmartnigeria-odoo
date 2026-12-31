@@ -42,10 +42,10 @@ PAGE = dict(
     ], sub='We welcome qualified and motivated individuals across various areas of our business, including:')
     + action_cards([
         ('briefcase', 'Current Vacancies',
-         '<p>Explore our current employment opportunities and apply for positions that match your qualifications, experience and career interests.</p>',
+         '<p>Explore our current employment opportunities and apply for positions that match your qualifications.</p>',
          'View Current Vacancies', '#current-vacancies'),
         ('cv', "Can't Find a Suitable Vacancy?",
-         '<p>We welcome applications from qualified individuals interested in future employment opportunities with PETS-MART. Submit your CV and professional information for consideration when suitable opportunities become available.</p>',
+         '<p>Submit your CV for consideration when suitable opportunities become available.</p>',
          'Submit Your CV', '/careers/apply'),
     ])
     + '''<section class="container pm-kit-section" id="current-vacancies">

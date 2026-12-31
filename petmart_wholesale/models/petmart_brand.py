@@ -10,8 +10,8 @@ SHOWCASE = [
     ('Gemon', 'international', 'gemon.png'),
     ("Leo's", 'international', 'leos.png'),
     ('FM Brown', 'international', 'fm-browns.png'),
-    ('Bugalugs', 'international', None),
-    ('Animology', 'international', None),
+    ('Bugalugs', 'international', 'bugalugs.png'),
+    ('Animology', 'international', 'animology.png'),
     ('Primoscience', 'proprietary', 'primoscience.png'),
     ('Spektrum Cat Litter', 'proprietary', 'spektrum.png'),
     ('Fluracare', 'proprietary', 'fluracare.png'),
@@ -63,7 +63,8 @@ class PetmartBrand(models.Model):
     def _petmart_fill_logos(self):
         """Add the supplied logos to showcase brands that have none (called once, by migrations)."""
         for name, _group, logo in SHOWCASE:
-            brand = self.with_context(active_test=False).search([('name', '=ilike', name)], limit=1)
-            if logo and brand and not brand.logo:
+            # every spelling (GEMON, Gemon): the one on the page is not always the first found
+            brands = self.with_context(active_test=False).search([('name', '=ilike', name)]).filtered(lambda b: not b.logo)
+            if logo and brands:
                 with file_open(f'petmart_wholesale/static/src/img/brands/{logo}', 'rb') as f:
-                    brand.logo = base64.b64encode(f.read())
+                    brands.write({'logo': base64.b64encode(f.read())})

@@ -1072,16 +1072,18 @@ body.pm-cc-open { overflow: hidden; }
 
 /* client's corrections (Dec 2026): warehouse photo in the banner, Nigeria map in the distribution band */
 .pm-kit-banner--photo { .pm-kit-banner__photo { position: absolute; top: 0; right: 0; width: 62%; height: 100%; object-fit: cover; }
-    &::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, $pm-navy 38%, rgba(12, 33, 96, .82) 52%, rgba(12, 33, 96, .12) 82%, rgba(12, 33, 96, 0) 100%); }
+    &::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, $pm-navy 38%, rgba(12, 33, 96, .7) 48%, rgba(12, 33, 96, 0) 62%); }
     .container { min-height: 15rem; } .pm-kit-banner__copy { max-width: 36rem; } }
+#wrapwrap main .pm-kit-banner--photo h1 { font-size: clamp(1.6rem, 2.6vw, 2.25rem); line-height: 1.2; }
 .pm-stat-band--art { grid-template-columns: 22rem 1fr; }
-.pm-ngmap { display: block; width: 100%; max-width: 20rem; height: auto; margin: 0 auto .8rem; }
-.pm-ngmap__land { fill: #dfe9fb; stroke: #fff; stroke-width: 1.5; }
-.pm-ngmap__route { fill: none; stroke: $pm-blue; stroke-width: 1.6; stroke-dasharray: 2 5; stroke-linecap: round; }
+.pm-ngmap { display: block; width: 100%; max-width: 20rem; height: auto; margin: 0 auto .9rem; padding: .7rem; border-radius: 12px; background: #fff; }
+.pm-ngmap__land { fill: #e9f3fd; stroke: #3f6797; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.pm-ngmap__route { fill: none; stroke: #7d8da3; stroke-width: 4; stroke-dasharray: 13 10; }
 .pm-ngmap__dots { fill: $pm-navy; }
-.pm-ngmap__lagos { fill: $pm-orange; stroke: #fff; stroke-width: 2; }
-.pm-ngmap__city { font-size: 17px; font-weight: 800; fill: #ffb38f; text-anchor: middle; }
-.pm-ngmap__name { font-size: 22px; font-weight: 800; letter-spacing: 3px; fill: $pm-navy; text-anchor: middle; opacity: .8; }
+.pm-ngmap__lagos { fill: #ff9417; }
+.pm-ngmap__city, .pm-ngmap__name { font-weight: 800; fill: $pm-navy; text-anchor: middle; }
+.pm-ngmap__city { font-size: 66px; }
+.pm-ngmap__name { font-size: 84px; }
 /* Careers header: photo cut diagonally, orange edge */
 .pm-photo-hero { position: relative; background: #fff; border-bottom: 1px solid $pm-line; overflow: hidden;
     .container { position: relative; min-height: 23rem; display: flex; align-items: center; }

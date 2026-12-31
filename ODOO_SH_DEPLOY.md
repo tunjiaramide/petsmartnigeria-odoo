@@ -225,6 +225,13 @@ are yours to run – they publish code.)
 2. Logos of Gemon, Bugalugs and Animology are filled in where the brand has none.
 3. Upgrade **before** changing the Careers picture in the website editor: once saved there, that page no longer receives updates.
 
+### B9. Release notes: bank details (31 December 2026)
+**Version:** `petmart_wholesale` 19.0.1.26.0. Same routine as B6.
+
+1. The upgrade fills in the client's bank account on **Wire Transfer** (*Pending Message*), unless staff already entered an
+   account number. It does **not** switch Wire Transfer on: that is STAFF_TASKS.md task 10.
+2. **Check on staging**: the bank, account name and account number on a bank transfer order page and its PDF invoice.
+
 ---
 
 ## PART C – Products, prices, stock and go-live

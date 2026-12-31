@@ -1,3 +1,5 @@
+import re
+
 from odoo import SUPERUSER_ID, api
 
 
@@ -34,6 +36,19 @@ def _set_company_details(env):
     company.write(values)
 
 
+BANK_DETAILS = """<p><b>Bank:</b> Fidelity Bank<br>
+<b>Account name:</b> PETS-MART LTD<br>
+<b>Account number:</b> 5620152536</p>"""
+
+
+def _set_bank_details(env):
+    """Bank account shown to customers who pay by bank transfer (order page and invoice).
+    Left alone when staff already entered an account number. Does not switch the provider on."""
+    provider = env.ref('payment.payment_provider_transfer', raise_if_not_found=False)
+    if provider and not re.search(r'\d{10}', re.sub(r'[\s-]', '', provider.pending_msg or '')):
+        provider.pending_msg = BANK_DETAILS
+
+
 def post_init_hook(env):
     """One-time shop configuration for a wholesale (B2B) site."""
     # Anyone can browse the catalogue; prices and ordering are unlocked per customer on approval
@@ -54,3 +69,4 @@ def post_init_hook(env):
 
     _rename_delivery_method(env)
     _set_company_details(env)
+    _set_bank_details(env)
